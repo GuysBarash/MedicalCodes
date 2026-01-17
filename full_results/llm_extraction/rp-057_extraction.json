@@ -1,0 +1,43 @@
+{
+    "policy_name": "Evaluation & Management Services",
+    "policy_number": "RP-057",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Selection of E/M Service Level Based on Time or MDM",
+            "description": "E/M service codes (99202-99205, 99211-99215, 99221-99223, 99231-99239, 99281-99285, 99304-99310, 99315, 99316, 99341, 99342, 99344, 99345, 99347-99350) must have their level selected based on total provider time or medical decision making (MDM) criteria. Code selection not aligning with either time or MDM guidelines will be denied.",
+            "sql_implementation": "WITH EM_CODES AS ( \n  SELECT code FROM (VALUES \n    ('99202'), ('99203'), ('99204'), ('99205'),\n    ('99211'), ('99212'), ('99213'), ('99214'), ('99215'),\n    ('99221'), ('99222'), ('99223'), ('99231'), ('99232'), \n    ('99233'), ('99234'), ('99235'), ('99236'), ('99238'), ('99239'),\n    ('99281'), ('99282'), ('99283'), ('99284'), ('99285'),\n    ('99304'), ('99305'), ('99306'), ('99307'), ('99308'), ('99309'), ('99310'),\n    ('99315'), ('99316'),\n    ('99341'), ('99342'), ('99344'), ('99345'), \n    ('99347'), ('99348'), ('99349'), ('99350')\n  ) AS t(code)\n)\n\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'E/M code ' || L1.procedure_code || ' selection must follow time or MDM guidelines.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM EM_CODES)\n  AND (\n    -- Placeholder for claim data check that neither time nor MDM based justification provided\n    1 = 1 -- Replace with actual audit logic via additional fields when available\n  );",
+            "logic_confidence": 80,
+            "confidence_justification": "The rule is explicit about required code selection criteria, but actual enforcement depends on audit of time/MDM in clinical data not in claim structure; SQL structure provided for flagging codes.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Emergency Department E/M Code Level Must be Based Only on MDM",
+            "description": "For Emergency Department E/M codes (99281-99285), only medical decision making (MDM) may be used to determine code level. Time cannot be used for code selection.",
+            "sql_implementation": "WITH ED_CODES AS ( \n  SELECT code FROM (VALUES \n    ('99281'), ('99282'), ('99283'), ('99284'), ('99285')\n  ) AS t(code)\n)\n\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'ED E/M code ' || L1.procedure_code || ' selection must be based only on MDM, not time.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM ED_CODES)\n  AND (\n    -- Placeholder for evidence of time-based code selection in billing data\n    1 = 1 -- Replace with actual selection flag/audit logic when available\n  );",
+            "logic_confidence": 85,
+            "confidence_justification": "Policy is explicit that only MDM is valid for ED code selection, but actual SQL enforcement depends on evidence of time-based code selection in auxiliary data.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Prevent Double Counting of Distinct Services for E/M Time Selection",
+            "description": "Distinct procedural services performed on the same day as an E/M code may not be included in the total time counted for E/M code level selection.",
+            "sql_implementation": "WITH EM_CODES AS (\n  SELECT code FROM (VALUES \n    ('99202'), ('99203'), ('99204'), ('99205'),\n    ('99211'), ('99212'), ('99213'), ('99214'), ('99215'),\n    ('99221'), ('99222'), ('99223'), ('99231'), ('99232'),\n    ('99233'), ('99234'), ('99235'), ('99236'), ('99238'), ('99239'),\n    ('99281'), ('99282'), ('99283'), ('99284'), ('99285'),\n    ('99304'), ('99305'), ('99306'), ('99307'), ('99308'), ('99309'), ('99310'),\n    ('99315'), ('99316'),\n    ('99341'), ('99342'), ('99344'), ('99345'),\n    ('99347'), ('99348'), ('99349'), ('99350')\n  ) AS t(code)\n)\n\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Distinct procedure service billed same day as E/M code may not be used towards total E/M time.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM EM_CODES)\n  AND EXISTS (\n    SELECT 1 \n    FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.dos_from = L1.dos_from\n      AND L2.procedure_code NOT IN (SELECT code FROM EM_CODES)\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy clearly excludes additional distinct procedures from time calculation; claim line comparison enforces this exclusion.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "New Patient E/M Codes Restricted by Prior Professional Services",
+            "description": "Patient cannot be billed as 'new patient' (99202-99205) if same provider group, specialty, and subspecialty has billed any professional service (E/M or face-to-face service) for that patient within past 3 years.",
+            "sql_implementation": "WITH NEW_PATIENT_CODES AS (\n  SELECT code FROM (VALUES ('99202'), ('99203'), ('99204'), ('99205')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'New patient E/M code billed but patient seen by same specialty and group in past 3 years.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM NEW_PATIENT_CODES)\n  AND EXISTS (\n    SELECT 1\n    FROM claim_line L2\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\n    WHERE C2.patient_id = C1.patient_id\n      AND C2.npi = C1.npi\n      AND L2.dos_from < L1.dos_from\n      AND DATEDIFF(day, L2.dos_from, L1.dos_from) <= 1095\n      AND L2.line_number != L1.line_number\n      AND NOT (L2.procedure_code IN (SELECT code FROM NEW_PATIENT_CODES))\n  );",
+            "logic_confidence": 80,
+            "confidence_justification": "Rule is explicit, but enforcement is limited by available specialty and group identifiers in the schema (only npi, not specialty/subspecialty in the provided data).",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-057"
+}

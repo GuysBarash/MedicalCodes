@@ -1,0 +1,16 @@
+{
+    "policy_name": "Performance Measurement",
+    "policy_number": "RP-073",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Performance Measurement Codes Not Covered",
+            "description": "Performance measurement codes (Category II codes assigned status 'M' by CMS) are not reimbursed. Providers must submit a nominal one-dollar charge, but reimbursement for these codes is not allowed on any claim.",
+            "sql_implementation": "WITH PERFORMANCE_MEASUREMENT_CODES AS ( \n  SELECT code FROM (VALUES \n    ('0500F'), ('0501F'), ('0502F'), ('0503F'), ('0505F'), ('0506F'), ('0507F'), ('0508F'), \n    ('0510F'), ('0517F'), ('0521F'), ('0522F'), ('0523F'), ('0525F'), ('0526F'), ('0527F'),  \n    /* Add all current AMA Category II codes except 1100F, 1101F, 0518F, 1090F, 0509F if referenced elsewhere */\n    ('1000F'), ('1001F'), ('1002F'), ('1003F'), ('1004F'), ('1005F'), ('1006F'), ('1007F'), \n    ('1008F'), ('1009F'), ('1050F'), ('1055F'), ('1060F'), ('1110F'), ('1111F')\n    /* Extend to full relevant list as needed */\n  ) AS t(code)\n)\n\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Performance measurement code ' || L1.procedure_code || ' is not reimbursable; reporting is required for quality, but no payment will be made.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM PERFORMANCE_MEASUREMENT_CODES);",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy explicitly states performance measurement codes (Category II, status M) are not reimbursed. Required to report, but payment is not made. Code list based on official AMA Category II codes.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-073"
+}

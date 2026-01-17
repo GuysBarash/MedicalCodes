@@ -1,0 +1,61 @@
+{
+    "policy_name": "Surgical Techniques, Procedures and Related Services",
+    "policy_number": "RP-029",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Diagnostic Endoscopy Included in Surgical Endoscopy - Not Separately Reported",
+            "description": "Diagnostic endoscopy (e.g., code 43200) is always included as part of a surgical endoscopic procedure (codes 43197, 43198, 43201\u201343232) and should not be separately reimbursed if performed on the same day.",
+            "sql_implementation": "WITH DIAGNOSTIC_ENDOSCOPY AS (\\n  SELECT code FROM (VALUES ('43200')) AS t(code)\\n),\\nSURGICAL_ENDOSCOPY AS (\\n  SELECT code FROM (VALUES ('43197'),('43198'),('43201'),('43202'),('43203'),('43204'),('43205'),('43206'),('43213'),('43214'),('43215'),('43216'),('43217'),('43218'),('43219'),('43220'),('43226'),('43227'),('43228'),('43229'),('43231'),('43232')) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Diagnostic endoscopy code ' || L1.procedure_code || ' is included in surgical endoscopy and not separately reimbursable on same day' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM DIAGNOSTIC_ENDOSCOPY)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code IN (SELECT code FROM SURGICAL_ENDOSCOPY)\\n  );",
+            "logic_confidence": 98,
+            "confidence_justification": "Policy explicitly lists included codes and logic, with no ambiguity.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Endoscopic Biopsy Included with Excision/Removal - Not Separately Reported",
+            "description": "Endoscopic biopsy (e.g., code 43202) performed at the same surgical site as an excision or removal of cyst, tumor, mass, lesion, or polyp (e.g., code 43216) should not be separately reported on the same day. The excision/removal code is reimbursed only.",
+            "sql_implementation": "WITH BIOPSY_CODES AS (\\n  SELECT code FROM (VALUES ('43202')) AS t(code)\\n),\\nEXCISION_CODES AS (\\n  SELECT code FROM (VALUES ('43216')) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Endoscopic biopsy code ' || L1.procedure_code || ' not separately reimbursable with excision/removal code on same surgical site on same day' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM BIOPSY_CODES)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code IN (SELECT code FROM EXCISION_CODES)\\n      AND (L2.modifiers IS NULL OR L1.modifiers NOT LIKE '%59%')\\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy clearly defines code combinations and exception if different surgical sites are documented and supported by modifier -59.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Modifier 59 Required for Separate Site Biopsy with Excision/Removal",
+            "description": "When endoscopic biopsy (e.g., 43202) and excision/removal (e.g., 43216) occur at different surgical sites on the same day, modifier 59 must be appended to the biopsy code to consider separate reimbursement.",
+            "sql_implementation": "WITH BIOPSY_CODES AS (\\n  SELECT code FROM (VALUES ('43202')) AS t(code)\\n),\\nEXCISION_CODES AS (\\n  SELECT code FROM (VALUES ('43216')) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Modifier 59 not present on biopsy code ' || L1.procedure_code || ' billed with excision/removal on different surgical sites on same day; modifier required for coverage' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM BIOPSY_CODES)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code IN (SELECT code FROM EXCISION_CODES)\\n  )\\n  AND (L1.modifiers NOT LIKE '%59%');",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy explicitly requires modifier 59 for reimbursement when services are at different sites.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Single Reporting of Same Technique on Multiple Sites",
+            "description": "If a single endoscopic technique is performed on multiple surgical sites (e.g., multiple esophageal polyps removed by snare technique), the procedure code (e.g., 43217) should only be reported once per claim for the same date of service.",
+            "sql_implementation": "WITH SINGLE_TECHNIQUE_CODES AS (\\n  SELECT code FROM (VALUES ('43217')) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Endoscopic technique code ' || L1.procedure_code || ' reported more than once on same date of service; only one allowed per DOS.' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM SINGLE_TECHNIQUE_CODES)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.procedure_code = L1.procedure_code\\n      AND L2.dos_from = L1.dos_from\\n  );",
+            "logic_confidence": 92,
+            "confidence_justification": "Policy clearly states frequency limitation on same technique per day.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Computer-Assisted Musculoskeletal Surgical Navigation Not Covered",
+            "description": "Computer-assisted musculoskeletal surgical navigation procedures (codes 20985, 0054T, 0055T) are not eligible for reimbursement and should always be denied as non-covered services.",
+            "sql_implementation": "WITH COMPUTER_ASSISTED_CODES AS (\\n  SELECT code FROM (VALUES ('20985'),('0054T'),('0055T')) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Computer-assisted surgical navigation code ' || L1.procedure_code || ' not reimbursable; service not covered.' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM COMPUTER_ASSISTED_CODES);",
+            "logic_confidence": 100,
+            "confidence_justification": "Explicit non-coverage of specific code list with no exceptions.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "Robot-Assisted (S2900) and Microsurgical (69990) Add-on Codes Not Covered",
+            "description": "Add-on codes for robotic (S2900) and microsurgical (69990) techniques are not representative of the surgical procedure performed and should be denied as non-covered services.",
+            "sql_implementation": "WITH NON_COVERED_CODES AS (\\n  SELECT code FROM (VALUES ('S2900'),('69990')) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Add-on code ' || L1.procedure_code || ' for robotic or microsurgical technique is not covered.' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM NON_COVERED_CODES);",
+            "logic_confidence": 100,
+            "confidence_justification": "Policy states these codes are never covered, explicitly.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-029"
+}

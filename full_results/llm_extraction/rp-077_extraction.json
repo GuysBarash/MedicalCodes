@@ -1,0 +1,70 @@
+{
+    "policy_name": "Intraoperative Neurophysiological Monitoring",
+    "policy_number": "RP-077",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "95941 Not Reimbursed for Medicare Advantage Plans",
+            "description": "Procedure code 95941 is not reimbursed for Medicare Advantage members. Providers should report code G0453 instead when appropriate.",
+            "sql_implementation": "WITH MEDICARE_ADV_CODES AS ( \n  SELECT code FROM (VALUES ('95941')) AS t(code) \n) \nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  '95941 is not reimbursed for Medicare Advantage per policy. Use G0453 when appropriate.' AS denial_reason \nFROM claim_line L1 \nJOIN claim C1 ON L1.claim_number = C1.claim_number \nWHERE L1.procedure_code IN (SELECT code FROM MEDICARE_ADV_CODES) \n  AND C1.market_type = 'Medicare Advantage' \n  AND C1.state IN ('PA', 'WV', 'DE', 'NY');",
+            "logic_confidence": 98,
+            "confidence_justification": "Explicit policy statement; applies to a single code, specific to Medicare Advantage market and clear alternative code provided.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Modifiers 26 and TC Not Allowed With Codes 95940 or G0453",
+            "description": "Modifiers 26 and TC must not be billed with procedure codes 95940 or G0453. Claims for these codes with modifier 26 or TC will be denied.",
+            "sql_implementation": "WITH IONM_CODES AS ( \n  SELECT code FROM (VALUES ('95940'), ('G0453')) AS t(code) \n) \nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Modifier 26 or TC not allowed with code ' || L1.procedure_code AS denial_reason \nFROM claim_line L1 \nWHERE L1.procedure_code IN (SELECT code FROM IONM_CODES) \n  AND (L1.modifiers LIKE '%26%' OR L1.modifiers LIKE '%TC%');",
+            "logic_confidence": 98,
+            "confidence_justification": "Explicit prohibition in policy for these codes and modifiers, with complete code list.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Physician Performing Procedure Cannot Bill IONM Codes",
+            "description": "IONM codes may not be billed by the physician performing the operative or anesthesia procedure, as monitoring is included in the global package.",
+            "sql_implementation": "WITH IONM_CODES AS ( \n  SELECT code FROM (VALUES \n    ('92653'), ('95822'), ('95860'), ('95861'), ('95863'), ('95864'), ('95865'), ('95867'), ('95868'), ('95869'), \n    ('95870'), ('95907'), ('95908'), ('95909'), ('95910'), ('95911'), ('95912'), ('95913'), ('95925'), ('95926'), \n    ('95927'), ('95928'), ('95929'), ('95930'), ('95931'), ('95932'), ('95933'), ('95934'), ('95935'), ('95936'), ('95937'), \n    ('95938'), ('95939'), ('95940'), ('95941'), ('G0453')\n  ) AS t(code)\n) \nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'IONM codes may not be billed by the physician performing the operative or anesthesia procedure.' AS denial_reason \nFROM claim_line L1 \nJOIN claim C1 ON L1.claim_number = C1.claim_number \nWHERE L1.procedure_code IN (SELECT code FROM IONM_CODES) \n  AND EXISTS ( \n    SELECT 1 FROM claim_line L2 \n    WHERE L2.claim_number = L1.claim_number \n      AND L2.line_number != L1.line_number \n      AND L2.dos_from = L1.dos_from \n      AND L2.npi = L1.npi \n      AND L2.procedure_code IN ('procedure_codes_for_operating/anesthesia', 'use_local_code_list')) ;",
+            "logic_confidence": 70,
+            "confidence_justification": "Policy language is explicit, but requires external code list for operating/anesthesia procedure codes.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Baseline and Monitoring Studies Billed Once Per Operative Session",
+            "description": "Baseline studies and IONM monitoring studies should not be billed more than once per operative session. Repeat submissions for the same code on the same date will be denied.",
+            "sql_implementation": "WITH BASELINE_CODES AS ( \n  SELECT code FROM (VALUES (`'92653', '95863', '95868', '95911', '95925', '95928', '95938', '92650', '95829', '95864', '95907', '95912', '95926', '95929', '95939', '95955', '92651', '95860', '95865', '95908', '95913', '95927', '95937', '95940', 'G0453', '92652', '95861', '95867', '95910'`)) AS t(code) \n) \nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Baseline or monitoring study billed more than once per operative session.' AS denial_reason \nFROM claim_line L1 \nWHERE L1.procedure_code IN (SELECT code FROM BASELINE_CODES) \n  AND EXISTS ( \n    SELECT 1 FROM claim_line L2 \n    WHERE L2.claim_number = L1.claim_number \n      AND L2.line_number != L1.line_number \n      AND L2.procedure_code = L1.procedure_code \n      AND L2.dos_from = L1.dos_from \n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy clearly states only one billing per session; explicit code list in the document.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "G0453 May Only Be Reported for One-on-One Monitoring",
+            "description": "Code G0453 can only be billed for one-on-one monitoring of a single member. If G0453 is billed by same provider for more than one member for the same time, claim must be denied.",
+            "sql_implementation": "SELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'G0453 cannot be reported for simultaneous monitoring of more than one member.' AS denial_reason \nFROM claim_line L1 \nJOIN claim C1 ON L1.claim_number = C1.claim_number \nWHERE L1.procedure_code = 'G0453' \n  AND EXISTS ( \n    SELECT 1 FROM claim_line L2 \n    JOIN claim C2 ON L2.claim_number = C2.claim_number \n    WHERE L2.procedure_code = 'G0453' \n      AND L2.dos_from = L1.dos_from \n      AND L2.npi = L1.npi \n      AND C2.patient_id != C1.patient_id \n      AND (L2.dos_from = L1.dos_from) \n  );",
+            "logic_confidence": 87,
+            "confidence_justification": "Policy is explicit, but time block overlap may require time segment data not present in schema.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "Mutually Exclusive: Codes 95940 and G0453",
+            "description": "Codes 95940 and G0453 may not be reported together for the same overlapping time of a monitoring session. Both codes billed same day for same patient by same provider are denied.",
+            "sql_implementation": "SELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  '95940 and G0453 may not be reported for the same monitoring session.' AS denial_reason \nFROM claim_line L1 \nJOIN claim C1 ON L1.claim_number = C1.claim_number \nWHERE L1.procedure_code IN ('95940', 'G0453') \n  AND EXISTS ( \n    SELECT 1 FROM claim_line L2 \n    WHERE L2.claim_number = L1.claim_number \n      AND L2.line_number != L1.line_number \n      AND ((L1.procedure_code = '95940' AND L2.procedure_code = 'G0453') \n           OR (L1.procedure_code = 'G0453' AND L2.procedure_code = '95940')) \n      AND L2.dos_from = L1.dos_from \n  );",
+            "logic_confidence": 92,
+            "confidence_justification": "Policy is explicit about mutual exclusion, using same DOS as an available proxy for time overlap in schema.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 7,
+            "rule_name": "Train-of-Four/Neuromuscular Blockade Monitoring Not Covered",
+            "description": "Train-of-four monitoring or any type of neuromuscular blockade testing, including services billed under NOC code 95999, is not separately reimbursed.",
+            "sql_implementation": "SELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Train-of-four/Neuromuscular blockade monitoring (95999) is not separately reimbursed.' AS denial_reason \nFROM claim_line L1 \nWHERE L1.procedure_code = '95999';",
+            "logic_confidence": 100,
+            "confidence_justification": "Policy gives explicit CPT code and coverage statement with no exceptions.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-077"
+}

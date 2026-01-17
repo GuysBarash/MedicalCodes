@@ -1,0 +1,79 @@
+{
+    "policy_name": "Specific Service Daily Maximum",
+    "policy_number": "RP-067",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Manipulation Codes Accumulate to Daily Maximum (Commercial and Medicare Advantage - PA, WV, DE, NY)",
+            "description": "Specified manipulation procedure codes are subject to a daily dollar maximum on allowable charges for services rendered on the same day, applicable in PA, WV, DE, and NY for commercial and Medicare Advantage markets and for claim types UB and 1500.",
+            "sql_implementation": "WITH MANIPULATION_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('98940'), ('98941'), ('98942'), ('98943'), ('S8990')\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'SKIP_POLICY' AS adjudication_action,\\n  'Manipulation codes subject to daily max; refer to pricing logic for adjudication' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM MANIPULATION_CODES)\\n  AND C1.market_type IN ('Commercial', 'Medicare Advantage')\\n  AND C1.state IN ('PA', 'WV', 'DE', 'NY')\\n  AND C1.claim_type_form IN ('UB', '1500');",
+            "logic_confidence": 90,
+            "confidence_justification": "Explicit procedure codes, covered markets, and claim types listed; policy requires pricing logic not implemented here.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Therapy Codes Accumulate to Daily Maximum (Commercial and Medicare Advantage - PA, WV, DE, NY)",
+            "description": "Specified therapy procedure codes are subject to a daily dollar maximum on allowable charges for services rendered on the same day, applicable in PA, WV, DE, and NY for commercial and Medicare Advantage markets and claim types UB and 1500.",
+            "sql_implementation": "WITH THERAPY_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('90912'), ('90913'), ('97010'), ('97012'), ('97014'), ('97016'), ('97018'), ('97022'), ('97024'), ('97026'), ('97028'), ('97032'), ('97033'), ('97034'), ('97035'), ('97036'), ('97039'), ('97110'), ('97112'), ('97113'), ('97116'), ('97124'), ('97129'), ('97130'), ('97139'), ('97140'), ('97150'), ('97164'), ('97168'), ('97169'), ('97170'), ('97171'), ('97172'), ('97530'), ('97533'), ('97535'), ('97537'), ('97542'), ('97545'), ('97546'), ('97750'), ('97755'), ('97760'), ('97761'), ('97763'), ('97799'), ('97810'), ('97811'), ('97813'), ('97814'), ('G0281'), ('G0282'), ('G0283'), ('G0295'), ('G0329'), ('S8930'), ('S8940'), ('S8948'), ('S8950'), ('S8990'), ('S9056')\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'SKIP_POLICY' AS adjudication_action,\\n  'Therapy codes subject to daily max; refer to pricing logic for adjudication' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM THERAPY_CODES)\\n  AND C1.market_type IN ('Commercial', 'Medicare Advantage')\\n  AND C1.state IN ('PA', 'WV', 'DE', 'NY')\\n  AND C1.claim_type_form IN ('UB', '1500');",
+            "logic_confidence": 90,
+            "confidence_justification": "Explicit therapy codes, markets, and claim types provided; note on pricing logic not implemented.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Manipulation Daily Maximum (New York-specific code list)",
+            "description": "A specific set of manipulation codes for NY are subject to the daily dollar maximum. These apply for all services rendered on the same day to a patient.",
+            "sql_implementation": "WITH NY_MANIP_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('97012'), ('97014'), ('97016'), ('97018'), ('97022'), ('97026'), ('97028'), ('97032'), ('97033'), ('97034'), ('97035'), ('97036'), ('97039'), ('97110'), ('97112'), ('97113'), ('97116'), ('97124'), ('97127'), ('97129'), ('97139'), ('97140'), ('97150'), ('97164'), ('97168'), ('97169'), ('97170'), ('97171'), ('97172'), ('97530'), ('97533'), ('97535'), ('97537'), ('97542'), ('97545'), ('97546'), ('98925'), ('98926'), ('98927'), ('98928'), ('98929'), ('98940'), ('98941'), ('98942'), ('G0283')\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'SKIP_POLICY' AS adjudication_action,\\n  'NY manipulation codes subject to daily max; refer to pricing logic' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM NY_MANIP_CODES)\\n  AND C1.state = 'NY';",
+            "logic_confidence": 95,
+            "confidence_justification": "Exact NY-specific code list is provided in the policy text.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "NY Daily Maximum - Therapy Codes",
+            "description": "A specific set of therapy codes for NY are subject to the daily dollar maximum for all services rendered on the same day.",
+            "sql_implementation": "WITH NY_THERAPY_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('97012'), ('97014'), ('97016'), ('97018'), ('97022'), ('97024'), ('97026'), ('97028'), ('97032'), ('97033'), ('97034'), ('97035'), ('97036'), ('97039'), ('97110'), ('97112'), ('97113'), ('97116'), ('97124'), ('97129'), ('97130'), ('97139'), ('97140'), ('97150'), ('97164'), ('97168'), ('97169'), ('97139'), ('97168'), ('97530'), ('97533'), ('97535'), ('97537'), ('97542'), ('97545'), ('97546'), ('97750'), ('97755'), ('97760'), ('97761'), ('97799')\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'SKIP_POLICY' AS adjudication_action,\\n  'NY therapy codes subject to daily max; refer to pricing logic' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM NY_THERAPY_CODES)\\n  AND C1.state = 'NY';",
+            "logic_confidence": 92,
+            "confidence_justification": "NY therapy procedure codes clearly listed.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "NY Therapy Evaluation (97161-97163, 97165-97167) Separately Payable",
+            "description": "Initial therapy evaluation codes (97161-97163, 97165-97167) are excluded from the daily maximum and are separately payable.",
+            "sql_implementation": "WITH INITIAL_EVAL_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('97161'), ('97162'), ('97163'), ('97165'), ('97166'), ('97167')\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'SKIP_POLICY' AS adjudication_action,\\n  'Initial therapy evaluation code is separately payable, not subject to the daily maximum' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM INITIAL_EVAL_CODES)\\n  AND C1.state = 'NY';",
+            "logic_confidence": 95,
+            "confidence_justification": "Explicit statement codes are carved out from daily maximum.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "NY Re-evaluation Codes Applied to Daily Maximum",
+            "description": "Re-evaluation codes (97164, 97168) in NY accumulate to the daily maximum and are not separately payable.",
+            "sql_implementation": "WITH REEVAL_CODES AS (\\n  SELECT code FROM (VALUES ('97164'), ('97168')) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'SKIP_POLICY' AS adjudication_action,\\n  'Re-evaluation codes applied to daily maximum in NY' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM REEVAL_CODES)\\n  AND C1.state = 'NY';",
+            "logic_confidence": 95,
+            "confidence_justification": "Direct policy statement that re-evaluation codes are included in daily max.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 7,
+            "rule_name": "E/M Codes (99202-99205, 99211-99215) Applied to Daily Max Except With Modifier 25 (NY)",
+            "description": "Evaluation & Management codes (99202-99205, 99211-99215) are included in the daily maximum by default in NY, unless billed with modifier 25, in which case they are separately payable, limited to 4 per year.",
+            "sql_implementation": "WITH EM_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('99202'), ('99203'), ('99204'), ('99205'), ('99211'), ('99212'), ('99213'), ('99214'), ('99215')\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  CASE WHEN L1.modifiers LIKE '%25%' THEN 'SKIP_POLICY' ELSE 'SKIP_POLICY' END AS adjudication_action,\\n  CASE WHEN L1.modifiers LIKE '%25%' THEN 'E/M code with modifier 25 is separately payable in NY (max 4 times/year, frequency not checked here)' \\n       ELSE 'E/M code applied to daily maximum in NY' END AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM EM_CODES)\\n  AND C1.state = 'NY';",
+            "logic_confidence": 90,
+            "confidence_justification": "Explicit code and logic for modifier 25, notes on annual limit noted but not implemented.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 8,
+            "rule_name": "Noncovered Manipulation Code 98943 in NY",
+            "description": "Code 98943 is non-covered in NY and not eligible for reimbursement.",
+            "sql_implementation": "SELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Manipulation code 98943 is non-covered in NY' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code = '98943'\\n  AND C1.state = 'NY';",
+            "logic_confidence": 100,
+            "confidence_justification": "Policy explicitly states code 98943 is not included and is non-covered in NY.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-067"
+}

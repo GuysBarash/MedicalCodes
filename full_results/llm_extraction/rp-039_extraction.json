@@ -1,0 +1,52 @@
+{
+    "policy_name": "Outpatient Services Prior To An Inpatient Admission",
+    "policy_number": "RP-039",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Outpatient Diagnostic Services Within 3-Day Window Bundled into Inpatient Claim",
+            "description": "Outpatient diagnostic services furnished within 3 days prior to and including the date of inpatient admission at the same facility or affiliated entity, for a related diagnosis, must not be separately reimbursed and are considered part of the inpatient claim.",
+            "sql_implementation": "WITH DIAGNOSTIC_CODES AS (\n  SELECT code FROM (VALUES \n    ('80048'), ('80053'), ('81000'), ('93005'), ('71020'), ('36415'), ('85025'), ('84443'), ('82306'), ('80061'), ('80076'), ('82947'), ('83735')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Outpatient diagnostic service within 3-day window prior to related inpatient admission - bundle into inpatient claim.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM DIAGNOSTIC_CODES)\n  AND EXISTS (\n    SELECT 1 \n    FROM claim_line L2\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\n    WHERE C2.patient_id = C1.patient_id\n      AND L2.dos_from BETWEEN DATEADD(day, -3, L1.dos_from) AND L1.dos_from\n      AND L2.procedure_code LIKE 'INPT%'\n      AND C2.npi = C1.npi\n      AND L2.diagnosis_codes = L1.diagnosis_codes\n  );",
+            "logic_confidence": 85,
+            "confidence_justification": "Policy is explicit about 3-day window, but diagnostic code list is illustrative; hospital inpatient indication may require standardized code set.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Outpatient Observation and Pre-Admission Testing Bundled if Related to Inpatient Admission",
+            "description": "Observation services and Pre-Admission Testing performed within a 3-day window prior to a related inpatient admission at the same facility or system must be bundled with the inpatient claim and are not separately reimbursable.",
+            "sql_implementation": "WITH OBS_PAT_CODES AS (\n  SELECT code FROM (VALUES \n    ('99217'), ('99218'), ('99219'), ('99220'), ('99234'), ('99235'), ('99236'), -- Observation codes\n    ('99024'), ('99241'), ('99242') -- Sample pre-admission testing codes\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Observation/Pre-Admission service within 3-day window prior to related inpatient admission - bundle into inpatient claim.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM OBS_PAT_CODES)\n  AND EXISTS (\n    SELECT 1 \n    FROM claim_line L2\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\n    WHERE C2.patient_id = C1.patient_id\n      AND L2.dos_from BETWEEN DATEADD(day, -3, L1.dos_from) AND L1.dos_from\n      AND L2.procedure_code LIKE 'INPT%'\n      AND C2.npi = C1.npi\n      AND L2.diagnosis_codes = L1.diagnosis_codes\n  );",
+            "logic_confidence": 85,
+            "confidence_justification": "Rule is clear, but depends on correct mapping of specific codes for observation/PAT, and related diagnosis logic.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Chemotherapy and Outpatient Surgery Not Bundled Unless Same Day as Admission (Commercial Only)",
+            "description": "Chemotherapy and outpatient surgery performed within the 3-day window before inpatient admission (but not on the same day) must not be bundled into the inpatient claim and may be independently reimbursed. If performed on the same day as admission, they must be included on the inpatient claim.",
+            "sql_implementation": "WITH CHEMO_SURGERY_CODES AS (\n  SELECT code FROM (VALUES \n    ('96413'), ('96415'), ('96416'), ('96417'), -- Chemo codes\n    ('99285'), ('47562'), ('47563'), ('44970'), ('45378') -- Common outpatient surgery codes\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  CASE WHEN L1.dos_from = L2.dos_from THEN 'DENY' ELSE 'SKIP_POLICY' END AS adjudication_action,\n  CASE WHEN L1.dos_from = L2.dos_from \n    THEN 'Chemotherapy or outpatient surgery performed on admission day must be bundled into inpatient claim.'\n    ELSE 'Chemotherapy or outpatient surgery may be independently billed if not on admission day.' END AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nJOIN claim_line L2 ON L2.claim_number = L1.claim_number\n  AND L2.line_number != L1.line_number\n  AND L2.procedure_code LIKE 'INPT%'\nWHERE L1.procedure_code IN (SELECT code FROM CHEMO_SURGERY_CODES)\n  AND C1.market_type = 'Commercial'\n  AND DATEDIFF(day, L1.dos_from, L2.dos_from) BETWEEN 0 AND 3;",
+            "logic_confidence": 80,
+            "confidence_justification": "Rule is clear for commercial policies and depends on explicit code selection; may need expansion for all outpatient surgery/chemo codes.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Maternity-Related Diagnostic and Emergency Services Not Bundled Prior to Admission",
+            "description": "For outpatient diagnostic or ED services with maternity-related diagnoses performed prior to inpatient admission, services should not be bundled and may be independently reimbursed.",
+            "sql_implementation": "WITH MATERNITY_DIAGNOSIS_CODES AS (\n  SELECT code FROM (VALUES \n    ('O00'), ('O01'), ('O02'), ('O03'), ('O04'), ('O05'), ('O06'), ('O07'), ('O08'), ('O09'), ('O10'), ('O11'), ('O12'), ('O13'), ('O14'), ('O15'), ('O16'), ('O20'), ('O21'), ('O22'), ('O23'), ('O24'), ('O25'), ('O26'), ('O28'), ('O29'), ('O30')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'SKIP_POLICY' AS adjudication_action,\n  'Maternity-related outpatient diagnostic/ED services should not be bundled into inpatient claim.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE (L1.procedure_code IN ('99281','99282','99283','99284','99285') OR L1.procedure_code IN (SELECT code FROM DIAGNOSTIC_CODES))\n  AND (\n    L1.diagnosis_codes LIKE 'O%'\n    OR EXISTS (SELECT 1 FROM MATERNITY_DIAGNOSIS_CODES M WHERE L1.diagnosis_codes LIKE M.code || '%')\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy explicit for maternity-related diagnoses; ICD-10 code range and ED/diagnostic code patterns are clear.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Professional Inpatient Preoperative Care Bundled Unless Unusual or Preventive Medical Care",
+            "description": "Professional preoperative care within 3 days prior to inpatient admission is bundled into inpatient reimbursement, unless the care is deemed unusually complex or for attempts to avoid surgery (at plan discretion).",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Professional preoperative care within 3 days prior to inpatient admission is bundled into inpatient claim.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN ('99221','99222','99223','99238','99024')\n  AND EXISTS (\n    SELECT 1 \n    FROM claim_line L2\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\n    WHERE C2.patient_id = C1.patient_id\n      AND L2.dos_from BETWEEN DATEADD(day, -3, L1.dos_from) AND L1.dos_from\n      AND L2.procedure_code LIKE 'INPT%'\n      AND C2.npi = C1.npi\n  );",
+            "logic_confidence": 75,
+            "confidence_justification": "Rule clear for standard preop care but has unspecified exceptions requiring plan review; can automate general denials.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-039"
+}

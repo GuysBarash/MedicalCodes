@@ -1,0 +1,52 @@
+{
+    "policy_name": "Electrocardiogram and Medical Imaging Interpretation",
+    "policy_number": "RP-013",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "No reimbursement for second ECG interpretation in non-emergency cases",
+            "description": "A physician's interpretation of an ECG is not reimbursed if another physician has already been paid for the same ECG interpretation for a non-emergency condition.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Second ECG interpretation denied: first paid claim for ECG already exists and non-emergency condition.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN ('93000', '93005', '93010') -- Common ECG codes\n  AND NOT (L1.modifiers LIKE '%ET%')\n  AND EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.procedure_code = L1.procedure_code\n      AND L2.dos_from = L1.dos_from\n      AND NOT (L2.modifiers LIKE '%ET%')\n  );",
+            "logic_confidence": 92,
+            "confidence_justification": "Policy explicitly states non-emergency repeat ECG interpretations are not separately reimbursed. Code interpretation relied on standard ECG procedure codes.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Reinterpretation of ECG allowed in emergency with ET modifier",
+            "description": "Payment for second ECG interpretation is allowed only when the ET (emergency treatment) modifier is present, indicating an emergency situation.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'SKIP_POLICY' AS adjudication_action,\n  'ECG interpretation allowed under emergency conditions (ET modifier present).' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN ('93000', '93005', '93010')\n  AND L1.modifiers LIKE '%ET%';",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy clearly specifies exception for emergency with ET modifier. No ambiguity.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Only one interpretation of medical imaging reimbursed unless unusual circumstances (modifier 77)",
+            "description": "Only a single interpretation of x-ray, CT, MRI, or ultrasound is reimbursed per imaging study. A second interpretation may be paid only if unusual circumstances are documented and modifier 77 is used.",
+            "sql_implementation": "WITH IMAGING_CODES AS (\n  SELECT code FROM (VALUES \n    ('71010'), ('71020'), ('72125'), ('72126'), ('72127'), -- examples for X-ray and CT\n    ('70551'), ('70552'), ('74176'), ('74177'), -- MRI and CT abdomen/head\n    ('76641'), ('76642'), ('76700'), ('76705') -- Ultrasound breast/abdomen/retroperitoneal\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Second interpretation of the same imaging study denied unless modifier 77 is present.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM IMAGING_CODES)\n  AND NOT (L1.modifiers LIKE '%77%' OR L1.modifiers LIKE '%ET%')\n  AND EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.procedure_code = L1.procedure_code\n      AND L2.dos_from = L1.dos_from\n      AND NOT (L2.modifiers LIKE '%77%' OR L2.modifiers LIKE '%ET%')\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy directly states only one payment allowed except with modifier 77 (or ET in emergency). Imaging code set uses common examples; can be expanded as needed.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Second imaging interpretation allowed with unusual circumstances (modifier 77)",
+            "description": "A repeat interpretation for imaging is payable if modifier 77 is present, indicating unusual circumstances.",
+            "sql_implementation": "WITH IMAGING_CODES AS (\n  SELECT code FROM (VALUES \n    ('71010'), ('71020'), ('72125'), ('72126'), ('72127'), \n    ('70551'), ('70552'), ('74176'), ('74177'),\n    ('76641'), ('76642'), ('76700'), ('76705')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'SKIP_POLICY' AS adjudication_action,\n  'Imaging interpretation allowed with modifier 77 for unusual circumstances.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM IMAGING_CODES)\n  AND L1.modifiers LIKE '%77%';",
+            "logic_confidence": 95,
+            "confidence_justification": "Modifier 77 usage and logic are unambiguously specified in the policy.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Imaging repeat interpretation allowed for emergencies with ET modifier",
+            "description": "If an immediate interpretation of an imaging study is required (emergency), claim lines with the ET modifier are payable even if a hospital interpretation exists.",
+            "sql_implementation": "WITH IMAGING_CODES AS (\n  SELECT code FROM (VALUES \n    ('71010'), ('71020'), ('72125'), ('72126'), ('72127'),\n    ('70551'), ('70552'), ('74176'), ('74177'),\n    ('76641'), ('76642'), ('76700'), ('76705')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'SKIP_POLICY' AS adjudication_action,\n  'Imaging interpretation allowed under emergency conditions with ET modifier.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM IMAGING_CODES)\n  AND L1.modifiers LIKE '%ET%';",
+            "logic_confidence": 95,
+            "confidence_justification": "Emergency (ET modifier) situations are clearly outlined as payable exceptions.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-013"
+}

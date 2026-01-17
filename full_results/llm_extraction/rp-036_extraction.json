@@ -1,0 +1,43 @@
+{
+    "policy_name": "Preventable Serious Adverse Events",
+    "policy_number": "RP-036",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Denial of Services Related to Preventable Serious Adverse Events (PSAEs)",
+            "description": "Any claim line for a service directly related to a preventable serious adverse event (including wrong surgery, surgery on wrong body part, wrong patient, retained foreign object, etc.) is not covered. This applies to all markets and claim types. Subsequent services required to correct or treat problems created by a PSAE that occurred under the provider's control are also not covered.",
+            "sql_implementation": "WITH PSAE_MODIFIERS AS (\\n  SELECT code FROM (VALUES \\n    ('PA'), ('PB'), ('PC')\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Service denied: Claim line includes a modifier indicating a preventable serious adverse event (PSAE). PSAE-related and subsequent corrective services are not covered.' AS denial_reason\\nFROM claim_line L1\\nWHERE (L1.modifiers LIKE '%PA%' OR L1.modifiers LIKE '%PB%' OR L1.modifiers LIKE '%PC%');",
+            "logic_confidence": 98,
+            "confidence_justification": "Policy explicitly defines non-coverage of PSAEs and lists corresponding modifiers, with clear directive to deny such claim lines.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Wrong Surgery Event Modifier Requirement for Facility and Professional Claims",
+            "description": "All lines for outpatient facility, ASC, and professional claims reporting a wrong surgery event must have modifier PA, PB, or PC appended and will be denied as not covered. Member must be held harmless.",
+            "sql_implementation": "WITH WSE_MODIFIERS AS (\\n  SELECT code FROM (VALUES \\n    ('PA'), ('PB'), ('PC')\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Service denied: Modifier ' || (CASE WHEN L1.modifiers LIKE '%PA%' THEN 'PA' WHEN L1.modifiers LIKE '%PB%' THEN 'PB' ELSE 'PC' END) || ' indicates wrong surgery event; not covered.' AS denial_reason\\nFROM claim_line L1\\nWHERE (L1.modifiers LIKE '%PA%' OR L1.modifiers LIKE '%PB%' OR L1.modifiers LIKE '%PC%');",
+            "logic_confidence": 97,
+            "confidence_justification": "Direct modifier logic, detailed in multiple sections and consistently applied; clear member protection indicated.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Wrong Surgery Event Provider Group Exclusion",
+            "description": "All providers in the same group as the provider who committed a PSAE are not eligible for payment for services to correct or treat problems created by the PSAE. Applies to all commercial and Medicare Advantage claims.",
+            "sql_implementation": "SELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Service denied: Provider group involved in initial PSAE not eligible for corrective services related to the event.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE (L1.modifiers LIKE '%PA%' OR L1.modifiers LIKE '%PB%' OR L1.modifiers LIKE '%PC%');",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy explicit on group exclusion logic when PSAE occurs; no provider group column in schema so limited to modifier logic on claim.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Denial for Codes Representing PSAEs (Diagnosis Driven)",
+            "description": "Any inpatient claim line containing a PSAE diagnosis code (e.g., wrong surgery, surgical complications listed in Appendix A) is not covered. Applies to both DRG and non-DRG claims; inpatient claim lines with these codes must be denied.",
+            "sql_implementation": "-- List is partial and as an example, expand with policy's Appendix A ICD codes as available\\nWITH PSAE_DIAG_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('E876.5'), ('T81.505A'), ('Y65.51'), ('NQF_surgical_error_diag_code1'), ('NQF_surgical_error_diag_code2') -- Extend with full list\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Service denied: Diagnosis code indicates a preventable serious adverse event or wrong surgery.' AS denial_reason\\nFROM claim_line L1\\nWHERE EXISTS (\\n  SELECT 1 FROM PSAE_DIAG_CODES\\n  WHERE L1.diagnosis_codes LIKE code || '%'\\n);",
+            "logic_confidence": 80,
+            "confidence_justification": "Policy mandates denial for PSAE claims based on diagnosis codes; requires external mapping of ICD codes from Appendix A text.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-036"
+}

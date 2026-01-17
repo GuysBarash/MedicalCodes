@@ -1,0 +1,112 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-041 
+Subject:  Services Not Separately Reimbursed  
+Effective Date:  December 17, 2018  End Date:   
+Issue Date:  September 22 , 202 5 Revised Date :    September  2025  
+Date Reviewed:  September  2025  
+Source:  Reimbursement Policy  
+ 
+ 
+ 
+COMMERCIAL REIMBURSEMENT GUIDELINES:  
+ 
+Professional (1500) claims  
+The p rocedure codes listed below are considered not separately reimbursed by The Plan. Reimbursement 
+for these services is inherently included in the global allowance for other services not specified. If 
+submitted, these services will be rejected and non -billable to the Member.   
+Items considered part of a provider's overhead expense should not be billed separately from professional 
+services. The cost of supplies (e.g., suture removal kits, surgical trays, electrodes) used in providing a 
+covered professional service is included in the allowance for that professional service and should not be 
+billed separately. Separate payment will not be made for any overhead expense.  
+Effective July 6, 2020, reimbursement for code 69210 may not be retained if the service was only  
+conducted to gain better visualization of the ear canal. The cerumen must be impacted and causing 
+symptoms. Removal of the impacted cerumen must involve instrumentation (e.g. forceps, suction, curettes) 
+and be performed, as well as documented by, the physi cian and not another office staff.   
+Applicable Codes : 
+20930  92355  93740  ***98006  99078  *99483  J1642  Q4016  Q4033  Q4050  
+20936  92358  93770  ***98007  99080  A4220  Q3031  Q4017  Q4034  Q4051  
+22841  92371  94005  ***98008  99090  A4262  Q4001  Q4018  Q4035  R0076  
+34839  92531  94150  ***98009  99100  A4263  Q4002  Q4019  Q4036  S0395  Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy.  
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan.  
+HISTORY VERSIONPage 2 of 3 
+ 
+ 36000  92532  94760  ***98010  99116  A4270  Q4003  Q4020  Q4037  S3600  
+36416  92533  94761  ***98011  99135  A4300  Q4004  Q4021  Q4038  S3601  
+38204  92534  96902  ***98012  99140  A4550  Q4005  Q4022  Q4039  S8450  
+69209  92605  97010  ***98013  99172  A4556  Q4006  Q4023  Q4040  S8451  
+69210  92606  97602  ***98014  99173  A4557  Q4007  Q4024  Q4041  S8452  
+76140  92618  ***98000  ***98015  99366  A4558  Q4008  Q4025  Q4042  S9110  
+90885  92921  ***98001  **99000  99367  A4565  Q4009  Q4026  Q4043  S9430  
+*90887  92925  ***98002  **99001  99368  A4570  Q4010  Q4027  Q4044  S9981  
+90889  92929  ***98003  99002  *99374  A4580  Q4011  Q4028  Q4045  S9982  
+92260  92934  ***98004  *99024  *99377  A4590  Q4012  Q4029  Q4046    
+92352  92938  ***98005  99070  *99378  E0445  Q4013  Q4030  Q4047    
+*Note : Codes 90887, 99024, 99374, 99377, 99378, 99379, 99380 and 99483 are not separately 
+reimbursed after July 6, 2023. For New York, codes  90887, 99024, 99377, 99378, 99379, and 
+99380, were always not separately reimbursed.  
+**Note : In all regions, codes 99000 and 99001 will no longer be separately reimbursed after July 6, 2023.  
+***Note : Codes 98000 -98015 are separately  reimbursed in New York only .  
+ 
+Facility (UB) claims  
+Depending on the provider’s contracted methodology , the policy may be applied post -pay for hot and cold 
+packs  (code  97010) . 
+ 
+MEDICARE ADVANTAGE REIMBURSEMENT GUIDELINES:  
+Professional (1500) claims  
+The Plan does not allow separate reimbursement for codes identified by CMS on the Medicare Physician 
+Fee Schedule with a status B. Codes deemed to be status B are considered bundled with other services 
+and will not be separately reimbursed.  
+ 
+Facility (UB) claims  
+Depending on the provider’s contracted methodology , the policy may be applied post -pay for hot and cold 
+packs (code 97010).  
+ 
+ADDITIONAL BILLING INFORMATION, REFERENCES AND GUIDELINES:  
+• American Association of Family Physicians; The American Academy of Otolaryngology -Head and 
+Neck Surgery https://www.aafp.org/news/health -of-the-public/20170109cerumengdln.html  
+POLICY UPDATE HISTORY INFORMATION:  
+12 / 2018  Implementation  
+12 / 2018  Added codes 99487, 99489, 99490, 99491  Page 3 of 3 
+ 
+ 9 / 2019  Added codes S9430  
+4 / 2020  Removed codes 99484, 99487, 99489, 99490, 99491, 99492, 99493, 99494. Added not e 
+regarding COVID -19 temporary policy waiver for codes indicated  
+6 / 2020  Temporary policy waiver extended to September 30, 2020  
+7 / 2020  Added policy applicable to Medicare Advantage. Added codes 20930, 69209, 99071, 
+99080, 99366, 99367, 99368, J1642, S9981, S9982  
+9 / 2020  Temporary policy waiver extended to December 31, 2020  
+10 / 2020  Added notification exception for codes 99000 and 99001 regarding PHE  
+12 / 2020  Added code 99072  
+1 / 2021  Temporary policy wavier extended until the PHE expires  
+2 / 2021  Added code U0005. Added E/M direction when billed with G2023 and G2024  
+4 / 2021  Added code G2211  
+11 / 2021  Added NY region applicable to the policy for Commercial. Removed code 90863. Noted 
+NY variation for codes 90887, 99024, 99340, 99377, 99378, 99379, 99380, 99702 and 
+U0005  
+1 / 2022  Added DE Medicare Advantage applicable to the policy  and a dded code 90885  
+3 / 2022  Added codes 99100, 99116, 99135  and 99140  
+4 / 2022  Added codes 34839, 92352, 92353, 92354, 92355, 92358, 92371, 92534, G0501, Q3031, 
+E0445  
+1 / 2023  Removed codes 15850 and 99340  
+5 / 2023  Added codes 38204, 90889, 92605, 92606, 92618, 93740 and R0076  
+7 / 2023  Removed PHE exception notes and  codes U0005, G2023, G2024 and changed direction 
+for codes 99000, 99001, 90887, 99024, 99374, 99377, 99378, 99379, 99380, 99483  
+8 / 2023  Applied policy applicable to UB and direction specific to UB  
+1 / 2024  Removed code G2211  
+4 / 2024  Added code 76140  
+1 / 2025  Added code 96041  and 98000 -98016  
+3 / 2025  Removed code 98016  
+5 / 2025  Removed code 96041  
+9 / 2025  Removed policy application to New York for codes 980 00-98015  
+ 
+ 

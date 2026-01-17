@@ -1,0 +1,52 @@
+{
+    "policy_name": "Continuous Rental of Life Sustaining DME",
+    "policy_number": "RP-070",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Life Sustaining DME Codes Eligible for Continuous Rental",
+            "description": "Designated life sustaining DME codes can be rented continuously as long as medical need exists. Rental payments for these codes are not subject to the typical purchase price cap.",
+            "sql_implementation": "WITH LIFE_SUSTAINING_DME AS (\\n  SELECT code FROM (VALUES \\n    ('E0194'), ('E0424'), ('E0431'), ('E0433'), ('E0434'), ('E0439'), \\n    ('E0465'), ('E0466'), ('E0467'), ('E0471'), ('E0472'), ('E1390'), \\n    ('E1391'), ('E1392'), ('K0738')\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'SKIP_POLICY' AS adjudication_action,\\n  'Life sustaining DME code ' || L1.procedure_code || ' eligible for continuous rental; not subject to purchase price cap.' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM LIFE_SUSTAINING_DME);",
+            "logic_confidence": 100,
+            "confidence_justification": "Codes and rule for continuous rental of life sustaining DME are explicitly listed in the policy.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "DME Rental Payments May Not Exceed Allowable Purchase Price (Non-Life Sustaining)",
+            "description": "For DME rentals not classified as life sustaining, total rental payments for a given claim should not exceed the allowable purchase price. Further monthly rental claims after reaching the purchase price are denied.",
+            "sql_implementation": "WITH LIFE_SUSTAINING_DME AS (\\n  SELECT code FROM (VALUES \\n    ('E0194'), ('E0424'), ('E0431'), ('E0433'), ('E0434'), ('E0439'), \\n    ('E0465'), ('E0466'), ('E0467'), ('E0471'), ('E0472'), ('E1390'), \\n    ('E1391'), ('E1392'), ('K0738')\\n  ) AS t(code)\\n),\\nRENTAL_CLAIMS AS (\\n  SELECT \\n    L1.claim_number,\\n    L1.procedure_code,\\n    L1.line_number,\\n    L1.amount_billed,\\n    SUM(L2.amount_billed) OVER (PARTITION BY L1.claim_number, L1.procedure_code) AS total_rent_paid\\n  FROM claim_line L1\\n  JOIN claim_line L2\\n    ON L1.claim_number = L2.claim_number\\n    AND L1.procedure_code = L2.procedure_code\\n    AND L2.line_number <= L1.line_number\\n  WHERE L1.procedure_code NOT IN (SELECT code FROM LIFE_SUSTAINING_DME)\\n)\\nSELECT \\n  claim_number,\\n  line_number,\\n  'DENY' AS adjudication_action,\\n  'DME rental payment exceeds allowable purchase price and is not life sustaining.' AS denial_reason\\nFROM RENTAL_CLAIMS\\nWHERE total_rent_paid > /*ALLOWABLE_PURCHASE_PRICE*/ 0;",
+            "logic_confidence": 70,
+            "confidence_justification": "Rule is explicit, but purchase price value is not provided and must be populated externally.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Experimental/Investigational DME is Not Covered",
+            "description": "Experimental or investigational services, regardless of place of service, are not covered and will be denied.",
+            "sql_implementation": "SELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'DME claim denied: service is experimental or investigational.' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (/*EXPERIMENTAL_DME_CODE_LIST*/)\\n;",
+            "logic_confidence": 60,
+            "confidence_justification": "Policy states E/I services are not covered but does not specify a code list; requires supplemental reference data.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "DME Monthly Rentals Should Be Range Dated on Same Claim Line",
+            "description": "DME monthly rental services should be billed on a single claim line with a date range corresponding to the rental period. Splitting monthly rentals over multiple lines for the same item may be denied.",
+            "sql_implementation": "WITH DME_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('E0194'), ('E0424'), ('E0431'), ('E0433'), ('E0434'), ('E0439'), \\n    ('E0465'), ('E0466'), ('E0467'), ('E0471'), ('E0472'), ('E1390'), \\n    ('E1391'), ('E1392'), ('K0738')\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'DME monthly rental must be range dated on single claim line.' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM DME_CODES)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.procedure_code = L1.procedure_code\\n      AND L2.line_number != L1.line_number\\n      AND DATEDIFF(day, L2.dos_from, L1.dos_from) < 32\\n  );",
+            "logic_confidence": 80,
+            "confidence_justification": "Policy makes clear administrative intent but implementation requires assumption on how split lines are detected.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "DME Not Covered for Inpatient Procedures Except in Special Circumstances",
+            "description": "Continuous rental of life sustaining DME is typically only covered as an outpatient service, unless there are special circumstances, such as co-morbid conditions, that require inpatient monitoring.",
+            "sql_implementation": "WITH LIFE_SUSTAINING_DME AS (\\n  SELECT code FROM (VALUES \\n    ('E0194'), ('E0424'), ('E0431'), ('E0433'), ('E0434'), ('E0439'), \\n    ('E0465'), ('E0466'), ('E0467'), ('E0471'), ('E0472'), ('E1390'), \\n    ('E1391'), ('E1392'), ('K0738')\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Continuous rental of life sustaining DME is not covered as inpatient except in special circumstances.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM LIFE_SUSTAINING_DME)\\n  AND C1.claim_type_form = 'UB'\\n  AND /*no evidence of special circumstance*/ 1=1;",
+            "logic_confidence": 75,
+            "confidence_justification": "Rule is present in policy, but detection of 'special circumstances' needs additional clinical/context verification not available in schema.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-070"
+}

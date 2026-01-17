@@ -1,0 +1,16 @@
+{
+    "policy_name": "Eye Procedures Done in Stages or Sessions",
+    "policy_number": "RP-024",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Single Reimbursement for Staged Eye Procedure Codes Within Postoperative Period",
+            "description": "The specified eye procedure codes are reimbursed only once per provider per patient within the postoperative period, regardless of the number of sessions required. The same code reported by the same provider within the established postoperative period is not reimbursed again unless performed on the other eye or a different segment with appropriate documentation.",
+            "sql_implementation": "WITH EYE_PROC_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('65855'), ('66762'), ('66821'), ('66840'), ('67101'), ('67105'), ('67141'), ('67145'),\\n    ('67208'), ('67210'), ('67218'), ('67220'), ('67227'), ('67228'), ('67229')\\n  ) AS t(code)\\n),\\nPOSTOP_PERIODS AS (\\n  SELECT code, postop_days\\n  FROM (VALUES\\n    ('65855',90), ('66762',90), ('66821',90), ('66840',90), ('67101',90), ('67105',90),\\n    ('67141',90), ('67145',90), ('67208',90), ('67210',90), ('67218',90), ('67220',90),\\n    ('67227',90), ('67228',90), ('67229',90)\\n  ) AS t(code, postop_days)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Procedure code ' || L1.procedure_code || ' is not reimbursable when billed more than once within the postoperative period by the same provider.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nJOIN POSTOP_PERIODS P ON L1.procedure_code = P.code\\nWHERE L1.procedure_code IN (SELECT code FROM EYE_PROC_CODES)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\\n    WHERE L2.procedure_code = L1.procedure_code\\n      AND L2.npi = L1.npi\\n      AND L2.patient_id = L1.patient_id\\n      AND L2.line_number != L1.line_number\\n      AND DATEDIFF(day, L2.dos_from, L1.dos_from) BETWEEN 0 AND P.postop_days\\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Rule language, code list, and postoperative repeat prohibition are explicit and straightforward.",
+            "rule_classification": "Overutilization"
+        }
+    ],
+    "document name": "rp-024"
+}

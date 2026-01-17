@@ -240,7 +240,7 @@ if __name__ == '__main__':
         llm_extraction.mkdir(exist_ok=True)
         html_reports_dir.mkdir(exist_ok=True)
 
-    section_llm_setup = False
+    section_llm_setup = True
     if section_llm_setup:
         credentials_path = root / "src" / "creds.json"
         creds = json.load(open(credentials_path))
@@ -441,7 +441,7 @@ if __name__ == '__main__':
             with interim_results_path.open("w", encoding="utf-8") as f:
                 json.dump(json_safe(results), f, indent=4)
 
-    section_llm_results_to_HTML = False
+    section_llm_results_to_HTML = True
     if section_llm_results_to_HTML:
         llm_extraction_paths = list(llm_extraction.glob("*_extraction.json"))
         for extraction_path in llm_extraction_paths:

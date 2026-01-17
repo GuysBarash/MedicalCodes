@@ -1,0 +1,43 @@
+{
+    "policy_name": "Government Supplied Vaccinations and Antibody Treatments",
+    "policy_number": "RP-064",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "No Reimbursement for State or Federally Supplied Vaccines with Modifier SL",
+            "description": "Vaccines identified as supplied at no cost to the provider, reported with modifier SL, are not separately reimbursable. Only the administration code is reimbursed. Modifier SL should not be appended to administration codes.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Vaccines with modifier SL are not reimbursed when supplied at no cost. Only administration will be considered.' AS denial_reason\nFROM claim_line L1\nWHERE L1.modifiers LIKE '%SL%'\n  AND NOT (\n    L1.procedure_code IN ('90460','90461','90471','90472','90473','90474','G0008','G0009','G0010','M0201','90480')\n  );",
+            "logic_confidence": 98,
+            "confidence_justification": "Policy explicitly states modifier SL must be used for state/federally supplied vaccine codes and these are not reimbursed except for administration.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Do Not Append Modifier SL on Administration Codes",
+            "description": "Modifier SL should not be used on vaccine administration codes. If modifier SL is present on these codes, the claim line should be denied.",
+            "sql_implementation": "WITH ADMIN_CODES AS (\n  SELECT code FROM (VALUES \n    ('90460'), ('90461'), ('90471'), ('90472'), ('90473'), ('90474'),\n    ('G0008'), ('G0009'), ('G0010'), ('M0201'), ('90480')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Modifier SL is not allowed on administration codes.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM ADMIN_CODES)\n  AND L1.modifiers LIKE '%SL%';",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy directly states SL modifier must not be appended to administration codes.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "E/M Codes Require Modifier 25 If Same Day as Administration",
+            "description": "If an evaluation and management (E/M) service is reported on the same day as a vaccine administration, it must be separately identifiable and appended with modifier 25.",
+            "sql_implementation": "WITH ADMIN_CODES AS (\n  SELECT code FROM (VALUES \n    ('90460'), ('90461'), ('90471'), ('90472'), ('90473'), ('90474'),\n    ('G0008'), ('G0009'), ('G0010'), ('M0201'), ('90480')\n  ) AS t(code)\n),\nEM_CODES AS (\n  SELECT code FROM (VALUES \n    ('99201'), ('99202'), ('99203'), ('99204'), ('99205'),\n    ('99211'), ('99212'), ('99213'), ('99214'), ('99215')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'E/M code must have modifier 25 when reported with a vaccine administration on the same day.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM EM_CODES)\n  AND L1.modifiers NOT LIKE '%25%'\n  AND EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.dos_from = L1.dos_from\n      AND L2.procedure_code IN (SELECT code FROM ADMIN_CODES)\n  );",
+            "logic_confidence": 92,
+            "confidence_justification": "Policy clearly states E/M codes must be reported with modifier 25 when billed with administration codes.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Codes Not Covered After FDA EUA Rescind Dates",
+            "description": "Specified monoclonal antibody and vaccine codes are not reimbursable after their FDA EUA rescind dates. These claim lines should be denied for dates of service on or after their listed effective dates.",
+            "sql_implementation": "WITH NON_COVERED_20220405 AS (\n  SELECT code, '2022-04-05' AS rescind_date FROM (VALUES\n    ('M0248')\n  ) AS t(code, rescind_date)\n),\nNON_COVERED_20230418 AS (\n  SELECT code, '2023-04-18' AS rescind_date FROM (VALUES\n    ('0001A'),('0002A'),('0003A'),('0004A'),('0011A'),('0012A'),('0013A'),\n    ('0051A'),('0052A'),('0053A'),('0054A'),('0064A'),('0071A'),('0072A'),\n    ('0073A'),('0074A'),('0081A'),('0082A'),('0083A'),('0091A'),('0092A'),\n    ('0093A'),('0094A'),('0111A'),('0112A'),('0113A'),('91300'),('91301'),('91305'),('91306'),('91307'),('91308'),('91309'),('91311')\n  ) AS t(code, rescind_date)\n),\nNON_COVERED_20230601 AS (\n  SELECT code, '2023-06-01' AS rescind_date FROM (VALUES\n    ('91303'),('0031A'),('0034A')\n  ) AS t(code, rescind_date)\n),\nALL_NON_COVERED AS (\n  SELECT * FROM NON_COVERED_20220405\n  UNION ALL\n  SELECT * FROM NON_COVERED_20230418\n  UNION ALL\n  SELECT * FROM NON_COVERED_20230601\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Code ' || L1.procedure_code || ' is not covered for dates of service on or after its EUA rescind date.' AS denial_reason\nFROM claim_line L1\nJOIN ALL_NON_COVERED NC ON L1.procedure_code = NC.code\nWHERE L1.dos_from >= NC.rescind_date;",
+            "logic_confidence": 98,
+            "confidence_justification": "Denial dates and code lists are explicit in the policy.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-064"
+}

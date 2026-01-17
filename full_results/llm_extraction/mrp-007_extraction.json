@@ -1,0 +1,43 @@
+{
+    "policy_name": "Modifiers CO and CQ",
+    "policy_number": "MRP-007",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "CO Modifier Not Allowed for Evaluation and Assessment Services",
+            "description": "Occupational Therapy Assistants (OTA) cannot provide evaluation or assessment services, make clinical judgments, or take responsibility for services. Claims lines for evaluation/assessment services must not have CO modifier appended.",
+            "sql_implementation": "WITH EVAL_CODES AS (\n  SELECT code FROM (VALUES \n    ('97161'), ('97162'), ('97163'), ('97165'), ('97166'), ('97167')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Evaluation or assessment services may not be billed with OTA modifier CO' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM EVAL_CODES)\n  AND L1.modifiers LIKE '%CO%';",
+            "logic_confidence": 85,
+            "confidence_justification": "Policy clearly states OTAs cannot furnish assessment or evaluation. Common eval codes used; some clinical mapping required.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "CQ Modifier Not Allowed for Evaluation and Assessment Services",
+            "description": "Physical Therapy Assistants (PTA) cannot provide evaluation or assessment services, make clinical judgments, or take responsibility for services. Claims lines for evaluation/assessment services must not have CQ modifier appended.",
+            "sql_implementation": "WITH EVAL_CODES AS (\n  SELECT code FROM (VALUES \n    ('97161'), ('97162'), ('97163'), ('97164'), ('97165'), ('97166'), ('97167'), ('97168')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Evaluation or assessment services may not be billed with PTA modifier CQ' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM EVAL_CODES)\n  AND L1.modifiers LIKE '%CQ%';",
+            "logic_confidence": 85,
+            "confidence_justification": "Policy explicitly prohibits PTAs from providing eval/assessment. Eval codes per standard PT/O services, but minor interpretation needed.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "CO and CQ Modifiers Not Applicable to Critical Access Hospitals",
+            "description": "Modifiers CO and CQ must not be billed for outpatient therapy services furnished in critical access hospitals.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'CO or CQ modifiers are not applicable for therapy services in critical access hospitals' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE (L1.modifiers LIKE '%CO%' OR L1.modifiers LIKE '%CQ%')\n  AND C1.facility_type = 'Critical Access Hospital';",
+            "logic_confidence": 70,
+            "confidence_justification": "Facility type is referenced in policy, assuming presence of 'facility_type' data (synthetic column; may not exist in schema).",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "CO and CQ Modifiers Only Apply to Specific Markets and Claim Types",
+            "description": "CO and CQ modifiers are only covered for outpatient therapy claims in PA, WV, DE, NY, and for UB and 1500 claim forms. Claims from other states or forms will be denied when submitted with CO or CQ.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'CO or CQ modifiers not covered outside specified states (PA, WV, DE, NY) or claim types (UB, 1500)' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE (L1.modifiers LIKE '%CO%' OR L1.modifiers LIKE '%CQ%')\n  AND (\n    C1.state NOT IN ('PA','WV','DE','NY')\n    OR C1.claim_type_form NOT IN ('UB','1500')\n  );",
+            "logic_confidence": 96,
+            "confidence_justification": "Policy explicitly lists states and claim types; logic is direct and clear with no ambiguity.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "mrp-007"
+}

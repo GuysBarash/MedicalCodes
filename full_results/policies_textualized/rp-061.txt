@@ -1,0 +1,117 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-061           
+Subject:  Implants and Implant Components  
+Effective Date:  September 28, 2020  End Date:   
+Issue Date:  June  30, 2025  Revised Date :       June  2025   
+Date Reviewed:  March  2025  
+Source:  Reimbursement Policy  
+ 
+ 
+This policy position applies to all commercial and/or Medicare Advantage lines of business as indicated 
+above. Reimbursement policies are intended only to establish general guidelines for reimbursement. The 
+Plan retains the right to review and update its reimbursement policy guidelines at its sole discretion.  
+PURPOSE:  
+This policy provides the Plan’s direction as it pertains to medical implants and implant devices. The Food 
+and Drug Administration (FDA) defines a medical implant as a device that is placed into a surgically or 
+naturally formed cavity of the human body. A device is regarded as an implant for the purpose of this part 
+only if it is intended to remain imp lanted continuously for a period of thirty ( 30) days or more.  Implants must 
+remain in the patient’s body upon discharge from the inpatient stay or outpatient  procedure. Implants may 
+include, but are not limited to, metal anchors, artificial joints, pins,  plates, radioactive seeds, metal screws, 
+shunts, stents, types of allografts, and types of autografts.  
+ 
+REIMBURSEMENT GUIDELINES:  
+Billed charges for items with revenue codes, including but not limited to, 0275 through 0279, 
+require a vendor’s invoice to validate and support implants used that correlate with services 
+rendered.  
+Note : The Plan reserves the right to audit any claim submissions paid or payable for implants 
+and implant components, in particular those that do not itemize a Current Procedural 
+Terminology (CPT) or Healthcare Common Procedure Coding System (HCPCS) code for 
+Revenue code(s) 0275 through 0279 . This is not an all -inclusive list.  Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy . 
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 3 
+ 
+ The Plan will utilize a National Invoice Average amount according to the national pricing program. 
+If a provider  disagrees with the invoice amount  assigned by the Plan , the provider may submit 
+actual invoices to substantiate implant costs.  
+The submitted claim and vendor invoice must clearly indicate the units that apply to the claim. If 
+there is discrepancy in units indicated, charges for revenue codes 0275 through 0279 will be 
+denied. Purchased units in bulk require specific identification to the claim (i.e. member specific) 
+and must be noted on the invoice.  
+Administrative storage and delivery costs for providers or vendors will not be reimbursed.  
+The surgical rate charge should encompass all items and/or services. Unless allowed under the terms of 
+the member’s health benefit plan, the member should not be responsible for these charges or services.  
+Supplies used as part of implant procedures follow the same facility routine supplies and services 
+reimbursement guidelines and are not separately reimbursable  (See RP -040 Facility Routine Supplies and 
+Services) .  
+If a supply or instrument placed in the body is removed or discarded during the same inpatient/outpatient 
+procedure or single episode of care,  it is considered integral to the procedure and it is not considered an 
+implant. Implant and implant components considered integral  to the procedure will not be eligible for 
+reimbursement.  
+External fixation  is considered temporary and therefore will not be separately reimbursable.  
+Supplies, implants, and/or services considered experimental, investigational, or unproven, per 
+Plan policy, will not be reimbursed.  
+Indications for non -coverage of implants and implant components include, but are not limited to:   
+Note :  This is not an all -inclusive list . 
+• Implants, implant components opened and then found to be incorrect and not used  
+• Contaminated/Unused/Wasted implant and implant supplies  
+• Implants or implant components implanted then removed (i.e., implant screw removed and 
+replaced when the wrong length of screw is used on a plate)  
+• Implants or implant components malfunction and are replaced during implantation  
+• Implants or implant components integral to the procedure (i.e. staples, sutures, clips, etc.)  
+• Provisional or temporary implants removed during the operative session  
+• Change of mind by the surgeon to use an item for the patient  
+• Equipment failure/technical difficulties  
+• Surgical case cancellation  
+• Materials dissolved/absorbed/resorbed/remodeled, and liquids such as sealants, hemostats, and 
+topical hemostats, will not be reimbursed if billed as an implant unless there is an exception such 
+as extended support of organs and tissues  
+• If the underlying surgical procedure is deemed ineligible, implants, other associated supplies, drugs 
+and services ancillary to the surgery or invasive procedure will be denied  
+ Page 3 of 3 
+ 
+ RELATED POLICIES:  
+ 
+Refer to the following Reimbursement  Policies for additional information:  
+• RP-029: Surgical Techniques, Procedures and Related Services  
+• RP-035: Correct Coding Guidelines  
+• RP-040: Facility Routine Supplies and Services  
+• RP-042: Global Surgery and Subsequent Services  
+ 
+ADDITIONAL BILLING INFORMATION AND GUIDELINES:  
+• Medicare Claims Processing Manual, Chapter 14 , Ambulatory Surgical Centers  
+https://www.cms.gov/Regulations -and-Guidance/Guidance/Manuals/downloads/clm104c14.pdf  
+ 
+• CFR-Code of Federal regulations, Title 21  
+https://www.accessdata.fda.gov/scripts/cdrh/cfdocs/cfcfr/cfrsearch.cfm?fr=860.3  
+ 
+• Department of Health and Human Services, Centers for Medicare and Medicaid Services, Federal 
+Register, November 24, 2006; pg. 67,989 -67,990  
+https://www.cms.gov/Medicare/Medicare -Contracting/Medicare -Administrative -
+Contractors/Downloads/Federal_Register_Notice_Final_Rule.pdf  
+ 
+• Centers For Medicare and Medicaid Services, Department of Health and Human Services; 
+Subchapter B -Medicare Program; Part 419 -Prospective Payment System for Hospital Outpatient 
+Department Services; Subpart G -Transitional Pass -Through Payments  
+https://www.govinfo.gov/content/pkg/CFR -2019 -title42 -vol3/xml/CFR -2019 -title42 -vol3-sec419 -66.xml  
+ 
+POLICY UPDATE HISTORY INFORMATION : 
+9 / 2020  Implementation  
+11 / 2021  Added NY region applicable to the policy  
+1 / 2022  Added Delaware Medicare Advantage applicable to the policy  
+6 / 2023  Administrative policy review with no changes in policy direction  
+5 / 2025  Policy reformatted and National Invoice Average direction added  for PA, DE, and WV  
+6 / 2025  Policy r eformat  and added direction for NIA applied in May 2025  now effective for NY  
+ 
+ 
+ 

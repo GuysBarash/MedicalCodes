@@ -1,0 +1,70 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  MRP- 001           
+Subject:  Microsurgery  
+Effective Date:  July 6, 2021  End Date:   
+Issue Date:  September  1, 2022 Revised Date :    August  2022  
+Date Reviewed:  August  2022  
+Source:  Reimbursement Policy  
+ 
+ 
+PURPOSE:  
+Microsurgical Procedures are those procedures that require the use of a surgical microscope for 
+microdissection or when the anatomical structures or pathology present is too small for normal 
+visualization.  
+Procedure code 69990:  Microsurgical Techniques, requiring use of operating microscope (list separately in 
+addition to code for primary procedure) .   
+ 
+ 
+REIMBURSEMENT GUIDELINES:  
+The Plan will only separately reimburse for add on procedure code 69990 when billed with one of the 
+following primary procedure codes.  
+61304  61501  61537  61570  61605  61650  63082  63196  63281  63709  
+61305  61510  61538  61571  61606  61651  63085  63197  63282  63710  
+61312  61512  61539  61575  61607  61680  63086  63198  63283  64831  
+61313  61514  61540  61576  61608  61682  63087  63199  63285  64834  
+61314  61516  61541  61580  61611  61684  63088  63200  63286  64835  
+61315  61517  61543  61581  61613  61686  63090  63250  63287  64836  
+61316  61518  61544  61582  64891  61690  63090  63251  63290  64840  Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy . 
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 2 
+ 
+ 61320  61519  61545  61583  61615  61692  93091  63252  63295  64856  
+61321  64907  61546  61584  61616  61697  63101  63265  63300  64857  
+61322  61520  61550  61585  61618  61698  63102  63267  63301  64858  
+61323  61521  61552  61586  61619  61700  63103  63268  63302  64861  
+61330  61522  61556  61590  61623  61702  63170  63270  63303  64862  
+61333  61524  61557  61591  61624  61703  63172  63271  63304  64864  
+61340  61526  61558  61592  61626  61705  63173  63272  63305  64865  
+61343  61530  61559  61595  61630  61708  63185  63273  63306  64866  
+61345  61531  61563  61596  61635  61710  63190  63275  63307  64868  
+61450  61533  61564  61597  61640  61711  63190  63276  63308  64885  
+61458  61534  64905  61598  61641  62010  63191  63277  63704  64886  
+61460  61535  61566  61600  61642  62100  63194  63278  63706  64890  
+61500  61536  61567  61601  61645  63081  63195  63280  63707    
+ 
+ 
+RELATED HIGHMARK POLICIES:  
+Refer to the following Reimbursement Policies for additional information:  
+• RP-029 Surgical Techniques  
+ 
+REFERENCES:  
+• CMS Internet Online Manual Pub. 100 -4, Chapter 12, Section 20.4.5.  
+ 
+POLICY UPDATE HISTORY INFORMATION:  
+7 / 2021  Implementation  
+1 / 202 2 Added D elaware  Med Advantage applicable to the policy direction  
+3 / 2022  Updat ed policy header  
+7 / 2022  Removed code 63199  
+9 / 2022  Added New York Medicare Advantage applicable to the policy direction  
+ 

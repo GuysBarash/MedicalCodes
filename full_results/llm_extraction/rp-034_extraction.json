@@ -1,0 +1,70 @@
+{
+    "policy_name": "Prolonged Detention or Critical Care",
+    "policy_number": "RP-034",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Single Billing of Critical Care Initial Code 99291 Per Day Per Physician",
+            "description": "Procedure code 99291 may only be billed once per physician per patient per date of service, regardless of whether time is continuous.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Critical care initial code 99291 may be billed only once per physician per patient per day.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code = '99291'\n  AND EXISTS (\n    SELECT 1\n    FROM claim_line L2\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.procedure_code = '99291'\n      AND L2.dos_from = L1.dos_from\n      AND C2.patient_id = C1.patient_id\n      AND C2.npi = C1.npi\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy explicitly states 99291 is to be billed only once per day per physician.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Bundling of Services with Critical Care Same Physician Same Day",
+            "description": "When procedure codes 36000, 36410, 36415, 36591, 36600, 43752, 43753, 71045, 71046, 71047, 71048, 92953, 93598, 94002, 94003, 94004, 94660, 94662, 94760, 94761, 94762 are billed on the same day as 99291 or 99292 by the same physician, payment is included in the critical care code and the additional line(s) should be denied.",
+            "sql_implementation": "WITH BUNDLED_CODES AS (\n  SELECT code FROM (VALUES \n    ('36000'), ('36410'), ('36415'), ('36591'), ('36600'), \n    ('43752'), ('43753'), ('71045'), ('71046'), ('71047'), ('71048'), \n    ('92953'), ('93598'), ('94002'), ('94003'), ('94004'), \n    ('94660'), ('94662'), ('94760'), ('94761'), ('94762')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Service code ' || L1.procedure_code || ' is bundled and not separately reimbursed when billed with critical care 99291 or 99292 on same day by same physician.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM BUNDLED_CODES)\n  AND EXISTS (\n    SELECT 1\n    FROM claim_line L2\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND (L2.procedure_code = '99291' OR L2.procedure_code = '99292')\n      AND L2.dos_from = L1.dos_from\n      AND C2.patient_id = C1.patient_id\n      AND C2.npi = C1.npi\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Bundled code list and exclusion criteria are directly stated in the policy.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Modifier 25 Requirement for E/M Service Same Day as Critical Care",
+            "description": "E/M service billed on same day as critical care by the same provider requires modifier 25 to be present.",
+            "sql_implementation": "WITH E_M_CODES AS (\n  SELECT code FROM (VALUES \n    ('99202'), ('99203'), ('99204'), ('99205'), \n    ('99212'), ('99213'), ('99214'), ('99215'), \n    ('99221'), ('99222'), ('99223'), ('99231'), ('99232'), ('99233'), \n    ('99304'), ('99305'), ('99306'), ('99307'), ('99308'), ('99309'), ('99310'), \n    ('99315'), ('99316'), ('99318')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'E/M service on same day as critical care requires modifier 25.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM E_M_CODES)\n  AND L1.modifiers NOT LIKE '%25%'\n  AND EXISTS (\n    SELECT 1 \n    FROM claim_line L2\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND (L2.procedure_code = '99291' OR L2.procedure_code = '99292')\n      AND L2.dos_from = L1.dos_from\n      AND C2.patient_id = C1.patient_id\n      AND C2.npi = C1.npi\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Modifier 25 requirement for same day E/M with critical care is explicit in the policy.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Modifier FT Requirement for Unrelated Critical Care During Global Surgical Period",
+            "description": "Critical care during the global period for an unrelated diagnosis must be billed with modifier FT, otherwise it is denied.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Critical care in global period requires modifier FT if unrelated to surgical procedure.' AS denial_reason\nFROM claim_line L1\nWHERE (L1.procedure_code = '99291' OR L1.procedure_code = '99292')\n  AND L1.modifiers NOT LIKE '%FT%';",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy details explicit modifier FT requirement for unrelated care in global period.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Prolonged Service Add-On Code G2212 Not Allowed With Certain Codes On Same Day",
+            "description": "Prolonged service add-on code G2212 may not be billed on the same date of service as 99358, 99359, 99415, or 99416.",
+            "sql_implementation": "WITH EXCLUDED_CODES AS (\n  SELECT code FROM (VALUES ('99358'), ('99359'), ('99415'), ('99416')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'G2212 may not be billed on same day as 99358, 99359, 99415, or 99416.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code = 'G2212'\n  AND EXISTS (\n    SELECT 1 \n    FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.dos_from = L1.dos_from\n      AND L2.procedure_code IN (SELECT code FROM EXCLUDED_CODES)\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Explicit exclusion of G2212 with corresponding codes on the same day is clear in the policy.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "Ventilator Management Not Separately Reimbursed With Critical Care By Same Provider Same Day",
+            "description": "Ventilator management codes are not reimbursed separately when billed with critical care, pediatric critical care, pediatric critical care transport, neonatal critical care, or subsequent intensive care on the same day by the same provider. Only the critical care/intensive care code is reimbursed.",
+            "sql_implementation": "WITH VENT_CODES AS (\n  SELECT code FROM (VALUES \n    ('94002'), ('94003'), ('94004'), ('94660'), ('94662'),\n    ('94760'), ('94761'), ('94762')\n  ) AS t(code)\n),\nCC_CODES AS (\n  SELECT code FROM (VALUES \n    ('99291'), ('99292'), ('99466'), ('99467'), ('99468'), \n    ('99469'), ('99471'), ('99472'), ('99475'), ('99476'), \n    ('99477'), ('99478'), ('99479'), ('99480')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Ventilator management code not separately reimbursed when billed with any critical care/intensive care codes same day, same provider.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM VENT_CODES)\n  AND EXISTS (\n    SELECT 1 \n    FROM claim_line L2\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.dos_from = L1.dos_from\n      AND L2.procedure_code IN (SELECT code FROM CC_CODES)\n      AND C2.npi = C1.npi\n  );",
+            "logic_confidence": 93,
+            "confidence_justification": "Direct statement that ventilator management is included with critical care codes billed by the same provider on the same day.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 7,
+            "rule_name": "Prolonged Service Code Units Only When Minimum Threshold Met",
+            "description": "Prolonged service codes (e.g., G2212) may be billed only if actual time thresholds (at least 15 minutes prolonged time) are met as specified by policy. G2212 may not be billed for units < 1 (i.e., less than 15 minutes).",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Prolonged service code G2212 cannot be billed for less than one unit (15 minutes).' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code = 'G2212'\n  AND (L1.units IS NULL OR L1.units < 1);",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy clearly states G2212 may not be billed for less than one unit (15 minutes).",
+            "rule_classification": "Overutilization"
+        }
+    ],
+    "document name": "rp-034"
+}

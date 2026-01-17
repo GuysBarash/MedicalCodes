@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anesthesia Services - Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.2em;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .rules-container {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .rules-header {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #60a5fa;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+
+        .rule {
+            background: rgba(51, 65, 85, 0.8);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .rule:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .rule-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .rule-header:hover {
+            background: rgba(71, 85, 105, 0.5);
+        }
+
+        .rule-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .rule-number {
+            background: #3b82f6;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .rule-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .rule-badges {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .classification-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .confidence-badge {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            color: #60a5fa;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.expanded {
+            transform: rotate(180deg);
+        }
+
+        .rule-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .rule-content.expanded {
+            max-height: 3000px;
+        }
+
+        .rule-body {
+            padding: 25px;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1em;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .section-content {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 15px;
+            border-radius: 6px;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .sql-code {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .sql-code pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .justification {
+            font-style: italic;
+            color: #94a3b8;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #3b82f6;
+            padding: 10px 20px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #60a5fa;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header-info {
+                grid-template-columns: 1fr;
+            }
+
+            .rule-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .rule-badges {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Anesthesia Services</h1>
+            <div class="header-info">
+                <div class="info-card">
+                    <div class="info-label">Policy Number</div>
+                    <div class="info-value">RP-033</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Document Name</div>
+                    <div class="info-value">rp-033</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Total Rules</div>
+                    <div class="info-value">8</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Avg Confidence</div>
+                    <div class="info-value">93.8%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rules-container">
+            <h2 class="rules-header">Policy Rules (8)</h2>
+
+            <div class="stats-bar">
+
+                <div class="stat-item">
+                    <div class="stat-label">Mutual Exclusion</div>
+                    <div class="stat-value">3</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-label">Service Not Covered</div>
+                    <div class="stat-value">3</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-label">Overutilization</div>
+                    <div class="stat-value">2</div>
+                </div>
+
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">1</div>
+                        <div class="rule-name">Anesthesia for Nerve Blocks Must Be Different Provider</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">95%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Anesthesia for diagnostic or therapeutic nerve blocks/injections (codes 01991, 01992) is only reimbursed when performed by a different provider than the provider performing the block/injection.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH NERVE_BLOCK_CODES AS (
+  SELECT code FROM (VALUES (&#x27;01991&#x27;), (&#x27;01992&#x27;)) AS t(code)
+)
+
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Anesthesia for nerve block/injection reported by same provider is not eligible for separate reimbursement&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM NERVE_BLOCK_CODES)
+  AND EXISTS (
+    SELECT 1 
+    FROM claim_line L2
+    JOIN claim C2 ON L2.claim_number = C2.claim_number
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.dos_from = L1.dos_from
+      AND C1.npi = C2.npi
+  );</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 95%</div>
+                            <div class="section-content justification">Policy is explicit on requirement for different providers; specific codes and logic are clear.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">2</div>
+                        <div class="rule-name">Local Anesthesia Not Covered</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">100%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Local anesthesia (A9270) is not covered and is not reimbursable.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH LOCAL_ANESTHESIA AS (
+  SELECT code FROM (VALUES (&#x27;A9270&#x27;)) AS t(code)
+)
+
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Local anesthesia (A9270) is not covered&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM LOCAL_ANESTHESIA);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 100%</div>
+                            <div class="section-content justification">The policy clearly lists A9270 as not covered with no exceptions.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">3</div>
+                        <div class="rule-name">No Separate Reimbursement for Modifying Units Codes</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">100%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Codes 99100, 99116, 99135, and 99140 are not separately reimbursed.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH MOD_UNITS_CODES AS (
+  SELECT code FROM (VALUES (&#x27;99100&#x27;), (&#x27;99116&#x27;), (&#x27;99135&#x27;), (&#x27;99140&#x27;)) AS t(code)
+)
+
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Anesthesia modifying units code not separately reimbursed per policy&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM MOD_UNITS_CODES);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 100%</div>
+                            <div class="section-content justification">Policy is explicit with exact codes and clear non-reimbursement directive.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">4</div>
+                        <div class="rule-name">Monitoring Services Not Separately Reimbursed with Anesthesia</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">ECG/EKG and other anesthesia-related monitoring (e.g., 36430, 93000, 94760, etc.) are not reimbursed separately when billed on the same DOS as an anesthesia service. Exception: use modifier 59 on the monitoring service if performed independently.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH MONITOR_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;36430&#x27;), (&#x27;36440&#x27;), (&#x27;36450&#x27;), (&#x27;36455&#x27;), (&#x27;36460&#x27;), (&#x27;83789&#x27;), (&#x27;93000&#x27;), (&#x27;93005&#x27;), (&#x27;93010&#x27;), (&#x27;93040&#x27;), (&#x27;93041&#x27;),
+    (&#x27;93042&#x27;), (&#x27;94680&#x27;), (&#x27;94681&#x27;), (&#x27;94690&#x27;), (&#x27;94726&#x27;), (&#x27;94727&#x27;), (&#x27;94728&#x27;), (&#x27;94729&#x27;), (&#x27;94760&#x27;), (&#x27;94761&#x27;)
+  ) AS t(code)
+)
+WITH ANESTHESIA_CODES AS (
+  SELECT code FROM (VALUES (&#x27;01991&#x27;), (&#x27;01992&#x27;), (&#x27;00812&#x27;), (&#x27;00811&#x27;), (&#x27;01958&#x27;), (&#x27;01960&#x27;), (&#x27;01961&#x27;), (&#x27;01962&#x27;), (&#x27;01963&#x27;), (&#x27;01965&#x27;), (&#x27;01966&#x27;), (&#x27;01967&#x27;), (&#x27;01968&#x27;), (&#x27;01969&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Monitoring service not separately reimbursed when billed with anesthesia on same DOS unless modifier 59 is present&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM MONITOR_CODES)
+  AND (L1.modifiers IS NULL OR L1.modifiers NOT LIKE &#x27;%59%&#x27;)
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.dos_from = L1.dos_from
+      AND L2.procedure_code IN (SELECT code FROM ANESTHESIA_CODES)
+  );</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Policy is clear about code applicability, timing, and the modifier 59 exception.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">5</div>
+                        <div class="rule-name">Elastomeric Infusion Pump Not Separately Reimbursed by Doctor</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Elastomeric infusion pump (A4305, A4306) not separately reimbursed when reported by the doctor unless coverage is determined by customer benefits.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH ELASTOMERIC_CODES AS (
+  SELECT code FROM (VALUES (&#x27;A4305&#x27;), (&#x27;A4306&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Elastomeric infusion pump not separately reimbursed when billed by physician per policy&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM ELASTOMERIC_CODES);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Clear list of HCPCS codes and a non-coverage statement; customer benefit carve-out requires external data, which is ignored.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">6</div>
+                        <div class="rule-name">Add-on Codes for OB Anesthesia Must Have Primary Code, Same DOS</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">95%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Obstetric anesthesia add-on codes (01968, 01969) must be billed with a related primary code (01967, etc.) on the same DOS. Standalone or different-date lines are denied.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH ADD_ON_CODES AS (
+  SELECT code FROM (VALUES (&#x27;01968&#x27;), (&#x27;01969&#x27;)) AS t(code)
+)
+WITH PRIMARY_OB_CODES AS (
+  SELECT code FROM (VALUES (&#x27;01967&#x27;), (&#x27;01968&#x27;), (&#x27;01969&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Obstetric anesthesia add-on code requires primary code on same date of service&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM ADD_ON_CODES)
+  AND NOT EXISTS (
+    SELECT 1 
+    FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.dos_from = L1.dos_from
+      AND L2.procedure_code IN (SELECT code FROM PRIMARY_OB_CODES)
+  );</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 95%</div>
+                            <div class="section-content justification">Policy explicitly links codes and states add-ons must NOT be standalone, with specific code references.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">7</div>
+                        <div class="rule-name">Physical Status Modifier Unit Limitation</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #f59e0b; color: #fff;">
+                            Overutilization
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Physical status modifiers (P1, P2, P3, P4, P5, P6) have max units allowed: P1=0, P2=0, P3=1, P4=2, P5=3, P6=0. Applies to Commercial only.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH PHYS_STATUS AS (
+  SELECT modifier, max_units FROM (VALUES
+    (&#x27;P1&#x27;, 0),
+    (&#x27;P2&#x27;, 0),
+    (&#x27;P3&#x27;, 1),
+    (&#x27;P4&#x27;, 2),
+    (&#x27;P5&#x27;, 3),
+    (&#x27;P6&#x27;, 0)
+  ) AS t(modifier, max_units)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Units exceed max allowed for reported physical status modifier per anesthesia policy&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+JOIN PHYS_STATUS PS ON CHARINDEX(PS.modifier, L1.modifiers) &gt; 0
+WHERE C1.market_type = &#x27;Commercial&#x27; AND L1.units &gt; PS.max_units;</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Modifiers, unit limits, and Commercial market filter are explicitly mapped and clearly stated.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">8</div>
+                        <div class="rule-name">Dental Anesthesia: Bill 1 Unit for Each 15-Minute Increment Using Correct Code</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #f59e0b; color: #fff;">
+                            Overutilization
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">For CDT codes D9222 and D9239 (initial 15 min), only 1 unit permitted. D9223 and D9243 must be billed 1 unit per 15-min increment. Over-reporting units is not allowed.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH DENTAL_INIT AS (
+  SELECT code FROM (VALUES (&#x27;D9222&#x27;), (&#x27;D9239&#x27;)) AS t(code)
+)
+
+WITH DENTAL_SUBS AS (
+  SELECT code FROM (VALUES (&#x27;D9223&#x27;), (&#x27;D9243&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Dental anesthesia code units exceed policy per 15-minute increment requirement&#x27; AS denial_reason
+FROM claim_line L1
+WHERE (L1.procedure_code IN (SELECT code FROM DENTAL_INIT) AND L1.units != 1)
+   OR (L1.procedure_code IN (SELECT code FROM DENTAL_SUBS) AND L1.units != 1);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Policy is explicit about units per 15 minutes and which codes apply; logic is direct.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleRule(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+
+            content.classList.toggle('expanded');
+            icon.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>

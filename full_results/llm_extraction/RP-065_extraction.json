@@ -1,0 +1,106 @@
+{
+    "policy_name": "Modifier Reduction Glossary",
+    "policy_number": "RP-065",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Modifier 24 - E&M During Post-Op Period Must Be Unrelated",
+            "description": "Claims reporting Modifier 24 must use the modifier only with E&M services provided during the post-operative period when the E&M service is unrelated to the original procedure.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'Modifier 24 requires E&M service during postoperative period to be unrelated to the original procedure.' AS denial_reason\nFROM claim_line L1\nWHERE L1.modifiers LIKE '%24%';",
+            "logic_confidence": 80,
+            "confidence_justification": "Rule for Modifier 24 use is clear, but claim line data may not explicitly indicate 'unrelated', thus requires some interpretation.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Modifier 25 - E&M on Same Day as Procedure Must Be Significant, Separate",
+            "description": "Modifier 25 may only be appended to E&M services on the same DOS as another procedure or service when it is significant and separately identifiable.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'Modifier 25 requires significant, separately identifiable E&M service on same day as another procedure.' AS denial_reason\nFROM claim_line L1\nWHERE L1.modifiers LIKE '%25%';",
+            "logic_confidence": 80,
+            "confidence_justification": "Requires pend for review as claim data alone cannot confirm significant/separate nature; guideline itself is explicit.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Modifier 51 - Multiple Procedures Not for E&M/Physical Medicine/Rehab/Supplies",
+            "description": "Modifier 51 should be appended to multiple procedures performed at same session, except those involving E&M, Physical Medicine & Rehabilitation, or provision of supplies.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'Modifier 51 used for multiple distinct procedures, not for E&M, physical medicine, rehabilitation, or supply codes.' AS denial_reason\nFROM claim_line L1\nWHERE L1.modifiers LIKE '%51%';",
+            "logic_confidence": 80,
+            "confidence_justification": "Rule is clear but application to supply codes or rehab/E&M requires review of associated procedure codes, which are not provided in this policy.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Modifier 76/77 - Repeat Procedure (Same/Different Provider) Not for E&M",
+            "description": "Modifiers 76 and 77 should only be used for repeat procedures (other than E&M) by the same or different provider.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'Modifier 76 or 77 used on repeat procedure by same or different provider, but not allowed for E&M.' AS denial_reason\nFROM claim_line L1\nWHERE (L1.modifiers LIKE '%76%' OR L1.modifiers LIKE '%77%');",
+            "logic_confidence": 80,
+            "confidence_justification": "Policy excludes E&M; further review needed to identify if procedure code is E&M.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Modifiers UN, UP, UQ, UR, US - Multiple Patients Served on One Trip",
+            "description": "Modifiers UN, UP, UQ, UR, and US must be used only to report number of patients served (2, 3, 4, 5, 6+) per trip/location.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'Modifier UN, UP, UQ, UR, or US should indicate number of patients served on that trip.' AS denial_reason\nFROM claim_line L1\nWHERE (L1.modifiers LIKE '%UN%' OR L1.modifiers LIKE '%UP%' OR L1.modifiers LIKE '%UQ%' OR L1.modifiers LIKE '%UR%' OR L1.modifiers LIKE '%US%');",
+            "logic_confidence": 90,
+            "confidence_justification": "Modifier intent and requirement are explicit for these codes.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "Modifiers FX and FY - X-ray Technology Indicator",
+            "description": "Modifier FX (film) and FY (computed radiography cassette) indicate the technology used to perform X-rays and should only be used with appropriate radiology procedure codes.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'Modifiers FX or FY indicate X-ray technology; assure correct usage only with radiology codes.' AS denial_reason\nFROM claim_line L1\nWHERE (L1.modifiers LIKE '%FX%' OR L1.modifiers LIKE '%FY%');",
+            "logic_confidence": 85,
+            "confidence_justification": "Usage should be restricted to radiology codes; requires some review if only modifiers present without code checks.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 7,
+            "rule_name": "Modifier 80 - Assistant Surgery",
+            "description": "Modifier 80 must be used only to indicate provider actively assisted as surgeon in charge of case.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'Modifier 80 used; must confirm provider was assistant surgeon as per policy.' AS denial_reason\nFROM claim_line L1\nWHERE L1.modifiers LIKE '%80%';",
+            "logic_confidence": 90,
+            "confidence_justification": "Rule is explicit, but assistant status may require additional review.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 8,
+            "rule_name": "Modifier 90 - Reference Laboratory",
+            "description": "Modifier 90 must only be used to indicate laboratory services performed by party other than reporting physician.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'Modifier 90 indicates reference laboratory; verify service performed by external lab.' AS denial_reason\nFROM claim_line L1\nWHERE L1.modifiers LIKE '%90%';",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy states clear intent for Modifier 90; claim alone may not prove external party status.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 9,
+            "rule_name": "Modifier 95/93/FQ - Audio/Video Telemedicine Service",
+            "description": "Modifiers 95 (video), 93 and FQ (audio only) must be used only when the service was rendered via synchronous telemedicine using appropriate technology.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'Modifier 95, 93, or FQ requires documentation of synchronous telemedicine service as per policy.' AS denial_reason\nFROM claim_line L1\nWHERE (L1.modifiers LIKE '%95%' OR L1.modifiers LIKE '%93%' OR L1.modifiers LIKE '%FQ%');",
+            "logic_confidence": 90,
+            "confidence_justification": "Modifier intent is explicit and directly stated.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 10,
+            "rule_name": "CO/CQ - Therapy Assistant Services",
+            "description": "CO and CQ modifiers must be used only when occupational or physical therapy services are furnished in whole or part by an assistant.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'Modifier CO or CQ should be used when services performed by therapy assistant.' AS denial_reason\nFROM claim_line L1\nWHERE (L1.modifiers LIKE '%CO%' OR L1.modifiers LIKE '%CQ%');",
+            "logic_confidence": 90,
+            "confidence_justification": "Rule is explicit, pending confirmation of therapist/assistant involvement.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 11,
+            "rule_name": "Modifier FS - Split/Shared E&M Service",
+            "description": "Modifier FS should be used to report a split/shared evaluation and management visit by a physician and mid-level provider.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'Modifier FS requires split/shared E&M visit between physician and mid-level provider.' AS denial_reason\nFROM claim_line L1\nWHERE L1.modifiers LIKE '%FS%';",
+            "logic_confidence": 90,
+            "confidence_justification": "Modifier purpose and use is explicitly defined.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "RP-065"
+}

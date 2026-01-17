@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preventive Medicine and Office/Outpatient Evaluation and Management Services - Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.2em;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .rules-container {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .rules-header {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #60a5fa;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+
+        .rule {
+            background: rgba(51, 65, 85, 0.8);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .rule:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .rule-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .rule-header:hover {
+            background: rgba(71, 85, 105, 0.5);
+        }
+
+        .rule-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .rule-number {
+            background: #3b82f6;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .rule-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .rule-badges {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .classification-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .confidence-badge {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            color: #60a5fa;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.expanded {
+            transform: rotate(180deg);
+        }
+
+        .rule-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .rule-content.expanded {
+            max-height: 3000px;
+        }
+
+        .rule-body {
+            padding: 25px;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1em;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .section-content {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 15px;
+            border-radius: 6px;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .sql-code {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .sql-code pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .justification {
+            font-style: italic;
+            color: #94a3b8;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #3b82f6;
+            padding: 10px 20px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #60a5fa;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header-info {
+                grid-template-columns: 1fr;
+            }
+
+            .rule-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .rule-badges {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Preventive Medicine and Office/Outpatient Evaluation and Management Services</h1>
+            <div class="header-info">
+                <div class="info-card">
+                    <div class="info-label">Policy Number</div>
+                    <div class="info-value">RP-020</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Document Name</div>
+                    <div class="info-value">rp-020</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Total Rules</div>
+                    <div class="info-value">5</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Avg Confidence</div>
+                    <div class="info-value">88.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rules-container">
+            <h2 class="rules-header">Policy Rules (5)</h2>
+
+            <div class="stats-bar">
+
+                <div class="stat-item">
+                    <div class="stat-label">Mutual Exclusion</div>
+                    <div class="stat-value">5</div>
+                </div>
+
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">1</div>
+                        <div class="rule-name">Preventive Medicine E/M and Office/Outpatient E/M Mutual Exclusion Without Modifier 25 or FT</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">95%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Office/Outpatient E/M codes (e.g. 99202-99215, 99415-99416, G0245, G0246, S0285, S0610, S0612) cannot be billed on the same day as Preventive Medicine E/M codes (99381-99397, G0402, G0438, G0439, G0468) by the same provider unless modifier 25 or FT is appended to the Office/Outpatient E/M code line.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH PREVENTIVE_CODES AS (
+  SELECT code FROM (VALUES
+    (&#x27;99381&#x27;), (&#x27;99382&#x27;), (&#x27;99383&#x27;), (&#x27;99384&#x27;), (&#x27;99385&#x27;), (&#x27;99386&#x27;), (&#x27;99387&#x27;),
+    (&#x27;99391&#x27;), (&#x27;99392&#x27;), (&#x27;99393&#x27;), (&#x27;99394&#x27;), (&#x27;99395&#x27;), (&#x27;99396&#x27;), (&#x27;99397&#x27;),
+    (&#x27;G0402&#x27;), (&#x27;G0438&#x27;), (&#x27;G0439&#x27;), (&#x27;G0468&#x27;)
+  ) AS t(code)
+),
+OFFICE_CODES AS (
+  SELECT code FROM (VALUES
+    (&#x27;99202&#x27;), (&#x27;99203&#x27;), (&#x27;99204&#x27;), (&#x27;99205&#x27;), (&#x27;99211&#x27;), (&#x27;99212&#x27;), (&#x27;99213&#x27;), (&#x27;99214&#x27;), (&#x27;99215&#x27;),
+    (&#x27;99242&#x27;), (&#x27;99243&#x27;), (&#x27;99244&#x27;), (&#x27;99245&#x27;), (&#x27;99415&#x27;), (&#x27;99416&#x27;), (&#x27;G0245&#x27;), (&#x27;G0246&#x27;), (&#x27;S0285&#x27;),
+    (&#x27;S0610&#x27;), (&#x27;S0612&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Office/Outpatient E/M service requires modifier 25 or FT when billed on the same day as preventive E/M by same provider&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM OFFICE_CODES)
+  AND NOT (L1.modifiers LIKE &#x27;%25%&#x27; OR L1.modifiers LIKE &#x27;%FT%&#x27;)
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2
+    JOIN claim C2 ON L2.claim_number = C2.claim_number
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.procedure_code IN (SELECT code FROM PREVENTIVE_CODES)
+      AND L2.dos_from = L1.dos_from
+      AND C2.npi = C1.npi
+  );</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 95%</div>
+                            <div class="section-content justification">Explicit code lists and modifier requirements are stated in the policy with no ambiguity.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">2</div>
+                        <div class="rule-name">Annual Routine Physical Exam Components Not Separately Reimbursed</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Components of the annual routine physical exam (health history, vital signs, counseling, head-to-toe exams) are not separately reimbursed when billed on the same DOS as routine physical codes.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH ROUTINE_PHYSICAL_CODES AS (
+  SELECT code FROM (VALUES
+    (&#x27;99385&#x27;), (&#x27;99386&#x27;), (&#x27;99387&#x27;), (&#x27;99395&#x27;), (&#x27;99396&#x27;), (&#x27;99397&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Exam component is not separately reimbursable when billed with annual routine physical exam code on same day&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code NOT IN (SELECT code FROM ROUTINE_PHYSICAL_CODES)
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.procedure_code IN (SELECT code FROM ROUTINE_PHYSICAL_CODES)
+      AND L2.dos_from = L1.dos_from
+  );</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Policy explicitly lists that components are not separately reimbursed when routine physical code is present.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">3</div>
+                        <div class="rule-name">No Modifier 25 on Welcome to Medicare or Annual Wellness Visits</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">100%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Do not submit Welcome to Medicare Visit (G0402) or Annual Wellness Visit codes (G0438, G0439, G0468) with modifier 25 appended.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH AWV_CODES AS (
+  SELECT code FROM (VALUES
+    (&#x27;G0402&#x27;), (&#x27;G0438&#x27;), (&#x27;G0439&#x27;), (&#x27;G0468&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Do not bill Welcome to Medicare or Annual Wellness Visit codes with modifier 25&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM AWV_CODES)
+  AND L1.modifiers LIKE &#x27;%25%&#x27;;</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 100%</div>
+                            <div class="section-content justification">Policy directly instructs not to submit these codes with modifier 25. Explicit code list.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">4</div>
+                        <div class="rule-name">Preventive Medicine Codes Not Separately Reimbursed with Breast, Pelvic, Digital Rectal Exam, or Counseling Codes</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">70%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">When billing preventive medicine codes, do not bill a separate line for breast and pelvic exam, digital rectal exam, or counseling to promote healthy behavior. Only the preventive medicine code will be paid.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH PREVENTIVE_CODES AS (
+  SELECT code FROM (VALUES
+    (&#x27;99381&#x27;), (&#x27;99382&#x27;), (&#x27;99383&#x27;), (&#x27;99384&#x27;), (&#x27;99385&#x27;), (&#x27;99386&#x27;), (&#x27;99387&#x27;),
+    (&#x27;99391&#x27;), (&#x27;99392&#x27;), (&#x27;99393&#x27;), (&#x27;99394&#x27;), (&#x27;99395&#x27;), (&#x27;99396&#x27;), (&#x27;99397&#x27;),
+    (&#x27;G0402&#x27;), (&#x27;G0438&#x27;), (&#x27;G0439&#x27;), (&#x27;G0468&#x27;)
+  ) AS t(code)
+),
+COMPONENT_CODES AS (
+  SELECT code FROM (VALUES
+    (&#x27;88141&#x27;), (&#x27;88142&#x27;), (&#x27;88143&#x27;), (&#x27;88147&#x27;), (&#x27;88148&#x27;), (&#x27;88150&#x27;), (&#x27;88152&#x27;), (&#x27;88153&#x27;), (&#x27;88154&#x27;), (&#x27;88164&#x27;),
+    (&#x27;99173&#x27;), (&#x27;99201&#x27;), (&#x27;99354&#x27;), (&#x27;99401&#x27;), (&#x27;99402&#x27;), (&#x27;99403&#x27;), (&#x27;99404&#x27;), (&#x27;99406&#x27;), (&#x27;99407&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Breast, pelvic, digital rectal exam, or counseling billed with preventive medicine exam is not separately reimbursable&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM COMPONENT_CODES)
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.procedure_code IN (SELECT code FROM PREVENTIVE_CODES)
+      AND L2.dos_from = L1.dos_from
+  );</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 70%</div>
+                            <div class="section-content justification">Policy prohibits separate reimbursement but does not provide a precise code list for all components; commonly used component codes are listed using industry standard CPT for breast/pelvic/counseling.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">5</div>
+                        <div class="rule-name">Diagnosis Exclusion: AWV Codes With General Medical Exam Diagnosis</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">85%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Annual Wellness Visit (AWV) should not be billed with a general medical examination diagnosis code.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH AWV_CODES AS (
+  SELECT code FROM (VALUES (&#x27;G0402&#x27;), (&#x27;G0438&#x27;), (&#x27;G0439&#x27;), (&#x27;G0468&#x27;)) AS t(code)
+),
+GEN_MED_EXAM_DX AS (
+  SELECT code FROM (VALUES (&#x27;Z00.00&#x27;), (&#x27;Z00.01&#x27;), (&#x27;V70.0&#x27;), (&#x27;V70.8&#x27;), (&#x27;V70.9&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;AWV cannot be billed with diagnosis for general medical examination&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM AWV_CODES)
+  AND (
+    &#x27;,&#x27; || L1.diagnosis_codes || &#x27;,&#x27; LIKE &#x27;%Z00.00%&#x27; OR
+    &#x27;,&#x27; || L1.diagnosis_codes || &#x27;,&#x27; LIKE &#x27;%Z00.01%&#x27; OR
+    &#x27;,&#x27; || L1.diagnosis_codes || &#x27;,&#x27; LIKE &#x27;%V70.0%&#x27; OR
+    &#x27;,&#x27; || L1.diagnosis_codes || &#x27;,&#x27; LIKE &#x27;%V70.8%&#x27; OR
+    &#x27;,&#x27; || L1.diagnosis_codes || &#x27;,&#x27; LIKE &#x27;%V70.9%&#x27;
+  );</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 85%</div>
+                            <div class="section-content justification">Policy says AWV is not a physical and cannot be billed with gen exam codes; gen medical exam diagnosis codes are industry standard but list may not be exhaustive.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleRule(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+
+            content.classList.toggle('expanded');
+            icon.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>

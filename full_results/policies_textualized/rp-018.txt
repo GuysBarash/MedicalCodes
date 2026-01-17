@@ -1,0 +1,54 @@
+Highmark Reimbursement Policy Bulletin  
+Bulletin Number:  
+Subject:  RP-0 18 
+Myocardial Perfusion SPECT Imaging 
+Effective Date:  November 20, 2017  End Date:  
+Issue Date:  July 24, 2023  Revised Date :        July 2023  
+Date Reviewed:  July 2023  
+Source:  Reimbursement Policy  
+REIMBURSEMENT GUIDELINES : 
+When a separate charge is reported for cardiovascular stress testing (procedure code 93015, 93016, 
+93017, 93018  and 94621 ), the stress test is  eligible in addition to the allowance for the nuclear study. 
+However, if two cardiovascular stress studies are performed on the same day in conjunction with exercise 
+and rest ing nuclear studies, only one of the cardiovascular stress studies is eligible. A participating or 
+network provider cannot bill the member for the denied service in this case.  
+A pharmacological agent, [e.g., Persantine (dipyridamole) (J1245); Adenosine (J0 153)] be used as an 
+alternative to exercise in those patients who cannot perform an adequate level of exertion. Payment may 
+be made for the agent in addition to the allowance for the radionuclide cardiovascular stress test.  
+Payment can be made for either a  planar (standard) or single photon emission computed tomography 
+(SPECT) study. However, when both are performed for the same patient at the same time and reported 
+separately, only the SPECT study is eligible since the planar views can be obtained from the  SPECT 
+study.  
+When a radiopharmaceutical diagnostic imaging agent is reported in conjunction with a covered nuclear 
+medicine study, payment may be made for the agent under the appropriate code for the 
+radiopharmaceutical administered. The diagnostic imaging agent/contrast material used in conjunction 
+with an eligible imaging procedure is also eligible when administered by the health care professional in a 
+setting other than a hospital, or a skilled facility.  
+For information on SPECT studies  of other anatomic areas or structures, see Medical Policy Bulletin R -6. 
+Note: This policy is designed to address medical guidelines that are appropriate for the majority of 
+individuals with a particular disease, illness, or condition. Each person's uniqu e clinical Applicable Commercial Market      PA    WV   DE   NY 
+Applicable Medicare Advantage Market      PA    WV   DE   NY 
+Applicable Claim Type      UB  1500  
+  A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy.  
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes  direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 2 
+ 
+ circumstances may warrant individual consideration, based on review of applicable medical 
+records.  
+ 
+RELATED POLICIES:  
+ 
+Refer to the following Medicare Advantage Medical Policies for additional information : 
+• R-5:   Cardiovascular Nuclear Medicine  
+• R-15: PET/CT Scans Used for Non -Oncologic Conditions  
+Refer to the following Reimbursement Policies for additional information:  
+• RP-009:  Modifiers 25, 59, XE - XP, XS, XU, FT  
+• RP-035: Correct Coding Guidelines  
+ 
+POLICY UPDATE HISTORY INFORMATION:  
+11 / 2017  Implementation  
+11 / 2021  Added NY region applicable to the policy  
+6 / 2022  Removed Medical Policy R -6 as it was archived 9/2019  
+7 / 2023  Administrative policy review with no changes in policy direction  
+ 

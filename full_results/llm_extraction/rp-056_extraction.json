@@ -1,0 +1,16 @@
+{
+    "policy_name": "Delivery Payment Equivalency",
+    "policy_number": "RP-056",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Blended Payment Policy for Delivery Codes",
+            "description": "Claims for vaginal delivery, cesarean delivery, VBAC, and attempted VBAC delivery codes will be reimbursed under a blended payment equivalency. There is no separate incentive for choosing cesarean over vaginal delivery. The specified procedural codes for these services are paid at a comparable rate regardless of the mode of delivery.",
+            "sql_implementation": "WITH DELIVERY_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('59400'), ('59510'), ('59610'), ('59618'),\\n    ('59409'), ('59514'), ('59612'), ('59620'),\\n    ('59410'), ('59515'), ('59614'), ('59622')\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'SKIP_POLICY' AS adjudication_action,\\n  'Delivery code ' || L1.procedure_code || ' is subject to the blended payment equivalency policy. No denial, payment follows blended rate.' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM DELIVERY_CODES);",
+            "logic_confidence": 99,
+            "confidence_justification": "Policy lists all delivery codes and explicitly directs blended payment without service denial or exclusion logic\u2014SKIP_POLICY is appropriate per schema.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-056"
+}

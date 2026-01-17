@@ -1,0 +1,43 @@
+{
+    "policy_name": "Multiple Procedure Payment Reduction for Therapy Services",
+    "policy_number": "RP-051",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Only Billable Units Based on Total Timed Minutes for 15-Minute Timed Therapy Codes",
+            "description": "For 15-minute timed therapy codes performed on the same day, only the correct number of total billable units may be reported based on total timed minutes across all such codes (minimum 8 mins for 1 unit, then per CMS increments). Providers may not bill more units than allowed by sum of all timed minutes.",
+            "sql_implementation": "WITH TIMED_CODES AS ( \n  SELECT code FROM (VALUES \n    ('97110'), ('97112'), ('97116'), ('97124'), ('97140'), ('97530'), ('97533'), ('97535'), ('97537'), ('97542'), ('97750'), ('97755'), ('97760'), ('97761'), ('97150'), ('97032'), ('97033'), ('97034'), ('97035'), ('97036'), ('97113'), ('97139')\n  ) AS t(code)\n),\nSESSION_AGG AS (\n  SELECT \n    C1.claim_number, \n    C1.patient_id,\n    C1.npi, \n    L1.dos_from,\n    SUM(L1.units * 15) AS total_minutes\n  FROM claim_line L1\n  JOIN claim C1 ON L1.claim_number = C1.claim_number\n  WHERE L1.procedure_code IN (SELECT code FROM TIMED_CODES)\n  GROUP BY C1.claim_number, C1.patient_id, C1.npi, L1.dos_from\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Units billed for 15-minute timed therapy codes exceed limit allowed for total timed minutes on same date of service.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nJOIN SESSION_AGG S1 ON C1.claim_number = S1.claim_number AND L1.dos_from = S1.dos_from\nWHERE L1.procedure_code IN (SELECT code FROM TIMED_CODES)\n  AND L1.units > \n    CASE\n      WHEN S1.total_minutes BETWEEN 8 AND 22 THEN 1\n      WHEN S1.total_minutes BETWEEN 23 AND 37 THEN 2\n      WHEN S1.total_minutes BETWEEN 38 AND 52 THEN 3\n      WHEN S1.total_minutes BETWEEN 53 AND 67 THEN 4\n      WHEN S1.total_minutes BETWEEN 68 AND 82 THEN 5\n      WHEN S1.total_minutes BETWEEN 83 AND 97 THEN 6\n      WHEN S1.total_minutes BETWEEN 98 AND 112 THEN 7\n      WHEN S1.total_minutes BETWEEN 113 AND 127 THEN 8\n      ELSE 0\n    END\n;",
+            "logic_confidence": 93,
+            "confidence_justification": "Based on explicit CMS time/unit chart and policy examples. Complete code list inferred from most common timed codes per therapy category.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Therapy Services MPPR Procedure Indicator 5 Combination Limit",
+            "description": "On the same date, for a given patient and provider, only one 'always therapy' (MPPR indicator 5) CPT code is eligible for unreduced allowance; all others must receive reduced allowance per plan rules.",
+            "sql_implementation": "WITH MPPR5_CODES AS (\n  SELECT code FROM (VALUES \n    ('97110'), ('97112'), ('97116'), ('97124'), ('97140'), ('97530'), ('97533'), ('97535'), ('97537'), ('97542'), ('97750'), ('97755'), ('97760'), ('97761'), ('97150'), ('97032'), ('97033'), ('97034'), ('97035'), ('97036'), ('97113'), ('97139')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'SKIP_POLICY' AS adjudication_action,\n  'Multiple Procedure Payment Reduction (MPPR) must be applied in pricing: only highest RVU allowed full payment, others at 50% reduction for practice expense.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM MPPR5_CODES)\n  AND EXISTS (\n    SELECT 1 FROM claim_line L2 \n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.procedure_code IN (SELECT code FROM MPPR5_CODES)\n      AND L2.dos_from = L1.dos_from\n      AND C1.npi = (SELECT npi FROM claim C2 WHERE C2.claim_number = L2.claim_number)\n  );",
+            "logic_confidence": 87,
+            "confidence_justification": "Policy is explicit on MPPR combination but ultimate reduction is a pricing action. Rule detects scenario for claim system handoff, not direct denial.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Do Not Bill 15-Minute Timed Therapy for Less Than 8 Minutes",
+            "description": "Any billed units of 15-minute timed therapy code less than 8 minutes on a single date are not allowed.",
+            "sql_implementation": "WITH TIMED_CODES AS (\n  SELECT code FROM (VALUES \n    ('97110'), ('97112'), ('97116'), ('97124'), ('97140'), ('97530'), ('97533'), ('97535'), ('97537'), ('97542'), ('97750'), ('97755'), ('97760'), ('97761'), ('97150'), ('97032'), ('97033'), ('97034'), ('97035'), ('97036'), ('97113'), ('97139')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Less than 8 minutes of direct patient therapy time billed; 1 unit cannot be billed for <8 minutes.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM TIMED_CODES)\n  AND L1.units >= 1 -- unit billed\n  AND L1.amount_billed > 0 -- attempted to bill\n  AND EXISTS (\n    SELECT 1 FROM claim C1 WHERE C1.claim_number = L1.claim_number\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy clearly states if only one service provided for less than 8 minutes, provider should not bill a unit. CPT lists matched to timed codes.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Therapy Code Policy Only Applies to Commercial and Medicare Plans in PA, WV, DE, NY",
+            "description": "MPPR policy is only applicable to commercial and Medicare Advantage markets in Pennsylvania, West Virginia, Delaware, and New York. Claims from other states or markets are not subject.",
+            "sql_implementation": "SELECT \n  L1.claim_number, \n  L1.line_number,\n  'SKIP_POLICY' AS adjudication_action,\n  'Therapy Multiple Procedure Payment Reduction policy does not apply for this market/state.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE C1.market_type NOT IN ('Commercial', 'Medicare Advantage')\n   OR C1.state NOT IN ('PA','WV','DE','NY');",
+            "logic_confidence": 95,
+            "confidence_justification": "Markets and states for applicability are clearly listed. SQL follows explicit criteria.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-051"
+}

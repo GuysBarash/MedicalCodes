@@ -1,0 +1,74 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-028 
+Subject:  Insertion and Removal of Tympanic Ventilation Tubes  
+Effective Date:  March 5, 2018  End Date:   
+Issue Date:  May 15 , 202 3 Revised Date :      May 2023  
+Date Reviewed:  April 2023   
+Source:  Reimbursement Policy  
+ 
+ 
+ 
+REIMBURSEMENT GUIDELINES:  
+A myringotomy (tympanostomy) is a small incision made in the eardrum for the purpose of relieving the  
+build -up of fluid and pressure in the middle ear that causes recurrent ear infections.   A myringotomy may 
+be performed with , or without , the insertion of tympanostomy tubes.   Insertion of tubes should be reported 
+under code 69433 or 69436, as appropriate.  
+ 
+Removal of ventilation, myrin gotomy, or tympanostomy tubes (e.g ., Shea or Collar button) may be 
+reimbursed  when performed under general anesthesia . However, the removal of such tubes is considered 
+part of a doctor's medical care when not performed under general anesthesia, and therefore, is not 
+eligible as a distinct and separate service.  
+ 
+If the removal of ventilation, myringotomy, or tympanostomy tubes is reported on the same day as 
+medical care, and the charges are itemized, reimbursement will  only be made for the medical 
+care.   Reimbursemen t for the medical care performed on the same date of service includes the allowance 
+for the tube remov al.  A participating  or network provider cannot bill the member separately for the tube 
+removal in this case.  
+ 
+Applicable codes:  
+69420  69421  69424  69433  69436  69799  S2225  
+ Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy.  
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 2 
+ 
+ Note : Modifier 25 may be reported with medical care to identify it as a significant and  separately 
+identifiable service. Modifier FT may be reported to identify an unrelated evaluation and 
+management (e/m) visit during a postoperative period, or on the same day as a procedure or 
+another e/m visit.  
+When modifier 25 or FT  are reported  on the claim , the patient’s records must clearly document 
+that a separately identifiable service  has been rendered.  
+ 
+ 
+DEFINITIONS:  
+Modifier  Definition  
+25 Significant, separately identifiable E&M service by the same physician or other qualified health care 
+professional on the same day.  
+FT Unrelated evaluation and management (E&M) visit during a postoperative period, or on the same 
+day as a procedure or another E&M visit. Report when an E&M visit is furnished within the global 
+period but is unrel ated, or when one or more additional E&M visits furnished on the same day are 
+unrelated.  
+ 
+ 
+RELATED  HIGHMARK POLICIES:  
+ 
+Refer to the following Reimbursement  Policies for additional information:  
+• RP-009: Modifiers 25, 59, XE, XP, XS , XU, FT 
+ 
+POLICY UPDATE HISTORY INFORMATION:  
+3 / 2018  Implementation  
+11 / 2021  Added NY region applicable to the policy  
+1 / 2022  Added modifier FT  
+5 / 2023  Administrative  policy review with no  changes in policy direction made  
+ 
+ 

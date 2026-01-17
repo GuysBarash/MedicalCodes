@@ -1,0 +1,52 @@
+{
+    "policy_name": "Independent Diagnostic Testing Facility (IDTF)",
+    "policy_number": "RP-048",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "No Date Span Billing for Multiple Units",
+            "description": "IDTF services cannot be billed as multiple units over a date span; each service must be billed on a separate line.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'IDTF services billed as date span with multiple units; each must be billed on a separate line.' AS denial_reason\nFROM claim_line L1\nWHERE L1.units > 1 \n  AND L1.dos_from != L1.dos_to;",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy explicitly states date span/multiple units are not acceptable for reimbursement.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Modifier TC or 26 Must Align with Service Component",
+            "description": "Modifier TC must be used for the technical component only; modifier 26 for interpretation/professional service only. Global code (no modifier) only when both components are performed by IDTF.",
+            "sql_implementation": "WITH TECH_MODIFIERS AS (\n  SELECT code FROM (VALUES ('TC')) AS t(code)\n),\nPROF_MODIFIERS AS (\n  SELECT code FROM (VALUES ('26')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Modifier TC or 26 used inappropriately without matching service component performed by IDTF.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE (L1.modifiers LIKE '%TC%' OR L1.modifiers LIKE '%26%')\n  AND C1.npi IN (SELECT DISTINCT npi FROM claim WHERE npi = C1.npi)\n  AND NOT EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.procedure_code = L1.procedure_code\n      AND (\n        (L1.modifiers LIKE '%TC%' AND L2.modifiers LIKE '%26%') OR\n        (L1.modifiers LIKE '%26%' AND L2.modifiers LIKE '%TC%')\n      )\n  );",
+            "logic_confidence": 80,
+            "confidence_justification": "Modifier/component pairing is policy explicit, but provider setup inference required.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "No Billing for CLIA Tests by IDTF",
+            "description": "IDTFs cannot perform or bill for Clinical Laboratory Improvement Act (CLIA) tests.",
+            "sql_implementation": "WITH CLIA_CODES AS (\n  SELECT code FROM (VALUES ('81000'), ('81001'), ('81002'), ('81003'), ('82040'), ('82043'), ('82044'), ('82270'), ('82947'), ('82962'), ('83036'), ('84153'), ('84443'), ('85025'), ('85610'), ('85652'), ('85730'), ('86308'), ('86580'), ('87210'), ('87220'), ('87491'), ('87591'), ('87804'), ('87807'), ('87880')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'IDTFs cannot bill for Clinical Laboratory Improvement Act (CLIA) tests.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM CLIA_CODES);",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy direct; example CLIA codes included though full list may vary.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Diagnostic Mammography - FDA Certification Required",
+            "description": "For Diagnostic Mammography services, the IDTF must have an FDA certification to perform the services.",
+            "sql_implementation": "WITH DIAGNOSTIC_MAMMO_CODES AS (\n  SELECT code FROM (VALUES ('77051'), ('77052'), ('77055'), ('77056'), ('77057'), ('77065'), ('77066'), ('77067')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'FDA certification required for IDTF Diagnostic Mammography services.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM DIAGNOSTIC_MAMMO_CODES);",
+            "logic_confidence": 85,
+            "confidence_justification": "Policy specifies FDA certification for these service codes; physical certification is external.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "No Billing for Transportation or Setup of Portable X-rays by Mobile IDTFs",
+            "description": "Mobile IDTFs cannot bill for transportation (R0070) and setup (Q0092) fees for portable X-ray services.",
+            "sql_implementation": "WITH PORTABLE_XRAY_FEES AS (\n  SELECT code FROM (VALUES ('R0070'), ('Q0092')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Mobile IDTFs are not eligible to bill for transportation (R0070) or setup (Q0092) fees.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM PORTABLE_XRAY_FEES);",
+            "logic_confidence": 90,
+            "confidence_justification": "Billing exclusion stated with specific codes.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-048"
+}

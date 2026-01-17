@@ -1,0 +1,79 @@
+{
+    "policy_name": "Anesthesia Services",
+    "policy_number": "RP-033",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Anesthesia for Nerve Blocks Must Be Different Provider",
+            "description": "Anesthesia for diagnostic or therapeutic nerve blocks/injections (codes 01991, 01992) is only reimbursed when performed by a different provider than the provider performing the block/injection.",
+            "sql_implementation": "WITH NERVE_BLOCK_CODES AS (\\n  SELECT code FROM (VALUES ('01991'), ('01992')) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Anesthesia for nerve block/injection reported by same provider is not eligible for separate reimbursement' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM NERVE_BLOCK_CODES)\\n  AND EXISTS (\\n    SELECT 1 \\n    FROM claim_line L2\\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND C1.npi = C2.npi\\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy is explicit on requirement for different providers; specific codes and logic are clear.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Local Anesthesia Not Covered",
+            "description": "Local anesthesia (A9270) is not covered and is not reimbursable.",
+            "sql_implementation": "WITH LOCAL_ANESTHESIA AS (\\n  SELECT code FROM (VALUES ('A9270')) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Local anesthesia (A9270) is not covered' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM LOCAL_ANESTHESIA);",
+            "logic_confidence": 100,
+            "confidence_justification": "The policy clearly lists A9270 as not covered with no exceptions.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "No Separate Reimbursement for Modifying Units Codes",
+            "description": "Codes 99100, 99116, 99135, and 99140 are not separately reimbursed.",
+            "sql_implementation": "WITH MOD_UNITS_CODES AS (\\n  SELECT code FROM (VALUES ('99100'), ('99116'), ('99135'), ('99140')) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Anesthesia modifying units code not separately reimbursed per policy' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM MOD_UNITS_CODES);",
+            "logic_confidence": 100,
+            "confidence_justification": "Policy is explicit with exact codes and clear non-reimbursement directive.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Monitoring Services Not Separately Reimbursed with Anesthesia",
+            "description": "ECG/EKG and other anesthesia-related monitoring (e.g., 36430, 93000, 94760, etc.) are not reimbursed separately when billed on the same DOS as an anesthesia service. Exception: use modifier 59 on the monitoring service if performed independently.",
+            "sql_implementation": "WITH MONITOR_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('36430'), ('36440'), ('36450'), ('36455'), ('36460'), ('83789'), ('93000'), ('93005'), ('93010'), ('93040'), ('93041'),\\n    ('93042'), ('94680'), ('94681'), ('94690'), ('94726'), ('94727'), ('94728'), ('94729'), ('94760'), ('94761')\\n  ) AS t(code)\\n)\\nWITH ANESTHESIA_CODES AS (\\n  SELECT code FROM (VALUES ('01991'), ('01992'), ('00812'), ('00811'), ('01958'), ('01960'), ('01961'), ('01962'), ('01963'), ('01965'), ('01966'), ('01967'), ('01968'), ('01969')) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Monitoring service not separately reimbursed when billed with anesthesia on same DOS unless modifier 59 is present' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM MONITOR_CODES)\\n  AND (L1.modifiers IS NULL OR L1.modifiers NOT LIKE '%59%')\\n  AND EXISTS (\\n    SELECT 1 FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code IN (SELECT code FROM ANESTHESIA_CODES)\\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy is clear about code applicability, timing, and the modifier 59 exception.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Elastomeric Infusion Pump Not Separately Reimbursed by Doctor",
+            "description": "Elastomeric infusion pump (A4305, A4306) not separately reimbursed when reported by the doctor unless coverage is determined by customer benefits.",
+            "sql_implementation": "WITH ELASTOMERIC_CODES AS (\\n  SELECT code FROM (VALUES ('A4305'), ('A4306')) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Elastomeric infusion pump not separately reimbursed when billed by physician per policy' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM ELASTOMERIC_CODES);",
+            "logic_confidence": 90,
+            "confidence_justification": "Clear list of HCPCS codes and a non-coverage statement; customer benefit carve-out requires external data, which is ignored.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "Add-on Codes for OB Anesthesia Must Have Primary Code, Same DOS",
+            "description": "Obstetric anesthesia add-on codes (01968, 01969) must be billed with a related primary code (01967, etc.) on the same DOS. Standalone or different-date lines are denied.",
+            "sql_implementation": "WITH ADD_ON_CODES AS (\\n  SELECT code FROM (VALUES ('01968'), ('01969')) AS t(code)\\n)\\nWITH PRIMARY_OB_CODES AS (\\n  SELECT code FROM (VALUES ('01967'), ('01968'), ('01969')) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Obstetric anesthesia add-on code requires primary code on same date of service' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM ADD_ON_CODES)\\n  AND NOT EXISTS (\\n    SELECT 1 \\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code IN (SELECT code FROM PRIMARY_OB_CODES)\\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy explicitly links codes and states add-ons must NOT be standalone, with specific code references.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 7,
+            "rule_name": "Physical Status Modifier Unit Limitation",
+            "description": "Physical status modifiers (P1, P2, P3, P4, P5, P6) have max units allowed: P1=0, P2=0, P3=1, P4=2, P5=3, P6=0. Applies to Commercial only.",
+            "sql_implementation": "WITH PHYS_STATUS AS (\\n  SELECT modifier, max_units FROM (VALUES\\n    ('P1', 0),\\n    ('P2', 0),\\n    ('P3', 1),\\n    ('P4', 2),\\n    ('P5', 3),\\n    ('P6', 0)\\n  ) AS t(modifier, max_units)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Units exceed max allowed for reported physical status modifier per anesthesia policy' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nJOIN PHYS_STATUS PS ON CHARINDEX(PS.modifier, L1.modifiers) > 0\\nWHERE C1.market_type = 'Commercial' AND L1.units > PS.max_units;",
+            "logic_confidence": 90,
+            "confidence_justification": "Modifiers, unit limits, and Commercial market filter are explicitly mapped and clearly stated.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 8,
+            "rule_name": "Dental Anesthesia: Bill 1 Unit for Each 15-Minute Increment Using Correct Code",
+            "description": "For CDT codes D9222 and D9239 (initial 15 min), only 1 unit permitted. D9223 and D9243 must be billed 1 unit per 15-min increment. Over-reporting units is not allowed.",
+            "sql_implementation": "WITH DENTAL_INIT AS (\\n  SELECT code FROM (VALUES ('D9222'), ('D9239')) AS t(code)\\n)\\n\\nWITH DENTAL_SUBS AS (\\n  SELECT code FROM (VALUES ('D9223'), ('D9243')) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Dental anesthesia code units exceed policy per 15-minute increment requirement' AS denial_reason\\nFROM claim_line L1\\nWHERE (L1.procedure_code IN (SELECT code FROM DENTAL_INIT) AND L1.units != 1)\\n   OR (L1.procedure_code IN (SELECT code FROM DENTAL_SUBS) AND L1.units != 1);",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy is explicit about units per 15 minutes and which codes apply; logic is direct.",
+            "rule_classification": "Overutilization"
+        }
+    ],
+    "document name": "rp-033"
+}

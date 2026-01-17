@@ -1,0 +1,34 @@
+{
+    "policy_name": "Medical Nutrition Therapy",
+    "policy_number": "RP-076",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Medical Nutrition Therapy Only Payable to Registered Dieticians or Nutritional Professionals",
+            "description": "MNT services (97802, 97803, 97804, G0270, G0271) will be denied unless billed by a registered dietician or nutritional professional, or a facility that accepts assignment from such providers.",
+            "sql_implementation": "WITH MNT_CODES AS (\n  SELECT code FROM (VALUES \n    ('97802'), ('97803'), ('97804'), ('G0270'), ('G0271')\n  ) AS t(code)\n)\n\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'MNT service ' || L1.procedure_code || ' denied unless billed by registered dietician or nutritional professional' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM MNT_CODES)\n  AND NOT (\n    C1.npi IN (SELECT npi FROM REGISTERED_DIETICIANS) \n    OR C1.tin IN (SELECT tin FROM REGISTERED_DIETICIANS)\n  );",
+            "logic_confidence": 75,
+            "confidence_justification": "Policy is explicit but requires external provider credentialing or provider lists not specified in claim schema.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "97802 Only Once Per Patient (Initial Assessment)",
+            "description": "Code 97802 may be billed only once for the initial assessment of a new patient. Subsequent visits must use 97803 or 97804.",
+            "sql_implementation": "WITH FIRST_97802 AS (\n  SELECT \n    C1.patient_id, \n    MIN(L1.dos_from) AS first_dos\n  FROM claim_line L1\n  JOIN claim C1 ON L1.claim_number = C1.claim_number\n  WHERE L1.procedure_code = '97802'\n  GROUP BY C1.patient_id\n)\n\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  '97802 billed more than once for initial assessment of patient' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nJOIN FIRST_97802 F ON C1.patient_id = F.patient_id\nWHERE L1.procedure_code = '97802'\n  AND L1.dos_from <> F.first_dos;",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy clearly limits 97802 to only once per patient for initial assessment, directly mappable to claims data.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Only One MNT Code Allowed Per Date of Service",
+            "description": "No more than one MNT code (97802, 97803, 97804, G0270, G0271) may be billed per date of service, regardless of modifiers.",
+            "sql_implementation": "WITH MNT_CODES AS (\n  SELECT code FROM (VALUES \n    ('97802'), ('97803'), ('97804'), ('G0270'), ('G0271')\n  ) AS t(code)\n)\n\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'More than one MNT code billed on same date of service is not allowed' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM MNT_CODES)\n  AND EXISTS (\n    SELECT 1 \n    FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.dos_from = L1.dos_from\n      AND L2.procedure_code IN (SELECT code FROM MNT_CODES)\n  );",
+            "logic_confidence": 100,
+            "confidence_justification": "Policy states unambiguously only one code may be billed per DOS, full code list present, modifiers not relevant.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-076"
+}

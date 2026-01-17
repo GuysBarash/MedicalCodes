@@ -1,0 +1,16 @@
+{
+    "policy_name": "Nominal Charges",
+    "policy_number": "RP-055",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Nominal Charge Denial for Non-Covered Services",
+            "description": "Claim lines with an amount billed of $1.00 or less, except for surgical procedures, G0379, or S2900, will be denied as non-covered when billed on UB or 1500 claim types in PA, WV, DE, or NY markets.",
+            "sql_implementation": "WITH EXCLUDED_CODES AS (\\n  SELECT code FROM (VALUES ('G0379'), ('S2900')) AS t(code)\\n),\\nSURGICAL_RANGES AS (\\n  -- Exclude surgical procedure codes: CPT ranges 10000-69999\\n  SELECT '10000' AS start_code, '69999' AS end_code\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'The billed procedure was denied because this procedure is considered to be a non-covered service.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE (CAST(L1.amount_billed AS DECIMAL) <= 1.00)\\n  AND NOT (\\n    L1.procedure_code IN (SELECT code FROM EXCLUDED_CODES)\\n    OR EXISTS (\\n      SELECT 1 FROM SURGICAL_RANGES\\n      WHERE L1.procedure_code BETWEEN start_code AND end_code\\n    )\\n  )\\n  AND ((C1.market_type = 'Commercial' AND C1.state IN ('PA', 'WV', 'DE', 'NY'))\\n    OR (C1.market_type = 'Medicare Advantage' AND C1.state IN ('PA', 'WV', 'DE', 'NY')))\\n  AND C1.claim_type_form IN ('UB', '1500');",
+            "logic_confidence": 98,
+            "confidence_justification": "Policy explicitly states denial criteria, the $1.00 threshold, surgical and code exclusions, and claim type/market applicability.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-055"
+}

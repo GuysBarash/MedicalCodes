@@ -1,0 +1,79 @@
+{
+    "policy_name": "Physician Laboratory and Pathology Services",
+    "policy_number": "RP-016",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Professional Component of Clinical Pathology Not Covered",
+            "description": "Claims reporting only the professional component (modifier 26) of clinical pathology studies should be denied in all places of service, unless specifically addressed as covered in this policy.",
+            "sql_implementation": "WITH CLINICAL_PATHOLOGY_CODES AS (\n  SELECT code FROM (VALUES \n    ('83020'), ('84165'), ('84166'), ('84181'), ('84182'), ('85060'), ('85097'), ('85390'),\n    ('85576'), ('86153'), ('86255'), ('86256'), ('86320'), ('86325'), ('86334'), ('86335'),\n    ('87164'), ('87207'), ('88371'), ('88372'), ('88375'), ('89060'), ('86077'), ('86078'),\n    ('86079'), ('G0452')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Professional component (modifier 26) of clinical pathology studies not covered, except those specifically listed as eligible.' AS denial_reason\nFROM claim_line L1\nWHERE L1.modifiers LIKE '%26%'\n  AND L1.procedure_code NOT IN (SELECT code FROM CLINICAL_PATHOLOGY_CODES);",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy clearly states that clinical pathology professional component billing is not covered except for codes specifically listed.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Total or Technical Component of Clinical Pathology in Institutional Settings Not Covered",
+            "description": "Claims reporting clinical pathology studies (total charge or modifier TC) rendered in a hospital (inpatient or outpatient) or skilled nursing facility should be denied.",
+            "sql_implementation": "WITH CLINICAL_PATHOLOGY_CODES AS (\n  SELECT code FROM (VALUES \n    ('83020'), ('84165'), ('84166'), ('84181'), ('84182'), ('85060'), ('85097'), ('85390'),\n    ('85576'), ('86153'), ('86255'), ('86256'), ('86320'), ('86325'), ('86334'), ('86335'),\n    ('87164'), ('87207'), ('88371'), ('88372'), ('88375'), ('89060'), ('86077'), ('86078'),\n    ('86079'), ('G0452')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Clinical pathology studies (total or TC modifier) in hospital or skilled nursing facility settings not covered.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE (L1.modifiers LIKE '%TC%' OR L1.modifiers IS NULL OR L1.modifiers = '')\n  AND L1.procedure_code IN (SELECT code FROM CLINICAL_PATHOLOGY_CODES)\n  AND (L1.pos IN ('19', '21', '22', '23', '31') OR C1.claim_type_form = 'UB');",
+            "logic_confidence": 85,
+            "confidence_justification": "Policy explicitly denies total or technical clinical pathology in institutions. Modifiers and POS are clearly outlined.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Anatomic Pathology Total Service Limitation by Place of Service",
+            "description": "Anatomic pathology claims (see specified codes) performed in a physician office or independent laboratory should be reimbursed as a total service (without 26/TC). When performed in a hospital or skilled nursing facility, only the professional component should be reimbursed.",
+            "sql_implementation": "WITH ANATOMIC_PATHOLOGY_CODES AS (\n  SELECT code FROM (VALUES \n    ('85097'), ('85396'), ('88000'), ('88005'), ('88007'), ('88012'), ('88014'), ('88016'),\n    ('88020'), ('88025'), ('88027'), ('88028'), ('88029'), ('88036'), ('88037'), ('88040'),\n    ('88045'), ('88099'), ('88104'), ('88106'), ('88108'), ('88112'), ('88120'), ('88121'),\n    ('88125'), ('88130'), ('88140'), ('88141'), ('88142'), ('88143'), ('88147'), ('88148'),\n    ('88150'), ('88152'), ('88153'), ('88155'), ('88160'), ('88161'), ('88162'), ('88164'),\n    ('88165'), ('88166'), ('88167'), ('88172'), ('88173'), ('88174'), ('88175'), ('88177'),\n    ('88182'), ('88184'), ('88185'), ('88187'), ('88188'), ('88189'), ('88230'), ('88233'),\n    ('88235'), ('88237'), ('88239'), ('88240'), ('88241'), ('88245'), ('88248'), ('88249'),\n    ('88261'), ('88262'), ('88263'), ('88264'), ('88267'), ('88269'), ('88271'), ('88272'),\n    ('88273'), ('88274'), ('88275'), ('88280'), ('88283'), ('88285'), ('88289'), ('88291'),\n    ('88299'), ('88300'), ('88302'), ('88304'), ('88305'), ('88307'), ('88309'), ('88311'),\n    ('88312'), ('88313'), ('88314'), ('88319'), ('88321'), ('88323'), ('88325'), ('88329'),\n    ('88331'), ('88332'), ('88333'), ('88334'), ('88341'), ('88342'), ('88344'), ('88346'),\n    ('88348'), ('88350'), ('88355'), ('88356'), ('88358'), ('88360'), ('88361'), ('88362'),\n    ('88363'), ('88364'), ('88365'), ('88366'), ('88367'), ('88368'), ('88369'), ('88371'),\n    ('88372'), ('88373'), ('88374'), ('88375'), ('88377'), ('88380'), ('88381'), ('88387'),\n    ('89220'), ('89250'), ('89251'), ('89253'), ('89254'), ('89255'), ('89257'), ('89260'),\n    ('89261'), ('89268'), ('89272'), ('89280'), ('89281'), ('89300'), ('89310'), ('89320'),\n    ('89321'), ('89322'), ('89325'), ('89335'), ('89342'), ('89343'), ('89344'), ('89346'),\n    ('89352'), ('89353'), ('89354'), ('89356'), ('G0416')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Anatomic pathology total service code billed in facility setting; only professional component allowed.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM ANATOMIC_PATHOLOGY_CODES)\n  AND (L1.pos IN ('19','21','22','23','31') OR C1.claim_type_form = 'UB')\n  AND (L1.modifiers IS NULL OR L1.modifiers = '' OR L1.modifiers NOT LIKE '%26%' AND L1.modifiers NOT LIKE '%TC%');",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy provides explicit instruction on total service reimbursement by setting with a comprehensive code list.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Surgical Pathology Billing Restrictions on Antibody Stain Codes",
+            "description": "Code 88341 may only be reported in conjunction with code 88342. Only one unit of each code 88341, 88342, and 88344 may be reported per separately identifiable antibody per specimen.",
+            "sql_implementation": "WITH AB_STAIN_CODES AS (\n  SELECT code FROM (VALUES ('88341'), ('88342'), ('88344')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Antibody stain code (88341) not billed with 88342, or more than one unit billed for 88341, 88342, or 88344 on the same specimen.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code = '88341'\n  AND NOT EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.procedure_code = '88342'\n      AND L2.dos_from = L1.dos_from\n  )\nUNION\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'More than one unit of 88341, 88342, or 88344 billed per service.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM AB_STAIN_CODES)\n  AND L1.units > 1;",
+            "logic_confidence": 88,
+            "confidence_justification": "Direct code usage and billing frequency spelled out in policy, though same-specimen logic may require specimen-level linking.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Non-Coverage of Total/TC Component for Professional-Only Codes",
+            "description": "For specific codes representing physician-only services (85060, 85097, 86077, 86078, 86079, 88141, 88321, 88325, 88329), the technical component (modifier TC) and total component are not covered.",
+            "sql_implementation": "WITH PROF_ONLY_CODES AS (\n  SELECT code FROM (VALUES \n    ('85060'), ('85097'), ('86077'), ('86078'), ('86079'), ('88141'), ('88321'), ('88325'), ('88329')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Technical or total component of professional-only code not covered.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM PROF_ONLY_CODES)\n  AND (L1.modifiers LIKE '%TC%' OR L1.modifiers IS NULL OR L1.modifiers = '');",
+            "logic_confidence": 95,
+            "confidence_justification": "List of professional-only services and non-coverage for total/TC components is explicit and unambiguous.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "Non-Coverage of Professional Component For Non-Policy Codes",
+            "description": "Claims reporting only the professional component (modifier 26) for laboratory and pathology services not addressed in this policy are not covered.",
+            "sql_implementation": "WITH ALLOWED_PC_CODES AS (\n  SELECT code FROM (VALUES \n    ('83020'), ('84181'), ('85390'), ('86255'), ('86325'), ('87164'), ('88372'), ('G0452'),\n    ('84165'), ('84182'), ('85576'), ('86256'), ('86334'), ('87207'), ('88375'),\n    ('84166'), ('85060'), ('86153'), ('86320'), ('86335'), ('88371'), ('89060'),\n    ('86077'), ('86078'), ('86079'), ('88104'), ('88106'), ('88108'), ('88112'), ('88120'),\n    ('88121'), ('88125'), ('88161'), ('88172'), ('88177'), ('88160'), ('88162'), ('88173'),\n    ('88182'), ('85097'), ('85390'), ('85576')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Professional component (modifier 26) billed for a code not covered by policy.' AS denial_reason\nFROM claim_line L1\nWHERE L1.modifiers LIKE '%26%'\n  AND L1.procedure_code NOT IN (SELECT code FROM ALLOWED_PC_CODES);",
+            "logic_confidence": 92,
+            "confidence_justification": "Policy directly states only policy-listed codes are payable for professional component; if not listed, deny.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 7,
+            "rule_name": "Coverage Exclusion for Autopsy Codes",
+            "description": "Autopsies are not covered under surgical pathology services.",
+            "sql_implementation": "WITH AUTOPSY_CODES AS (\n  SELECT code FROM (VALUES ('88000'), ('88005'), ('88007'), ('88012'), ('88014'), ('88016'), ('88020'), ('88025'), ('88027'), ('88028'), ('88029'), ('88036'), ('88037'), ('88040'), ('88045'), ('88099')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Autopsy-related pathology code not covered.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM AUTOPSY_CODES);",
+            "logic_confidence": 93,
+            "confidence_justification": "Policy is explicit in stating autopsies are excluded from covered surgical pathology.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 8,
+            "rule_name": "Professional Component for Out-of-State Clinical Pathology",
+            "description": "Claims for clinical pathology studies performed out-of-state are reimbursable regardless of place of service.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'SKIP_POLICY' AS adjudication_action,\n  'Out-of-state clinical pathology study: do not apply in-state place-of-service limitations.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE C1.state NOT IN ('PA','WV','DE','NY');",
+            "logic_confidence": 90,
+            "confidence_justification": "No restrictions for out-of-state claims per explicit policy statement; state value is directly referenced.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-016"
+}

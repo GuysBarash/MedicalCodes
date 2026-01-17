@@ -1,0 +1,84 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-022 
+Subject:  Repeat Surgical Procedures  
+Effective Date:  January 29, 2018  End Date:   
+Issue Date:  January  1, 202 5 Revised Date :   January  2025  
+Date Reviewed:  December 2024   
+Source:  Reimbursement Policy  
+ 
+ 
+PURPOSE:  
+The purpose of this policy is to provide the Plan’s direction on surgical procedures that need repeated. 
+Repeat surger ies are surgical procedures that need to be “repeated” or “redone” due to a reoccurrence of 
+symptoms or further complications more than one month after the original operation /surgery( s). Repeat 
+procedure (s) do not represent the actual surgical procedure and must be reported in addition to the primary 
+procedure being “redone.” These procedures are reported on the sa me day and by the same prov ider. 
+Note : The sole fact that a procedure needs to be repeated after the original surgery does not warrant 
+additional reimbursement above the allowance for the current surgical procedure being reported.  
+ 
+COMMERCIAL REIMBURSEMENT GUIDELINES:  
+If a code that represents a reoperation (i.e., 33530, 35390, or 35700) is reported in addition to the surgic al 
+procedure, the Plan will  combine  the reoperation service charges  under the appropriate surgical code (s). 
+Codes 33530, 35390, or 35700 will be denied if reported  independently . These codes are “add -on” codes, 
+and the primary  surgical procedure must be reported for the “add -on code” to be reimbursed . A 
+participating or network provider cannot bill the member for the denied  service.  
+Applicable primary codes:  
+33390  33411  33417  33426  33464  33477  33513  33521  33536  35583  
+33391  33412  33418  33427  33465  33478  33514  33522  33863  35585  Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy . 
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 3 
+ 
+ 33404  33413  33419  33430  33468  33496  33516  33523  35301  35587  
+33405  33414  33420  33440  33474  33510  33517  33533  35556  35656  
+33406  33415  33422  33460  33475  33511  33518  33534  35566  35666  
+33410  33416  33425  33463  33476  33512  33519  33535  35571  35671  
+ 
+MEDICARE ADVANTAGE REIMBURSEMENT GUIDELINES:  
+Codes 33530, 35390, and 35700 are considered repeat add -on codes and can be separately reimbursed 
+when reported in addition to their respective primary codes listed below.  
+33390  33411  33417  33426  33464  33477  33513  33521  33536  35583  
+33391  33412  33418  33427  33465  33478  33514  33522  33863  35585  
+33404  33413  33419  33430  33468  33496  33516  33523  35301  35587  
+33405  33414  33420  33440  33474  33510  33517  33533  35556  35656  
+33406  33415  33422  33460  33475  33511  33518  33534  35566  35666  
+33410  33416  33425  33463  33476  33512  33519  33535  35571  35671  
+When codes 33530, 35390, and 35700 are reported with procedure codes other than those listed above, or 
+they are reported independently, they are not separately reimbursed . 
+Reimbursement  can be made for repeat surgery during the postoperative period if a return trip to the 
+operating room is documented  in the medical record . In this instance, modifiers  58 or 79 should accompany 
+the reported procedure.  
+Applicable codes:  33530  35390  35700   
+ 
+DEFINITIONS:  
+Modifier  Definition  
+58 Staged or related procedure / service, same physician, or other qualified health care professional 
+during the postop period.  
+79 Unrelated procedure / service, same physician, or other qualified health care professional during the 
+postoperative period.  
+ 
+ 
+REFERENCES, ADDITIONAL BILLING INFORMATION AND GUIDELINES:  
+• Current version of AMA CPT Manual.  Current Procedure Terminology  Manual (CPT ®) is copyright 
+American Medical Association. All rights Reserved. The AMA assumes no liability for the data 
+contained in this policy.  
+ 
+POLICY UPDATE HISTORY INFORMATION:  Page 3 of 3 
+ 
+ 1 / 2018  Implementation  
+11 / 2021  Added NY region applicable to the policy  
+1 / 2022  Added Delaware Medicare Advantage applicable to the policy  and r emoved code 33470  
+4 / 2023  Definitions section added  
+12 / 2024  Administrative policy review with no changes in policy direction  
+1 / 2025  Deleted code 33471  
+ 

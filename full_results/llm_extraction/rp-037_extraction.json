@@ -1,0 +1,34 @@
+{
+    "policy_name": "Emergency Evaluation and Management Coding Guidelines",
+    "policy_number": "RP-037",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Emergency E/M Facility Code Coverage Restriction",
+            "description": "Only the following procedure codes are covered for facility emergency department (ED) outpatient E/M services: 99281, 99282, 99283, 99284, 99285, G0380, G0381, G0382, G0383, G0384. Other E/M codes should be denied when billed for outpatient ED facility claims.",
+            "sql_implementation": "WITH ED_EM_CODES AS ( \n  SELECT code FROM (VALUES \n    ('99281'), ('99282'), ('99283'), ('99284'), ('99285'),\n    ('G0380'), ('G0381'), ('G0382'), ('G0383'), ('G0384')\n  ) AS t(code)\n)\n\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Procedure code ' || L1.procedure_code || ' is not covered for outpatient emergency department facility E/M services. Only 99281-99285 and G0380-G0384 allowed.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE C1.claim_type_form = 'UB'\n  AND L1.procedure_code_system = 'CPT'\n  AND L1.procedure_code NOT IN (SELECT code FROM ED_EM_CODES);",
+            "logic_confidence": 98,
+            "confidence_justification": "The policy explicitly lists all permitted ED E/M facility codes for coverage.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Exclusion for Admitted, Critical Care, Pediatric (<2 years), or Mortality",
+            "description": "Facility claims will not have E/M level adjustments/denials if the patient is admitted to inpatient or observation, is under 2 years old, received critical care (99291, 99292), or expired in the emergency department.",
+            "sql_implementation": "WITH CRITICAL_CARE_CODES AS ( \n  SELECT code FROM (VALUES \n    ('99291'), ('99292')\n  ) AS t(code)\n)\n\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'SKIP_POLICY' AS adjudication_action,\n  'E/M level edits excluded: patient admitted, under 2 years old, critical care billed, or patient expired in ED.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE (\n  EXISTS (SELECT 1 FROM claim_line L2 WHERE L2.claim_number = L1.claim_number AND L2.procedure_code IN (SELECT code FROM CRITICAL_CARE_CODES))\n  OR DATEDIFF(year, C1.dob, L1.dos_from) < 2\n  OR (C1.claim_type_form = 'UB' AND (\n         [placeholder for inpatient/observation admission status]\n      ))\n  OR (L1.diagnosis_codes LIKE '%R99%' OR L1.diagnosis_codes LIKE '%799.1%' OR L1.diagnosis_codes LIKE '%I46.9%')\n);",
+            "logic_confidence": 75,
+            "confidence_justification": "Exclusions are clearly stated but assume placeholders for admission/mortality status as these are not directly available in the given schema.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Upcoding/Overbilling of High-Level ED Facility E/M Codes",
+            "description": "High-level E/M codes (99283, G0382, 99284, G0383, 99285, G0384) should only be billed where clinical documentation and interventions justify a high resource utilization. If documentation does not support the level of service and code edit logic detects overbilling, the payment may be reduced to the appropriate level.",
+            "sql_implementation": "WITH HIGH_ED_LEVEL_CODES AS ( \n  SELECT code FROM (VALUES \n    ('99283'), ('G0382'), ('99284'), ('G0383'), ('99285'), ('G0384')\n  ) AS t(code)\n),\nED_EM_CODES AS ( \n  SELECT code FROM (VALUES \n    ('99281'), ('99282'), ('99283'), ('99284'), ('99285'),\n    ('G0380'), ('G0381'), ('G0382'), ('G0383'), ('G0384')\n  ) AS t(code)\n)\n\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'High-level ED E/M code ' || L1.procedure_code || ' requires documentation of high resource utilization and complex interventions.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM HIGH_ED_LEVEL_CODES)\n  AND C1.claim_type_form = 'UB';",
+            "logic_confidence": 85,
+            "confidence_justification": "Rules for high-level code documentation and edit/potential downgrading are clearly described, but enforcement depends on algorithmic/clinical context.",
+            "rule_classification": "Overutilization"
+        }
+    ],
+    "document name": "rp-037"
+}

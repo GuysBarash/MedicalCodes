@@ -1,0 +1,25 @@
+{
+    "policy_name": "Surgical Team",
+    "policy_number": "RP-052",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Team Surgery Modifier 66 Only Allowed for Procedures with CMS Team Surgeons Indicator 1 or 2",
+            "description": "Procedure codes billed with modifier 66 are only reimbursable if the code\\'s CMS Team Surgeons Indicator is 1 or 2. If the indicator is 0 or 9, claims should be denied.",
+            "sql_implementation": "WITH TEAM_SURGERY_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('PROCEDURE_CODE_1'), ('PROCEDURE_CODE_2'), ('PROCEDURE_CODE_N')\\n  ) AS t(code)\\n)\\n\\n-- Replace PROCEDURE_CODE_X with actual codes where CMS indicator=1 or 2\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Procedure code ' || L1.procedure_code || ' is not eligible for team surgery reimbursement with modifier 66; CMS Team Surgeons Indicator is not 1 or 2.' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.modifiers LIKE '%66%'\\n  AND L1.procedure_code NOT IN (SELECT code FROM TEAM_SURGERY_CODES);",
+            "logic_confidence": 88,
+            "confidence_justification": "Policy states only procedures with CMS Team Surgeons Indicator 1 or 2 are eligible, but code list is external and not embedded.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Modifier 66 Required for All Team Members on Same Procedure Same Day",
+            "description": "All participating surgeons in team surgery must append modifier 66 to each procedure code, for the same patient, same date of service. Claims missing the modifier may be denied for suspected duplicate services.",
+            "sql_implementation": "SELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Team surgery service requires all participating surgeons to append modifier 66; missing modifier may indicate duplicate billing.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.modifiers NOT LIKE '%66%'\\n  AND EXISTS (\\n    SELECT 1 FROM claim_line L2\\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\\n    WHERE C2.patient_id = C1.patient_id\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code = L1.procedure_code\\n      AND L2.line_number != L1.line_number\\n      AND L2.modifiers LIKE '%66%'\\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Requirement for all team members to append modifier 66 and possible denial for missing modifier are clearly described.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-052"
+}

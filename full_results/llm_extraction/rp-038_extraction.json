@@ -1,0 +1,25 @@
+{
+    "policy_name": "Out of Network Services",
+    "policy_number": "RP-038",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Out of Network Services Coverage Requirement",
+            "description": "Claims for out-of-network (OON) services are only reimbursed if the service is a covered benefit for the member; non-covered services are denied.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Service is not covered under member benefits for out-of-network claims.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE C1.market_type IN ('Commercial', 'Medicare Advantage')\n  AND C1.state IN ('PA', 'WV', 'DE', 'NY');",
+            "logic_confidence": 85,
+            "confidence_justification": "The policy states OON services are reimbursed as covered or denied as non-covered; explicit coverage logic is referenced but precise code lists or service mappings are not provided.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Non-emergent OON Professional Pharmaceuticals Full Coverage Exception",
+            "description": "Chemotherapy, immunizations, injections, and pharmaceuticals are reimbursed at 100% of network fee schedule or CMS rates for non-emergent OON professional services, except for administration codes, which are reimbursed at 75%.",
+            "sql_implementation": "WITH PHARM_BENEFIT_CODES AS (\n  SELECT code FROM (VALUES \n    ('J9000'), ('J9001'), ('J9201'), ('J9260'),\n    ('J1885'), ('J2310'), ('J2323'), ('J2357')\n  ) AS t(code)\n), ADMIN_CODES AS (\n  SELECT code FROM (VALUES \n    ('96372'), ('96374'), ('96401'), ('96402'), ('90460'), ('90471'), ('90472')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'Review required: OON professional non-emergent claim for chemotherapy, immunizations, injections, or pharmaceuticals full reimbursement exception.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM PHARM_BENEFIT_CODES)\n  AND L1.procedure_code NOT IN (SELECT code FROM ADMIN_CODES)\n  AND C1.market_type IN ('Commercial', 'Medicare Advantage')\n  AND C1.state IN ('PA', 'WV', 'DE', 'NY')\n  AND C1.claim_type_form IN ('1500');",
+            "logic_confidence": 80,
+            "confidence_justification": "Policy names benefit categories and describes differential reimbursement for their administration codes. Procedure codes are exemplars and may require further expansion; logic reflects a clear distinction for processing exception cases.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-038"
+}

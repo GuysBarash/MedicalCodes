@@ -1,0 +1,16 @@
+{
+    "policy_name": "Acupuncture When Billed with Evaluation and Management Services",
+    "policy_number": "RP-058",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "E/M Services with Acupuncture Require Appropriate Modifier",
+            "description": "Evaluation and Management (E/M) services billed on the same day, for the same patient, by the same provider as acupuncture codes (97810, 97811, 97813, 97814) are only reimbursed if the E/M line includes modifier 25 or FT. Otherwise, the E/M service is not separately reimbursable.",
+            "sql_implementation": "WITH ACUPUNCTURE_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('97810'), ('97811'), ('97813'), ('97814')\\n  ) AS t(code)\\n),\\nE_M_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('99201'), ('99202'), ('99203'), ('99204'), ('99205'),\\n    ('99211'), ('99212'), ('99213'), ('99214'), ('99215'),\\n    ('99221'), ('99222'), ('99223'), ('99231'), ('99232'), ('99233'),\\n    ('99241'), ('99242'), ('99243'), ('99244'), ('99245')\\n    -- Expand this list as needed for all E/M codes used by payer\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'E/M service billed with acupuncture on same day, same provider and patient, without required 25 or FT modifier.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM E_M_CODES)\\n  AND (L1.modifiers NOT LIKE '%25%' AND L1.modifiers NOT LIKE '%FT%')\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code IN (SELECT code FROM ACUPUNCTURE_CODES)\\n      AND C2.patient_id = C1.patient_id\\n      AND C2.npi = C1.npi\\n  );",
+            "logic_confidence": 97,
+            "confidence_justification": "Policy explicitly states E/M and acupuncture on the same day require 25 or FT modifier for separate reimbursement. Both code lists and modifier requirements are clear.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-058"
+}

@@ -1,0 +1,16 @@
+{
+    "policy_name": "Lab Panel Testing",
+    "policy_number": "RP-082",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Single STI Tests Replaced By Panel Code 87801",
+            "description": "When two or more single STI testing codes (87661, 87491, 87591) are billed separately by the same provider on the same date of service, reimbursement should be made for a single unit of comprehensive panel code 87801 only. Modifiers do not override this rule.",
+            "sql_implementation": "WITH SINGLE_STI_CODES AS (\\n  SELECT code FROM (VALUES\\n    ('87661'), ('87491'), ('87591')\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Single STI tests 87661, 87491, or 87591 are mutually exclusive and should be billed as 87801 panel code when 2 or more are reported by the same provider on the same date of service.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM SINGLE_STI_CODES)\\n  AND EXISTS (\\n    SELECT 1 \\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.procedure_code IN (SELECT code FROM SINGLE_STI_CODES)\\n      AND L2.dos_from = L1.dos_from\\n      AND C1.npi = (SELECT npi FROM claim WHERE claim_number = L2.claim_number)\\n  );",
+            "logic_confidence": 98,
+            "confidence_justification": "Explicit code list and logic provided; panel code required for two or more STI singles on same DOS by same provider. Modifiers explicitly disregarded.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-082"
+}

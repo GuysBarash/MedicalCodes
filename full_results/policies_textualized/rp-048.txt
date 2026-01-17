@@ -1,0 +1,95 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-048 
+Subject:  Independent Diagnostic Testing Facility (IDTF)  
+Effective Date:  July 15, 2019  End Date:   
+Issue Date:  May 29 , 202 3 Revised Date :       May 2023  
+Date Reviewed:  May 2023  
+Source:  Reimbursement Policy  
+ 
+ 
+PURPOSE:  
+An Independent  Diagnostic Testing Facility (IDTF) is an independent facility of a physician’s office or 
+hospital. An IDTF can be a mobile entity or a fixed location, mobile units are required to list their geographic 
+service area zip code.  
+ 
+REIMBURSEMENT GUIDELINES:  
+The IDTF must operate its business following all Federal and State Licensure requirements. IDTF’s are not 
+restricted to only billing the technical component of diagnostic services or interpretation service. 
+Interpretation services should be performed by a li censed practitioner. If the IDTF purchases an 
+interpretation or a test they must perform both components in order to be reimbursed for the purchased 
+components.  
+Procedures performed by an IDTF must be ordered in writing by the treating physician. Supervis ing 
+physician may not order the test to be performed by the IDTF, unless it is the treating physician of the 
+member. Prior -authorization may be required for IDTF services. Medical necessity must be included in the 
+progress notes for the diagnostic service.  Date span services defined as multiple units are not acceptable 
+for reimbursement. Each service must be billed on a separate line.  
+The NPI assigned to the ordering provider must be submitted on the claim.  Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy . 
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 3 
+ 
+ Modifier TC must be appended when appropriate for the technical component on diagnostic procedures. 
+Modifier 26 must be used when the provider only completed the interpretation (pro fessional services) 
+component of the service. The global code is only used when the IDTF completed both components of a 
+billed code (technical and professional).  
+The physician and the facility should only be paid for the component each performed, not duplicated, and 
+subject to the Plan’s purchased service policy .  
+• An IDTF cannot perform or bill for Clinical Laboratory Improvement Act test (CLIA).  
+• For Diagnostic Mammography Services the IDTF must have a Food and Drug Administration 
+(FDA)  certification to perform the services.  
+• Mobile IDTFs that provide X -ray services are not eligible to bill for the transportation (R0070) and 
+setup (Q0092) of the portable X -ray.  
+• Trans telephonic  Electronic Monitoring Services must have an actual person a vailable 24hours a 
+day, answering services are not acceptable  
+ 
+ADDITIONAL BILLING INFORMATION AND GUIDELINES:  
+IDTF eligibility criteria for Plan credentialing can be found on the online application. In addition, IDTFs must 
+follow all additional guidelines  as specified in the Plan contract.  
+DEFINITIONS:  
+Modifier  Definition  
+26 Professional component  
+TC Technical component  
+ 
+RELATED  HIGHMARK POLICIES:  
+ 
+Refer to the following Reimbursement  Policies for additional information:  
+• RP-015: Professional and Technical Components for Applicable Services  
+• RP-035: Correct Coding Guidelines  
+• RP-045: Purchased Services  
+ 
+REFERENCES : 
+• Requirements for Ordering and Following Orders for Diagnostic Tests. (n.d.).   
+CMS Internet Only Manual (IOM), Publication 100 -02, Medicare Benefit Policy Manual, Chapter 
+15, Section 80.6.  Retrieved from :  
+https://www.cms.gov/Regulations -and-Guidance/Guidance/Manuals/downloads/bp102c15.pdf  
+ 
+• CMS Guidance for IDTFs. (n.d.). CMS IOM, Publication 100 -04, Medicare Claims Processing 
+Manual,  
+Chapter 35 . Retrieved from : Page 3 of 3 
+ 
+ https://www.cms.gov/Regulations -and-Guidance/Guidance/Manuals/downloads/clm104c35.pdf  
+ 
+• IDTF enrollment requirements. (n.d.). CMS IOM, Publication 100 -08,  
+Medicare Program Integrity Manual, Chapter 10, Section 2.9.1.1.4 - CMS -855 applications 
+submitted by IDTFs; and Section 4.19. Retrieved from:  
+https://www.cms.gov/Regulations -and-Guidance/Guidance/Manuals/downloads/pim83c10.pdf  
+ 
+POLICY UPDATE HISTORY INFORMATION : 
+7 / 2019  Implementation  
+11 / 2021  Added NY region applicable to the policy  
+1 / 2022  Added Delaware Medicare Advantage applicable to the policy  
+5 / 2023  Administrative policy review with no changes in policy direction  
+ 
+ 
+ 
+ 

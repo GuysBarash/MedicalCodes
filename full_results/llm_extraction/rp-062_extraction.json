@@ -1,0 +1,16 @@
+{
+    "policy_name": "Durable Medical Equipment MUE Value",
+    "policy_number": "RP-062",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "DME MUE Unit Limit Per Day",
+            "description": "For all DME-related procedure codes, claims are denied when the total units billed for a procedure code for a patient, by the same provider, on the same date of service, exceed the Medically Unlikely Edit (MUE) value. The MUE value is the maximum number of units allowable for reimbursement for the HCPCS/CPT code per day.",
+            "sql_implementation": "WITH DME_MUE_VALUES AS (\\n  SELECT code, mue_value FROM (VALUES \\n    ('E0110', 2), ('E0120', 1), ('E0130', 4)\\n    -- Add full DME MUE code list and values here based on policy/cms reference\\n  ) AS t(code, mue_value)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Units for DME procedure code ' || L1.procedure_code || ' exceed plan-defined MUE daily limit' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nJOIN DME_MUE_VALUES MUE ON L1.procedure_code = MUE.code\\nWHERE C1.market_type IN ('Commercial', 'Medicare Advantage')\\n  AND C1.state IN ('PA', 'WV', 'DE', 'NY')\\n  AND C1.claim_type_form IN ('UB', '1500')\\n  AND (\\n    SELECT SUM(L2.units)\\n    FROM claim_line L2\\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\\n    WHERE L2.procedure_code = L1.procedure_code\\n      AND L2.dos_from = L1.dos_from\\n      AND C2.patient_id = C1.patient_id\\n      AND C2.npi = C1.npi\\n  ) > MUE.mue_value;",
+            "logic_confidence": 78,
+            "confidence_justification": "Rule is explicit about limiting units for DME CPT/HCPCS codes to the MUE value per day, but requires external reference for full code list and up-to-date MUE values.",
+            "rule_classification": "Overutilization"
+        }
+    ],
+    "document name": "rp-062"
+}

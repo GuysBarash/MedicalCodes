@@ -1,0 +1,118 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-032          
+Subject:  Pain Management  
+Effective Date:  March 5, 2018  End Date:   
+Issue Date:  August 7 , 202 3 Revised Date :         August  2023  
+Date Reviewed:  July 2023   
+Source:  Reimbursement Policy  
+ 
+ 
+REIMBURSEMENT GUIDELINE S: 
+Patient Controlled Analgesia (PCA)  
+Any PCA services performed after the anesthesia care has ended, including initial set -up, subsequent 
+adjustments, or follow -up related to this therapy are considered routine postoperative pain management, 
+regardless of  who performs it. When performed by the physician  who administered anesthesia, or by a 
+member of his group/association, the postoperative pain management is part of t he global anesthesia 
+allowance and, if billed separately,  the pain management is  not eligi ble for separate reimbursement.   
+However, when postoperative pain management is provided by a physician  other than those specified 
+above, it will be denied as not covered. A participating or network provider can bill the member for the 
+denied service.  
+PCA administered for nonsurgical pain management is considered a service that is included in a 
+physician’s medical care; therefore, i t is not eligible as a separate and distinct service when performed 
+with medical care. If  nonsurgical PCA  is reported on the sa me day as medical care, and the charges are 
+itemized, the Plan will combine the charges and pay only the medical care.  Payment for the medical care 
+performed on the same date of service includes the allowance for the nonsurgical PCA.   
+If the nonsurgical PCA  is performed independently, process it under code 99499.   
+When patient -controlled analgesia (PCA) is initiated in the recovery room by an anesthesiologist as part 
+of his anesthesia time, the initial set -up time for PCA may be incorporated into the total number of 
+anesthesia time units reported.  
+Note : Modifier 25 may be reported with medical care to identify it as a significant, separately identifiable 
+service from the nonsurgical PCA.  Modifier FT may be reported to identify an unrelated Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy.  
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 3 
+ 
+ evaluation and management (e/m) visit during a postoperative period, or on the same day as a 
+procedure or another e/m visit .   
+When the 25 or FT modifier  is reported, the patient’s  medical  records must clearly document that 
+separately identifiabl e medical care has been rendered.  
+ 
+Epidural Analgesia  
+The pre -, intra -, or post -operative insertion of an epidural catheter for post -operative pain control is not 
+considered part of the global anesthesia allowance, and therefore, is eligible for separate p ayment. Daily 
+Management of epidural drug administration is also eligible for separate payment after the day on which 
+the catheter is inserted. Daily Management reported on the same day as the catheter insertion is not 
+covered. A participating or network p rovider cannot bill the member for Daily Management on the same 
+day as the catheter insertion.  
+Payment can also be made for the insertion of an epidural catheter for the treatment of a nonsurgical 
+condition. Daily Management of epidural drug administratio n is also eligible for separate payment after 
+the day on which the catheter is inserted. Daily Management reported on the same day as the catheter 
+insertion is not covered. A network provider cannot bill the member for Daily Management on the same 
+day as t he catheter insertion.  
+Any follow -up care should be reimbursed based on the level of medical care reported (e.g., intermediate, 
+extended, etc.).  
+Note : Modifier 59 may be reported with a non -E/M service, to identify it as distinct or independent from 
+other non -E/M services performed on the same day. When modifier 59 is reported, the patient’s 
+medical records must support its use in accordance with CPT gui delines.  
+Applicable codes:  62321    62322     62323     62324     62325     62327   
+ 
+Nerve Blocks  
+An injection/block administered pre -, intra -, or postoperatively is not considered part of the global 
+anesthesia allowance and, therefore, is eligible for separate payment.  
+Applicable codes:   
+62273  62280  62281  62282  G9770  64999  64530  64520  64400  
+64405  64408  64415  64417  64418  64420  64421  64425  64430  
+64435  64445  64447  64450  64461  64462  64463  64505  64510  
+64517  64520             
+ 
+ 
+DEFINITIONS : 
+Various methods of pain management may be used for both post -operative and nonsurgical pain control. 
+The most common techniques include the following.  
+Term  Definition  
+Patient 
+Controlled 
+Analgesia  Patient controlled analgesia therapy is a technique for pain management that involves self -administration 
+of intravenous drugs through an infusion device.  Page 3 of 3 
+ 
+ Epidural 
+Analgesia  Epidural analgesia involves the administration of a narcotic drug through an epidural catheter.  
+Nerve Blocks  A nerve block involves the injec tion of an anesthetic agent into or around a given nerve.  
+ 
+ 
+ 
+RELATED  POLICIES:  
+ 
+Refer to the following Reimbursement  Policies for additional information:  
+• RP-009:  Modifiers 25, 59, XE, XP, XS , XU, FT 
+• RP-014:  Multiple Surgical Procedures  
+• RP-035: Correct Coding Guidelines  
+ 
+POLICY UPDATE HISTORY INFORMATION:  
+3 / 2018  Implementation  
+1 / 2020  Removed codes 64402, 64410 and 64413  
+11 / 2021  Added NY region applicable to the policy  
+1 / 2022  Added modifier FT  
+6 / 2022  Removed CPT codes 62310, 62311, 62318, 62319.  Removed Medical Policy references 
+A-8, S-100, S -40, S -189, Z -61. 
+8 / 2023  Administrative policy review with no changes in policy direction  
+ 
+ 
+ 
+ Modifier  Definition  
+25 Significant, separately identifiable E&M service by the same physician or other qualified health care 
+professional on the same day.  
+59 Distinct procedural service.  
+FT Unrelated evaluation and management (E/M) visit during a postoperative period, or on the same day as a 
+procedure or another E/M visit. (Report when an E/M visit is furnished within the global period but is unrelated, 
+or when one more additional E/M visits furnished on the same day are unrelated.  

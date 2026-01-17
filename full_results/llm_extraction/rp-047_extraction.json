@@ -1,0 +1,43 @@
+{
+    "policy_name": "Venipuncture and Lab Services",
+    "policy_number": "RP-047",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Venipuncture Not Separately Reimbursed with Blood or Serum Lab Service",
+            "description": "Venipuncture procedure codes (36400, 36405, 36406, 36420, 36425, 36410, 36415, 36416, S9529) billed on the same date of service by the same provider for the same patient with another blood or serum laboratory service are considered incidental and will not be separately reimbursed.",
+            "sql_implementation": "WITH VENIPUNCTURE_CODES AS (\\n  SELECT code FROM (VALUES\\n    ('36400'), ('36405'), ('36406'), ('36420'), ('36425'), ('36410'), ('36415'), ('36416'), ('S9529')\\n  ) AS t(code)\\n),\\nBLOOD_SERUM_LAB_CODES AS (\\n  -- Replace with specific blood/serum lab procedure codes as required\\n  SELECT code FROM (VALUES\\n    ('80048'), ('80053'), ('80061'), ('82040'), ('82043'), ('82306'), ('82435'), ('82565'), ('82947'), ('83718'), ('84443'), ('84439'), ('85025')\\n  ) AS t(code)\\n)\\nSELECT\\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Venipuncture code ' || L1.procedure_code || ' not separately reimbursed when billed with blood or serum lab service on same DOS by same provider for same patient' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM VENIPUNCTURE_CODES)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.npi = L1.npi\\n      AND C2.patient_id = C1.patient_id\\n      AND L2.procedure_code IN (SELECT code FROM BLOOD_SERUM_LAB_CODES)\\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy explicitly lists venipuncture codes and states they are not separately reimbursed with blood/serum lab services on the same day, with clear conditions.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Venipuncture Modifier Restriction",
+            "description": "Use of modifiers XS, XP, XE, XU, 59, 90, or 91 with venipuncture or laboratory procedures when billed together on the same date of service is not valid and does not allow separate reimbursement for venipuncture.",
+            "sql_implementation": "WITH VENIPUNCTURE_CODES AS (\\n  SELECT code FROM (VALUES\\n    ('36400'), ('36405'), ('36406'), ('36420'), ('36425'), ('36410'), ('36415'), ('36416'), ('S9529')\\n  ) AS t(code)\\n)\\nSELECT\\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Modifier ' || L1.modifiers || ' not valid for venipuncture/lab service on same DOS; venipuncture is incidental' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM VENIPUNCTURE_CODES)\\n  AND (\\n    L1.modifiers LIKE '%XS%' OR\\n    L1.modifiers LIKE '%XP%' OR\\n    L1.modifiers LIKE '%XE%' OR\\n    L1.modifiers LIKE '%XU%' OR\\n    L1.modifiers LIKE '%59%' OR\\n    L1.modifiers LIKE '%90%' OR\\n    L1.modifiers LIKE '%91%'\\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy formally lists non-allowable modifiers with explicit instruction that their usage does not circumvent the rule.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Venipuncture Covered Only When Specimen is Sent to External Laboratory",
+            "description": "Venipuncture is reimbursed only when the specimen is sent to an outside laboratory and no testing is performed by the billing provider. If any clinical lab tests are performed in the provider's office or facility, venipuncture is not separately reimbursed.",
+            "sql_implementation": "WITH VENIPUNCTURE_CODES AS (\\n  SELECT code FROM (VALUES\\n    ('36400'), ('36405'), ('36406'), ('36420'), ('36425'), ('36410'), ('36415'), ('36416'), ('S9529')\\n  ) AS t(code)\\n)\\nSELECT\\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Venipuncture not reimbursed when lab testing performed by billing provider; service is incidental' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM VENIPUNCTURE_CODES)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.npi = L1.npi\\n      AND L2.procedure_code NOT IN (SELECT code FROM VENIPUNCTURE_CODES)\\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy directly specifies that venipuncture is not reimbursed if lab tests are performed by provider; the logic is explicit.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Medicare Advantage Venipuncture Reimbursement Restrictions by Place of Service",
+            "description": "For Medicare Advantage Professional claims, venipuncture (36415) is only reimbursable if performed in applicable POS (10, 12, 13, 14, 19, 24, 31, 32, 33, 50, 72, 81) for specimen collection from homebound patients, independent labs, or non-hospital inpatient settings, with no qualified personnel available. Not reimbursed otherwise.",
+            "sql_implementation": "WITH APPLICABLE_POS AS (\\n  SELECT pos FROM (VALUES\\n    ('10'), ('12'), ('13'), ('14'), ('19'), ('24'), ('31'), ('32'), ('33'), ('50'), ('72'), ('81')\\n  ) AS t(pos)\\n)\\nSELECT\\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Venipuncture (36415) not reimbursed: POS ' || L1.pos || ' or setting not eligible for Medicare Advantage.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code = '36415'\\n  AND C1.market_type = 'Medicare Advantage'\\n  AND C1.claim_type_form = '1500'\\n  AND L1.pos NOT IN (SELECT pos FROM APPLICABLE_POS);",
+            "logic_confidence": 90,
+            "confidence_justification": "POS codes and claim applicability are explicitly listed for Medicare Advantage, with SQL following directly from policy wording.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-047"
+}

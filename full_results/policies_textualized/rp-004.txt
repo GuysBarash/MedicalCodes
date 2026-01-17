@@ -1,0 +1,67 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-004           
+Subject:  Modifiers 52 and 53  
+Effective Date:  August 1, 2016  End Date:   
+Issue Date:  Septe mber 1, 202 2 Revised Date :    September 2022   
+Date Reviewed:  August 2022   
+Source:  Reimbursement Policy  
+ 
+ 
+PURPOSE:  
+The purpose of  this policy is to provide the Plan’s reimbursement direction for modifier 52 and modifier 53 . 
+ 
+ 
+REIMBURSEMENT GUIDELINES:  
+Modifier 52: Reduced Services   
+Modifier 52 is used to report a service or procedure that is performed at a reduced level from what i s 
+specified by the code descriptor. When a physician does not complete a procedure in its entirety or elects 
+to partially reduce or discontinue the procedure for reasons other than the patient’s well -being being 
+threatened, the procedure must be billed by appending modifier 52. Please refer to CPT coding guidelines 
+for more specific information on the reporting of modifier 52.  
+Modifier 53: Discontinued Procedure   
+In certain instances, a physician may decide to terminate a procedure due to extenuating circumstances, 
+such as if the well -being of the patient is threatened, making it necessary to indicate that the surgical or 
+diagnostic procedure was started but discontinued. This circumstance must be reported by appending 
+modifier 53 to the co de reported by the physician for the discontinued procedure. Please refer to CPT 
+coding guidelines for more specific information on the reporting of modifier 53.   
+ Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy.  
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 2 
+ 
+ Commercial Modifier Reimbursement  
+For claims processed on or after November 1, 2021 , modifiers 52 and 53 are reimbursed as follows:  
+Modifier 52 - The Plan will reimburse claim lines at 50% of the approved allowance.  
+Modifier 53 - The Plan will reimburse claim lines at 50% of the approved allowance.  
+ 
+For claims processed before November 1,  2021 , see previous versions of this policy by clicking the 
+HISTORY VERSION link at the top of this policy.  
+ 
+Medicare Advantage Modifier Reimbursement  
+Modifier 52 - The Plan will reimburse claim lines at 50% of the approved allowance.  
+Modifier 53 - The Pla n will reimburse claim lines at 50% of the approved allowance.  
+ 
+ 
+ADDITIONAL BILLING INFORMATION AND GUIDELINES:  
+Modifier 50 may not be submitted in combination with modifiers 52, 53, or 73 on the same line item for 
+discontinued bilateral services. If the procedure is discontinued, only a unilateral procedure may be 
+reported as discontinued.  
+ 
+ 
+POLICY UPDATE HISTORY INFORMATION : 
+8 / 2016  Implementation  
+7 / 2019  Added note for discontinued bilateral services  
+11 / 2021  Added NY region applicable to the policy. Changed modifier 52 reduction.  
+9 / 2022  Added Medicare Advantage Applicable to the policy  
+ 
+ 

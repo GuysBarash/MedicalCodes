@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Gene and Cellular Therapies - Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.2em;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .rules-container {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .rules-header {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #60a5fa;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+
+        .rule {
+            background: rgba(51, 65, 85, 0.8);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .rule:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .rule-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .rule-header:hover {
+            background: rgba(71, 85, 105, 0.5);
+        }
+
+        .rule-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .rule-number {
+            background: #3b82f6;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .rule-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .rule-badges {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .classification-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .confidence-badge {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            color: #60a5fa;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.expanded {
+            transform: rotate(180deg);
+        }
+
+        .rule-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .rule-content.expanded {
+            max-height: 3000px;
+        }
+
+        .rule-body {
+            padding: 25px;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1em;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .section-content {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 15px;
+            border-radius: 6px;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .sql-code {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .sql-code pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .justification {
+            font-style: italic;
+            color: #94a3b8;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #3b82f6;
+            padding: 10px 20px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #60a5fa;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header-info {
+                grid-template-columns: 1fr;
+            }
+
+            .rule-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .rule-badges {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Advanced Gene and Cellular Therapies</h1>
+            <div class="header-info">
+                <div class="info-card">
+                    <div class="info-label">Policy Number</div>
+                    <div class="info-value">RP-053</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Document Name</div>
+                    <div class="info-value">rp-053</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Total Rules</div>
+                    <div class="info-value">5</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Avg Confidence</div>
+                    <div class="info-value">91.6%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rules-container">
+            <h2 class="rules-header">Policy Rules (5)</h2>
+
+            <div class="stats-bar">
+
+                <div class="stat-item">
+                    <div class="stat-label">Mutual Exclusion</div>
+                    <div class="stat-value">2</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-label">Service Not Covered</div>
+                    <div class="stat-value">3</div>
+                </div>
+
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">1</div>
+                        <div class="rule-name">Fractionated Payment Modifier LU Denied on CAR-T Services</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">95%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Claims for CAR-T therapy services billed with modifier LU (fractionated payment) will be denied. The Plan does not reimburse fractionate amounts for CAR-T services.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Fractionated payment modifier LU is not reimbursable for CAR-T services.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.modifiers LIKE &#x27;%LU%&#x27;;</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 95%</div>
+                            <div class="section-content justification">The policy explicitly states that modifier LU is not reimbursed for CAR-T therapy services.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">2</div>
+                        <div class="rule-name">CAR-T Processing Steps Not Separately Payable in Outpatient</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">95%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">CPT codes 0537T, 0538T, and 0539T for CAR-T collection, preparation, and receipt/handling are not separately reimbursable under OPPS if billed on outpatient claims.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH PROCESSING_CODES AS (
+  SELECT code FROM (VALUES (&#x27;0537T&#x27;), (&#x27;0538T&#x27;), (&#x27;0539T&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;CAR-T collection, preparation, or handling step code &#x27; || L1.procedure_code || &#x27; not separately reimbursable under OPPS; charges will be denied.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM PROCESSING_CODES)
+  AND C1.claim_type_form = &#x27;UB&#x27;;</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 95%</div>
+                            <div class="section-content justification">Policy explicitly lists the CPT codes and states they are not paid separately in outpatient claims.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">3</div>
+                        <div class="rule-name">Denied Use of CAR-T Drug Codes Without Administration in Outpatient Setting</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">On outpatient claims, Q-codes for CAR-T drugs (Q2041, Q2042, Q2053, Q2054, Q2055, Q2056) must only be billed when cells are administered. Charges without administration will be denied.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH CAR_T_QCODES AS (
+  SELECT code FROM (VALUES (&#x27;Q2041&#x27;), (&#x27;Q2042&#x27;), (&#x27;Q2053&#x27;), (&#x27;Q2054&#x27;), (&#x27;Q2055&#x27;), (&#x27;Q2056&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;CAR-T drug code &#x27; || L1.procedure_code || &#x27; reimbursable only when viable T-cells are administered in HOPD setting.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM CAR_T_QCODES)
+  AND C1.claim_type_form = &#x27;UB&#x27;
+  AND NOT EXISTS (
+    SELECT 1 FROM claim_line L2 
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.procedure_code = &#x27;0540T&#x27;
+      AND L2.dos_from = L1.dos_from
+  );</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Rule directly maps to policy scenario limiting CAR-T Q-codes to settings with administration.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">4</div>
+                        <div class="rule-name">Revenue Code Requirement for CAR-T Drug and Services</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">88%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Claims for CAR-T and gene therapy must include appropriate NUBC revenue codes: 0874/0875 for infusion/injection, 0891 for the drug, and 0892 for FDA Approved Gene Therapy. Missing required revenue codes will be denied.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH REQUIRED_REVENUE_CODES AS (
+  SELECT code FROM (VALUES (&#x27;0874&#x27;), (&#x27;0875&#x27;), (&#x27;0891&#x27;), (&#x27;0892&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; as adjudication_action,
+  &#x27;Required NUBC revenue code for CAR-T/gene therapy services missing.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE EXISTS (
+    SELECT 1
+    FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number = L1.line_number
+      AND (
+        (L2.procedure_code IN (SELECT code FROM (VALUES (&#x27;Q2041&#x27;),(&#x27;Q2042&#x27;),(&#x27;Q2053&#x27;),(&#x27;Q2054&#x27;),(&#x27;Q2055&#x27;),(&#x27;Q2056&#x27;),(&#x27;J3398&#x27;),(&#x27;J3399&#x27;),(&#x27;J1411&#x27;),(&#x27;J1412&#x27;),(&#x27;J1413&#x27;),(&#x27;J3393&#x27;),(&#x27;J3394&#x27;),(&#x27;J9029&#x27;),(&#x27;J3401&#x27;),(&#x27;J9325&#x27;),(&#x27;J2326&#x27;)) AS pc(code))
+         OR L2.procedure_code_system = &#x27;HCPCS&#x27;)
+      )
+)
+AND NOT EXISTS (
+  SELECT 1 FROM claim_line L3
+  WHERE L3.claim_number = L1.claim_number
+    AND L3.line_number = L1.line_number
+    AND (
+      L3.pos IN (SELECT code FROM REQUIRED_REVENUE_CODES)
+    )
+);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 88%</div>
+                            <div class="section-content justification">Rule is clear that specific revenue codes are required for services and products; minor assumption on claim data mapping.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">5</div>
+                        <div class="rule-name">Not Otherwise Classified (NOC) Codes Remain in Scope When Updated</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">When NOC/temporary codes (e.g., J3590, C9399) are replaced by specific HCPCS codes, claims must use the updated code for the same therapy. Use of NOC codes when a specific code is available will result in denial.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH NOC_CODES AS (
+  SELECT code FROM (VALUES (&#x27;J3590&#x27;), (&#x27;C9399&#x27;)) AS t(code)
+),
+SPECIFIC_CODES AS (
+  SELECT code FROM (VALUES (&#x27;Q2041&#x27;), (&#x27;Q2042&#x27;), (&#x27;Q2053&#x27;), (&#x27;Q2054&#x27;), (&#x27;Q2055&#x27;), (&#x27;Q2056&#x27;), (&#x27;J3393&#x27;), (&#x27;J3394&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Use of NOC/temporary code &#x27; || L1.procedure_code || &#x27; denied; a specific code for this therapy is available.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM NOC_CODES)
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.procedure_code IN (SELECT code FROM SPECIFIC_CODES)
+      AND L2.dos_from = L1.dos_from
+  );</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Policy explicitly instructs to use updated specific code rather than NOC once assigned.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleRule(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+
+            content.classList.toggle('expanded');
+            icon.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>

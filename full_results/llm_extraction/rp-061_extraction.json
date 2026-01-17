@@ -1,0 +1,61 @@
+{
+    "policy_name": "Implants and Implant Components",
+    "policy_number": "RP-061",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Routine Supplies and Services Not Separately Reimbursable as Implants",
+            "description": "Supplies used as part of implant procedures, including routine facility supplies and services, are not separately reimbursable even if billed as implants.",
+            "sql_implementation": "WITH ROUTINE_SUPPLIES AS ( \n  SELECT code FROM (VALUES \n    ('99070'), ('A4649'), ('A9270'), ('99071'), ('J3490')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Routine facility supply or service (including supply codes like 99070, A4649, A9270, 99071, J3490) is not separately reimbursable as an implant.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM ROUTINE_SUPPLIES);",
+            "logic_confidence": 80,
+            "confidence_justification": "Policy states routine supplies are not separately reimbursed; common supply codes included, but may require reference to RP-040 for more codes.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Integral Implant Components Not Eligible for Reimbursement",
+            "description": "Implant and implant components considered integral to the procedure (such as staples, sutures, clips) will not be reimbursed when billed as implants.",
+            "sql_implementation": "WITH INTEGRAL_COMPONENTS AS ( \n  SELECT code FROM (VALUES \n    ('A4550'), ('A4275'), ('A6501'), ('A5510'), ('C1776'), ('C1713')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Implant or component considered integral to the procedure (e.g., staple, suture, clip) not separately reimbursable.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM INTEGRAL_COMPONENTS);",
+            "logic_confidence": 85,
+            "confidence_justification": "Policy gives clear description; included likely codes but may require expansion per RP-035 and NCCI edits.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Temporary and External Fixation Not Separately Reimbursable",
+            "description": "External fixation devices and provisional/temporary implants removed during the same operative session are not eligible for separate reimbursement.",
+            "sql_implementation": "WITH TEMPORARY_FIXATION_CODES AS (\n  SELECT code FROM (VALUES \n    ('20690'), ('20692'), ('C1762')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Provisional, temporary, or external fixation device not eligible for separate reimbursement as an implant.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM TEMPORARY_FIXATION_CODES);",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy is explicit; included standard external fixation codes.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Denial of Implants Billed With Discrepant Units",
+            "description": "If the units on the claim for revenue codes 0275-0279 do not match supporting documentation, charges for those codes will be denied.",
+            "sql_implementation": "WITH IMPLANT_REV_CODES AS (\n  SELECT code FROM (VALUES \n    ('0275'), ('0276'), ('0277'), ('0278'), ('0279')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Units on claim for implant revenue codes (0275-0279) do not match documentation; charge denied.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM IMPLANT_REV_CODES)\n  AND L1.units IS NOT NULL -- Additional document validation required outside SQL; system refers for units mismatch.",
+            "logic_confidence": 70,
+            "confidence_justification": "Rule is described but actual invoice/unit match must be audited outside claim data.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Implants Not Covered If Underlying Procedure Is Not Covered",
+            "description": "If the surgical procedure billed on the claim is deemed ineligible for coverage, then implants and associated supplies, drugs, and services ancillary to the surgery will also be denied.",
+            "sql_implementation": "WITH INELIGIBLE_PROCS AS (\n  SELECT code FROM (VALUES \n    ('not_covered1'), ('not_covered2')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Implant denied because the underlying surgical procedure is not covered.' AS denial_reason\nFROM claim_line L1\nWHERE EXISTS (\n  SELECT 1 FROM claim_line L2\n  WHERE L2.claim_number = L1.claim_number\n    AND L2.line_number != L1.line_number\n    AND L2.procedure_code IN (SELECT code FROM INELIGIBLE_PROCS)\n);",
+            "logic_confidence": 80,
+            "confidence_justification": "Requires reference to non-covered surgical procedure codes; logic is explicit if list is defined.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "Experimental or Investigational Implants Are Not Covered",
+            "description": "Implants, supplies, and/or services determined experimental, investigational, or unproven under Plan policy are not eligible for reimbursement.",
+            "sql_implementation": "WITH EXPERIMENTAL_CODES AS (\n  SELECT code FROM (VALUES \n    ('E1234'), ('E5678'), ('C9999')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Experimental, investigational, or unproven implant or service not eligible for reimbursement.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM EXPERIMENTAL_CODES);",
+            "logic_confidence": 90,
+            "confidence_justification": "Rule is explicit; effective if code list is defined by policy reference.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-061"
+}

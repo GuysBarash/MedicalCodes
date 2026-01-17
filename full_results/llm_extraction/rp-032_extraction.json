@@ -1,0 +1,43 @@
+{
+    "policy_name": "Pain Management",
+    "policy_number": "RP-032",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "PCA Service by Same Anesthesia Group Not Separately Reimbursable",
+            "description": "Patient Controlled Analgesia (PCA) services (initial set-up, adjustments, follow-ups) performed after anesthesia care ends, by the same physician who administered anesthesia or a member of their group, are part of the global anesthesia allowance and not eligible for separate reimbursement.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'PCA services are not separately reimbursable when provided by the same anesthesia group after anesthesia care.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE (L1.procedure_code IN ('96561', '96523', '96549', '96570', '96571', '96522', '96542')) -- Placeholder PCA codes, to be updated as per coding manual\n  AND EXISTS (\n    SELECT 1 \n    FROM claim_line L2\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\n    WHERE L2.claim_number = L1.claim_number\n      AND C2.patient_id = C1.patient_id\n      AND C2.npi = C1.npi\n      AND L2.dos_from <= L1.dos_from\n      AND L2.procedure_code BETWEEN '00100' AND '01999' -- Anesthesia codes\n  );",
+            "logic_confidence": 75,
+            "confidence_justification": "Policy logic is explicit but exact PCA procedure code list is not specified; representative codes are assumed.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "PCA for Nonsurgical Pain Included in E/M; Not Separate",
+            "description": "PCA administered for nonsurgical pain (not related to a surgical procedure) is considered included in medical care and is not reimbursed separately if billed with an E/M service on the same day; only the E/M will be paid.",
+            "sql_implementation": "WITH E_M_CODES AS (\n  SELECT code FROM (VALUES \n    ('99201'), ('99202'), ('99203'), ('99204'), ('99205'), ('99211'), ('99212'), ('99213'), ('99214'), ('99215')\n  ) AS t(code)\n),\nPCA_CODES AS (\n  SELECT code FROM (VALUES ('96561'), ('96523'), ('96549'), ('96570'), ('96571'), ('96522'), ('96542')) -- Placeholder PCA codes\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Nonsurgical PCA is not reimbursed separately when billed with E/M on same day. Only E/M will be paid.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM PCA_CODES)\n  AND EXISTS (\n    SELECT 1 \n    FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.dos_from = L1.dos_from\n      AND L2.procedure_code IN (SELECT code FROM E_M_CODES)\n  );",
+            "logic_confidence": 85,
+            "confidence_justification": "Explicit rule, standard E/M and assumed PCA codes used; minor code identification assumptions.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Daily Management Not Covered Same Day as Epidural Insertion",
+            "description": "Daily management of epidural drug administration is not covered on the same day as the epidural catheter insertion (procedure codes 62321, 62322, 62323, 62324, 62325, 62327).",
+            "sql_implementation": "WITH EPIDURAL_INSERT_CODES AS (\n  SELECT code FROM (VALUES ('62321'), ('62322'), ('62323'), ('62324'), ('62325'), ('62327'))\n),\nDAILY_MGMT_CODES AS (\n  SELECT code FROM (VALUES ('01996'))\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Daily management of epidural drug administration not covered on same day as insertion.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM DAILY_MGMT_CODES)\n  AND EXISTS (\n    SELECT 1 \n    FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.dos_from = L1.dos_from\n      AND L2.procedure_code IN (SELECT code FROM EPIDURAL_INSERT_CODES)\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "CPT codes and logic are explicit in policy.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Epidural and Nerve Block Codes Eligible for Separate Payment",
+            "description": "Epidural insertion (62321, 62322, 62323, 62324, 62325, 62327) and nerve block codes (specified list) are eligible for separate payment and are not included in global anesthesia allowance.",
+            "sql_implementation": "WITH ELIGIBLE_CODES AS (\n  SELECT code FROM (VALUES \n    ('62321'), ('62322'), ('62323'), ('62324'), ('62325'), ('62327'),\n    ('62273'), ('62280'), ('62281'), ('62282'), ('G9770'), ('64999'),\n    ('64530'), ('64520'), ('64400'), ('64405'), ('64408'), ('64415'), ('64417'),\n    ('64418'), ('64420'), ('64421'), ('64425'), ('64430'), ('64435'), ('64445'),\n    ('64447'), ('64450'), ('64461'), ('64462'), ('64463'), ('64505'), ('64510'),\n    ('64517')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'SKIP_POLICY' AS adjudication_action,\n  'Service is eligible for separate payment; policy does not restrict reimbursement.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM ELIGIBLE_CODES);",
+            "logic_confidence": 100,
+            "confidence_justification": "All applicable codes explicitly specified; rule directly from policy text.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-032"
+}

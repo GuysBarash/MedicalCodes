@@ -1,0 +1,76 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-008 
+Subject:  X-rays Using Film, Computed Radiography and Computed Tomography:  
+Modifiers FX, FY, CT  
+Effective Date:  January 1, 2017  End Date:   
+Issue Date:  November 4, 2024  Revised Date :    November 2024   
+Date Reviewed:  October  2024  
+Source:  Reimbursement Policy  
+ 
+ 
+PURPOSE:  
+This policy addresses coverage guidelines for X-ray services using Film, Computed Radiography and 
+Computed Tomography. Modifiers FX, FY and CT are used to indicate the type of x-ray technology used  on 
+when  reporting X -ray services .   
+ 
+REIMBURSEMENT GUIDELINES:  
+Modifier FX  
+   
+Effective Ja nuary 1, 2017, service lines reporting  X-ray services using film must include modifier FX.  The 
+Plan will apply a reimbursement  reduction of 20% to the approved allowance on the technical component 
+(and the technical component of the global fee) for X -ray services furnished using film.  
+Modifier FY  
+ 
+Effective January  1, 2018, service lines reporting X -ray services using computed radiography cassette -
+based imaging, must include modifier FY.  
+ 
+Effective for dates of service January 1, 2018, through February 26 , 202 3, the Plan will apply a 
+reimbursement  reduction of 7% to the approved allowance on the technical component (and the technical 
+component of the global fee) for X -ray services furnished using computed radiography cassette -based 
+imaging .  Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy . 
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 2 
+ 
+ Effective for dates of service February 27, 2023, and thereafter, the Plan will apply a reimbursement 
+reduction of 10% to the approved allowance on the technical component (and the technical component of 
+the global fee) for X -ray services furnished using computed radiography cassette -based imaging . 
+Modifier CT  
+ 
+Effective February 1, 2018, service lines reporting Computed T omography services furnished using 
+equipment that does not meet each of  the attributes of the National Electrical Manuf acturers Association 
+(NEMA) XR -29-2013 standard , must include modifier CT . 
+ 
+The Plan will apply a reimbursement  reduction of 15%  to the technical component (and the technical 
+component  of the global fee)  for Computed  Tomography (CT) services furnished using equipment that is 
+inconsistent with the CT equipment standar d. 
+ 
+Note : The policy applies to New York Commercial and Medicare Advantage effective February 27, 2023.   
+ 
+DEFINITIONS:  
+Modifier  Definition  
+FX Imaging services that are taken using X -ray film . 
+FY Imaging services that are X -rays taken using computed radiography technology/cassette -based imaging.  
+CT Computed tomography services furnished using equipment - that does not meet each of the attributes of the 
+National Electric Manufacturers Association (NEMA) standard.  
+ 
+REFERENCES:  
+• CMS Onlin e Manual Pub. 100 -04, Chapter 4, Section  20.6.13 
+ 
+POLICY UPDATE HISTORY INFORMATION:  
+1 / 2017  Implementation  
+11 / 2021  Added NY region applicable to the policy  
+1 / 2022  Added Delaware Medicare Advantage applicable to the policy  
+2 / 2023  Increased reduction of FY from 7% to 10% . Corrected policy effective date for NY region   
+11 / 2024  Administrative  policy revie w with no changes in policy direction   
+ 

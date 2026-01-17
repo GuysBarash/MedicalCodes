@@ -1,0 +1,43 @@
+{
+    "policy_name": "Collection and Handling of Specimens",
+    "policy_number": "MRP-003",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Multiple Collection Fees Not Allowed Per Encounter",
+            "description": "Multiple collection fees for the same patient encounter by venipuncture and/or catheterization are not allowed; only one collection fee can be billed per patient encounter.",
+            "sql_implementation": "WITH COLLECTION_CODES AS ( \n  SELECT code FROM (VALUES \n    ('36415'), ('P9612'), ('P9615'), ('S9529')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Multiple collection fees (venipuncture and/or catheterization) not allowed per encounter.' AS denial_reason\nFROM claim_line L1 \nWHERE L1.procedure_code IN (SELECT code FROM COLLECTION_CODES)\n  AND EXISTS (\n    SELECT 1 \n    FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.dos_from = L1.dos_from\n      AND L2.procedure_code IN (SELECT code FROM COLLECTION_CODES)\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy explicitly prohibits multiple collection fees per encounter and provides clear code list.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Routine Specimen Handling Charges Not Covered",
+            "description": "Routine handling charges are not reimbursed when a specimen is referred from one laboratory to another.",
+            "sql_implementation": "WITH HANDLING_CODES AS ( \n  SELECT code FROM (VALUES \n    ('S9529')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Routine specimen handling charges when specimen is referred by one lab to another are not covered.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM HANDLING_CODES);",
+            "logic_confidence": 85,
+            "confidence_justification": "Policy states routine handling charges are never covered for referrals; code mapping uses S9529 as proxy.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Minimal Collection Cost Not Covered for Capillary Puncture",
+            "description": "Blood samples where the cost of collecting the specimen is minimal, such as routine capillary puncture for clotting or bleeding time, are not separately reimbursable.",
+            "sql_implementation": "WITH CAPILLARY_CODES AS ( \n  SELECT code FROM (VALUES \n    ('36416')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Minimal collection cost for capillary puncture (e.g., 36416) is not separately reimbursable.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM CAPILLARY_CODES);",
+            "logic_confidence": 85,
+            "confidence_justification": "Policy specifically excludes minimal cost specimens (capillary puncture); CPT 36416 is used as standard code for this service.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Travel Allowance Only Covered With Collection Fee",
+            "description": "Reimbursement for travel allowance codes (P9603, P9604) is made only if a specimen collection fee is also payable on the claim.",
+            "sql_implementation": "WITH TRAVEL_CODES AS ( \n  SELECT code FROM (VALUES \n    ('P9603'), ('P9604')\n  ) AS t(code)\n),\nCOLLECTION_CODES AS (\n  SELECT code FROM (VALUES \n    ('36415'), ('P9612'), ('P9615'), ('S9529')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Travel allowance code ' || L1.procedure_code || ' is not reimbursable unless collection fee is present on claim.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM TRAVEL_CODES)\n  AND NOT EXISTS (\n    SELECT 1 \n    FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.procedure_code IN (SELECT code FROM COLLECTION_CODES)\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy explicitly requires a collection fee with travel allowance; complete code lists provided.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "mrp-003"
+}

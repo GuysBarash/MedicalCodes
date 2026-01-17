@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annual Gynecological and Rectal Exams - Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.2em;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .rules-container {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .rules-header {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #60a5fa;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+
+        .rule {
+            background: rgba(51, 65, 85, 0.8);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .rule:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .rule-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .rule-header:hover {
+            background: rgba(71, 85, 105, 0.5);
+        }
+
+        .rule-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .rule-number {
+            background: #3b82f6;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .rule-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .rule-badges {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .classification-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .confidence-badge {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            color: #60a5fa;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.expanded {
+            transform: rotate(180deg);
+        }
+
+        .rule-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .rule-content.expanded {
+            max-height: 3000px;
+        }
+
+        .rule-body {
+            padding: 25px;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1em;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .section-content {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 15px;
+            border-radius: 6px;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .sql-code {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .sql-code pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .justification {
+            font-style: italic;
+            color: #94a3b8;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #3b82f6;
+            padding: 10px 20px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #60a5fa;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header-info {
+                grid-template-columns: 1fr;
+            }
+
+            .rule-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .rule-badges {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Annual Gynecological and Rectal Exams</h1>
+            <div class="header-info">
+                <div class="info-card">
+                    <div class="info-label">Policy Number</div>
+                    <div class="info-value">RP-021</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Document Name</div>
+                    <div class="info-value">rp-021</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Total Rules</div>
+                    <div class="info-value">5</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Avg Confidence</div>
+                    <div class="info-value">96.4%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rules-container">
+            <h2 class="rules-header">Policy Rules (5)</h2>
+
+            <div class="stats-bar">
+
+                <div class="stat-item">
+                    <div class="stat-label">Overutilization</div>
+                    <div class="stat-value">3</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-label">Mutual Exclusion</div>
+                    <div class="stat-value">2</div>
+                </div>
+
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">1</div>
+                        <div class="rule-name">Gynecological Exam Frequency Limit</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #f59e0b; color: #fff;">
+                            Overutilization
+                        </span>
+                        <span class="confidence-badge">92%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">One gynecological examination office visit (codes G0101, S0610, S0612, S0613) is allowed per calendar year for all females, except two are allowed per year for Woman’s Health Federal Mandate. Applies to commercial and Medicare Advantage in PA, WV, DE, NY.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH GYN_EXAM_CODES AS ( 
+  SELECT code FROM (VALUES (&#x27;G0101&#x27;), (&#x27;S0610&#x27;), (&#x27;S0612&#x27;), (&#x27;S0613&#x27;)) AS t(code)
+),
+FEMALE_PATIENTS AS (
+  SELECT patient_id FROM claim WHERE gender = &#x27;F&#x27;
+)
+SELECT  
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Gynecological exam frequency exceeded for calendar year&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM GYN_EXAM_CODES)
+  AND C1.patient_id IN (SELECT patient_id FROM FEMALE_PATIENTS)
+  AND (
+    (EXISTS (
+      SELECT 1 FROM claim_line L2
+      JOIN claim C2 ON L2.claim_number = C2.claim_number
+      WHERE L2.procedure_code IN (SELECT code FROM GYN_EXAM_CODES)
+        AND C2.patient_id = C1.patient_id
+        AND YEAR(L2.dos_from) = YEAR(L1.dos_from)
+        AND (L2.claim_number != L1.claim_number OR L2.line_number != L1.line_number)
+      GROUP BY C2.patient_id, YEAR(L2.dos_from)
+      HAVING COUNT(*) &gt;= 1
+    ) 
+    AND NOT (C1.market_type = &#x27;Woman’s Health Federal Mandate&#x27; AND (
+      SELECT COUNT(*) FROM claim_line L2
+      JOIN claim C2 ON L2.claim_number = C2.claim_number
+      WHERE L2.procedure_code IN (SELECT code FROM GYN_EXAM_CODES)
+        AND C2.patient_id = C1.patient_id
+        AND YEAR(L2.dos_from) = YEAR(L1.dos_from)
+    ) &lt; 2 )
+  )) ;</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 92%</div>
+                            <div class="section-content justification">Code lists and annual frequency stated explicitly; small interpretation for market/mandate logic.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">2</div>
+                        <div class="rule-name">Routine Pap Smear Frequency Limit</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #f59e0b; color: #fff;">
+                            Overutilization
+                        </span>
+                        <span class="confidence-badge">97%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">One routine pap smear (G0123, G0143, G0144, G0145, G0147, G0148) is allowed per calendar year for all females. Applies to commercial and Medicare Advantage in PA, WV, DE, NY.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH PAP_CODES AS ( 
+  SELECT code FROM (VALUES (&#x27;G0123&#x27;),(&#x27;G0143&#x27;),(&#x27;G0144&#x27;),(&#x27;G0145&#x27;),(&#x27;G0147&#x27;),(&#x27;G0148&#x27;)) AS t(code)
+),
+FEMALE_PATIENTS AS (
+  SELECT patient_id FROM claim WHERE gender = &#x27;F&#x27;
+)
+SELECT  
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Pap smear frequency exceeded for calendar year&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM PAP_CODES)
+  AND C1.patient_id IN (SELECT patient_id FROM FEMALE_PATIENTS)
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2
+    JOIN claim C2 ON L2.claim_number = C2.claim_number
+    WHERE L2.procedure_code IN (SELECT code FROM PAP_CODES)
+      AND C2.patient_id = C1.patient_id
+      AND YEAR(L2.dos_from) = YEAR(L1.dos_from)
+      AND (L2.claim_number != L1.claim_number OR L2.line_number != L1.line_number)
+);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 97%</div>
+                            <div class="section-content justification">Explicit code list and one per year limit clearly defined.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">3</div>
+                        <div class="rule-name">HPV Screening Limit For Age 30+</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #f59e0b; color: #fff;">
+                            Overutilization
+                        </span>
+                        <span class="confidence-badge">97%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">HPV screening (87623, 87624, 87625) reimbursed once every 3 years for patients aged 30 years and older.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH HPV_CODES AS ( 
+  SELECT code FROM (VALUES (&#x27;87623&#x27;), (&#x27;87624&#x27;), (&#x27;87625&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;HPV screening frequency exceeded (once every 3 years) for age 30 and older&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM HPV_CODES)
+  AND DATEDIFF(year, C1.dob, L1.dos_from) &gt;= 30
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2
+    JOIN claim C2 ON L2.claim_number = C2.claim_number
+    WHERE L2.procedure_code IN (SELECT code FROM HPV_CODES)
+      AND C2.patient_id = C1.patient_id
+      AND L2.dos_from BETWEEN DATEADD(year, -3, L1.dos_from) AND DATEADD(day, -1, L1.dos_from)
+  );</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 97%</div>
+                            <div class="section-content justification">Age and frequency details with code list are explicit in the policy.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">4</div>
+                        <div class="rule-name">Pap Smear Q0091 Not Separately Reimbursed With Gyn Exam or E/M On Same Day</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">99%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">When pap smear collection code Q0091 is billed with a gynecological exam (G0101, S0610, S0612, S0613) or E/M codes (99202-99215, 99381-99387, 99391-99397) on the same day, only the exam or E/M is reimbursed; Q0091 is denied.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH GYN_EXAM_CODES AS (
+  SELECT code FROM (VALUES (&#x27;G0101&#x27;), (&#x27;S0610&#x27;), (&#x27;S0612&#x27;), (&#x27;S0613&#x27;)) AS t(code)
+),
+EM_CODES AS (
+  SELECT code FROM (VALUES (&#x27;99202&#x27;),(&#x27;99203&#x27;),(&#x27;99204&#x27;),(&#x27;99205&#x27;),(&#x27;99211&#x27;),(&#x27;99212&#x27;),(&#x27;99213&#x27;),(&#x27;99214&#x27;),(&#x27;99215&#x27;),
+    (&#x27;99381&#x27;),(&#x27;99382&#x27;),(&#x27;99383&#x27;),(&#x27;99384&#x27;),(&#x27;99385&#x27;),(&#x27;99386&#x27;),(&#x27;99387&#x27;),
+    (&#x27;99391&#x27;),(&#x27;99392&#x27;),(&#x27;99393&#x27;),(&#x27;99394&#x27;),(&#x27;99395&#x27;),(&#x27;99396&#x27;),(&#x27;99397&#x27;) ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Pap smear collection code Q0091 not separately reimbursed with exam or E/M on same day&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code = &#x27;Q0091&#x27;
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2 
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.dos_from = L1.dos_from
+      AND (L2.procedure_code IN (SELECT code FROM GYN_EXAM_CODES)
+           OR L2.procedure_code IN (SELECT code FROM EM_CODES))
+  );</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 99%</div>
+                            <div class="section-content justification">Direct, explicit exclusion of Q0091 when billed with listed codes on same DOS.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">5</div>
+                        <div class="rule-name">Screening Rectal Exam Not Separately Reimbursed With Covered E/M or Gyn Exam</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">97%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Screening rectal exams (G0102, S0601, S0610, S0612, G0463) are not reimbursed separately when billed with a covered E/M or gynecological exam on the same day; only the E/M or gynecological exam is reimbursed.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH RECTAL_CODES AS (
+  SELECT code FROM (VALUES (&#x27;G0102&#x27;), (&#x27;S0601&#x27;), (&#x27;S0610&#x27;), (&#x27;S0612&#x27;), (&#x27;G0463&#x27;)) AS t(code)
+),
+GYN_EXAM_CODES AS (
+  SELECT code FROM (VALUES (&#x27;G0101&#x27;), (&#x27;S0610&#x27;), (&#x27;S0612&#x27;), (&#x27;S0613&#x27;)) AS t(code)
+),
+EM_CODES AS (
+  SELECT code FROM (VALUES (&#x27;99202&#x27;),(&#x27;99203&#x27;),(&#x27;99204&#x27;),(&#x27;99205&#x27;),(&#x27;99211&#x27;),(&#x27;99212&#x27;),(&#x27;99213&#x27;),(&#x27;99214&#x27;),(&#x27;99215&#x27;),
+    (&#x27;99381&#x27;),(&#x27;99382&#x27;),(&#x27;99383&#x27;),(&#x27;99384&#x27;),(&#x27;99385&#x27;),(&#x27;99386&#x27;),(&#x27;99387&#x27;),
+    (&#x27;99391&#x27;),(&#x27;99392&#x27;),(&#x27;99393&#x27;),(&#x27;99394&#x27;),(&#x27;99395&#x27;),(&#x27;99396&#x27;),(&#x27;99397&#x27;),(&#x27;G0463&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Screening rectal exam not reimbursed separately with E/M or gynecological exam on same day&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM RECTAL_CODES)
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2 
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.dos_from = L1.dos_from
+      AND (L2.procedure_code IN (SELECT code FROM GYN_EXAM_CODES)
+           OR L2.procedure_code IN (SELECT code FROM EM_CODES))
+  );</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 97%</div>
+                            <div class="section-content justification">Explicit code lists and bundling logic described without ambiguity.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleRule(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+
+            content.classList.toggle('expanded');
+            icon.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+    "policy_name": "X-rays Using Film, Computed Radiography and Computed Tomography: Modifiers FX, FY, CT",
+    "policy_number": "RP-008",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Modifier FX Required for X-ray Film Services",
+            "description": "Any claim line reporting X-ray services performed using film must include the FX modifier to indicate film usage. Claims for X-ray services without the FX modifier are not compliant.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'X-ray service using film must be billed with FX modifier.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (\n  SELECT code FROM (\n    VALUES ('70010'), ('70015'), ('70100'), ('70110'), ('70120'), ('70130'), ('70134'), ('70140'), ('70150'), ('70160'), ('70170'), ('70190'), ('70200'), ('70210'), ('70220'), ('70240'), ('70250'), ('70260'), ('70300'), ('70320'), ('70336'), ('70340'), ('70350'), ('70355'), ('70450'), ('70460'), ('70470')\n  ) AS t(code)\n)\nAND modifiers NOT LIKE '%FX%';",
+            "logic_confidence": 80,
+            "confidence_justification": "Policy clearly requires FX modifier for x-ray film, but code list is representative and may require periodic updates.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Modifier FY Required for Computed Radiography Cassette-based Imaging",
+            "description": "Any claim line reporting X-ray services performed using computed radiography cassette-based imaging must include modifier FY. Claims for these services without the FY modifier are not compliant.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'X-ray service using computed radiography cassette-based imaging must be billed with FY modifier.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (\n  SELECT code FROM (\n    VALUES ('70010'), ('70015'), ('70100'), ('70110'), ('70120'), ('70130'), ('70134'), ('70140'), ('70150'), ('70160'), ('70170'), ('70190'), ('70200'), ('70210'), ('70220'), ('70240'), ('70250'), ('70260'), ('70300'), ('70320'), ('70336'), ('70340'), ('70350'), ('70355'), ('70450'), ('70460'), ('70470')\n  ) AS t(code)\n)\nAND modifiers NOT LIKE '%FY%';",
+            "logic_confidence": 80,
+            "confidence_justification": "Policy explicitly requires FY modifier for computed radiography, but detailed covered codes require external reference.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Modifier CT Required for Non-compliant Computed Tomography Equipment",
+            "description": "Any Computed Tomography (CT) claim line performed on equipment not meeting NEMA XR-29-2013 standards must include modifier CT. Claims for such CT services without the CT modifier are not compliant.",
+            "sql_implementation": "WITH CT_CODES AS (\n  SELECT code FROM (VALUES \n    ('71250'), ('71260'), ('71270'), ('72125'), ('72126'), ('72127'), ('74150'), ('74160'), ('74170'), ('70450'), ('70460'), ('70470'), ('70480'), ('70481'), ('70482'), ('70486'), ('70487'), ('70488')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'CT service lines with non-NEMA XR-29-2013 compliant equipment must include CT modifier.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM CT_CODES)\n  AND modifiers NOT LIKE '%CT%';",
+            "logic_confidence": 80,
+            "confidence_justification": "Policy requires CT modifier when equipment is not NEMA XR-29-2013 compliant; code set used is standard for CT but may not be exhaustive.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-008"
+}

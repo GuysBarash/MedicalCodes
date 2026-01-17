@@ -1,0 +1,77 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-056   
+Subject:  Delivery Payment Equivalency  
+Effective Date:  June 30, 2020  End Date:   
+Issue Date:  June 12, 2023  Revised Date :        June 2023   
+Date Reviewed:  May 2023   
+Source:  Reimbursement Policy  
+ 
+ 
+PURPOSE:  
+The purpose of this policy is to promote more effective, cost -efficient care delivery and equalize Highmark’s 
+standard professional fee schedule reimbursement for providers submitting claims for vaginal and cesarean 
+delivery services.  
+ 
+ 
+REIMBURSEMENT GUIDELINES:  
+ 
+In order to manage appro priate utilization of birthing services and avoid the delivery of services not deemed 
+medically necessary, the Plan will continue  reimbu rsing all maternity care at a comparable  rate regardless 
+of the type of birth.  
+A blended payment for uncomplicated deliveries consists of a single payment for a birth, regardless of the 
+mode of delivery.   Payment rates for cesarean delivery are generally higher than those for vaginal 
+deliveries.   Therefore, the blended payment method will eliminate the fi nancial incentive to adopt practices 
+that may lead to unnecessary cesarean sections.   The following codes when reimbursed under the 
+Highmark standard professional fee schedule will have blended payment rates for delivery services:  
+ 
+ 
+ 
+ 
+ Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy.  
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes  direction provided in Bulletins prior to the effective date of this policy.  
+Obstetrical Care  Cesarean Delivery  VBAC Delivery  Attempted VBAC Delivery  
+59400  59510  59610  59618  
+59409  59514  59612  59620  
+59410  59515  59614  59622  
+HISTORY VERSIONPage 2 of 2 
+ 
+ ADDITIONAL BILLING INFORMATION AND GUIDELINES:  
+• Provider Resource Center; October  Coding Tip : Global Maternity Care  
+ 
+RELATED HIGHMARK POLICIES:  
+Refer to the following Reimbursement Policies for additional information:  
+• RP-023:  Newborn Care, Obstetrical Delivery, Antepartum and Postpartum Care and Associated 
+Services  
+• RP-035: Correct Coding Guidelin es 
+ 
+REFERENCES:  
+• Rodriguez. C.H. (2019) A New Way of Paying For Maternity Care Aims To Reduce C -Sections.  
+https://w ww.npr.org/sections/health -shots/2019/09/20/762564134/a -new-way-of-paying -for-maternity -care-
+aims -to-reduce -c-sections  
+ 
+• Medicaid and CHIP Payment and Access Commission; Medicaid Payments Initiatives to Improve 
+Maternal and Birth Outcomes.  
+https://www.macpac.gov/wp -content/uploads/2019/04/Medicaid -Payment -Initiatives -to-Improve -Maternal -
+and-Birth-Outcomes.pdf   
+ 
+• Washington State Hospital Association; (2015) Reducing Elective Deliveries Prior to 39 weeks  
+https://www.wsha.org/quality -safety/projects/safe -deliveries/elective -delivery -37-to-less-than-39-weeks -
+gestational -age/ 
+ 
+POLICY UPDATE HISTORY INFORMATION : 
+6 / 2020  Implementation  
+10 / 2020  Added additional CPT codes and this will apply to the DE Region.  
+11 / 2021  Added NY region applicable to the policy  
+6 / 2023  Administrative policy review with no changes in policy direction  
+ 

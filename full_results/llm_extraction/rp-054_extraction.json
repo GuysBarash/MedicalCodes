@@ -1,0 +1,97 @@
+{
+    "policy_name": "Ambulance Services",
+    "policy_number": "RP-054",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Supplies and Miscellaneous Services Not Separately Reimbursable",
+            "description": "Specified supplies and miscellaneous services billed in addition to the base rate transportation are not separately reimbursed. These are considered part of the base rate payment.",
+            "sql_implementation": "WITH NON_SEPARATELY_REIMBURSABLE_CODES AS ( \n  SELECT code FROM (VALUES \n    ('A0382'), ('A0384'), ('A0392'), ('A0394'), ('A0396'), ('A0398'), ('A0420'), ('A0422'), ('A0424'), \n    ('A4927'), ('A4928'), ('A4930'), ('93000'), ('93005'), ('93010'), ('93040'), ('93041'), ('93042'), \n    ('94760'), ('94761')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Procedure code ' || L1.procedure_code || ' is not separately reimbursable when billed in addition to ambulance base rate.' AS denial_reason \nFROM claim_line L1 \nWHERE L1.procedure_code IN (SELECT code FROM NON_SEPARATELY_REIMBURSABLE_CODES);",
+            "logic_confidence": 98,
+            "confidence_justification": "Explicit code list and denial in policy; logic requires no interpretation.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Ambulance Night Differential Charge Not Covered",
+            "description": "Ambulance night differential charges (procedure code A0999) for transport between 7pm and 7am are not covered. A network provider cannot bill the member for this non-covered service.",
+            "sql_implementation": "SELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'A0999 for ambulance night differential charge is not a covered service.' AS denial_reason \nFROM claim_line L1 \nWHERE L1.procedure_code = 'A0999';",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy explicitly states non-coverage for A0999 in this scenario.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "No Mileage Paid for No Transport Service",
+            "description": "No separate mileage reimbursement is made when 'no transport' (A0998) is billed.",
+            "sql_implementation": "WITH NO_TRANSPORT_CODES AS (\n  SELECT code FROM (VALUES ('A0998')) AS t(code)\n), MILEAGE_CODES AS (\n  SELECT code FROM (VALUES ('A0425'), ('A0888')) AS t(code)\n)\nSELECT \n  L2.claim_number, \n  L2.line_number, \n  'DENY' AS adjudication_action, \n  'Mileage code ' || L2.procedure_code || ' is not reimbursable when A0998 (no transport) is billed on same claim.' AS denial_reason \nFROM claim_line L2 \nWHERE L2.procedure_code IN (SELECT code FROM MILEAGE_CODES)\n  AND EXISTS (\n    SELECT 1 FROM claim_line L1 \n    WHERE L1.claim_number = L2.claim_number \n      AND L1.line_number != L2.line_number \n      AND L1.procedure_code IN (SELECT code FROM NO_TRANSPORT_CODES)\n  );",
+            "logic_confidence": 97,
+            "confidence_justification": "Direct rule and code list, clear conditional requirements.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Ground Ambulance Service to Physician\u2019s Office Not Covered",
+            "description": "Ambulance service to a physician\u2019s office or physician-directed clinic is not reimbursable under Medicare Advantage.",
+            "sql_implementation": "SELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Ambulance service to a physician\\'s office or physician-directed clinic is not a covered benefit.' AS denial_reason \nFROM claim_line L1 \nJOIN claim C1 ON L1.claim_number = C1.claim_number \nWHERE L1.pos IN ('11', '49') -- 11: Office, 49: Clinic\n  AND C1.market_type = 'Medicare Advantage';",
+            "logic_confidence": 90,
+            "confidence_justification": "Destination exclusion is clear; POS codes inferred as industry standard values.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Pronouncement of Death Prior to Ambulance Call Not Reimbursable",
+            "description": "No reimbursement for ambulance service when the individual was pronounced dead before the ambulance was called.",
+            "sql_implementation": "SELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'No reimbursement: individual was pronounced dead prior to ambulance dispatch.' AS denial_reason \nFROM claim_line L1 \nWHERE L1.modifiers LIKE '%QX%' -- Placeholder for modifier indicating pronouncement before call (policy does not specify)\n;",
+            "logic_confidence": 60,
+            "confidence_justification": "Clear intent, but modifier or claim indicator for this circumstance is not standardized in schema.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "Non-Covered Ambulance Mileage Denied",
+            "description": "Payment is not provided for non-covered ambulance mileage (A0888), per mile (e.g., for miles traveled beyond closest appropriate facility).",
+            "sql_implementation": "SELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'A0888: Non-covered ambulance mileage (per mile) is not a covered benefit.' AS denial_reason \nFROM claim_line L1 \nWHERE L1.procedure_code = 'A0888';",
+            "logic_confidence": 99,
+            "confidence_justification": "Policy explicitly lists this code as non-covered.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 7,
+            "rule_name": "Procedure Codes A0380 and A0390 Rejected as Non-Billable",
+            "description": "Codes A0380 and A0390 will be rejected as non-billable to the member in Medicare Advantage.",
+            "sql_implementation": "SELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Procedure code ' || L1.procedure_code || ' is rejected as non-billable to the member under Medicare Advantage.' AS denial_reason \nFROM claim_line L1 \nJOIN claim C1 ON L1.claim_number = C1.claim_number \nWHERE L1.procedure_code IN ('A0380', 'A0390') \n  AND C1.market_type = 'Medicare Advantage';",
+            "logic_confidence": 98,
+            "confidence_justification": "Policy lists codes and denial, no interpretation required.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 8,
+            "rule_name": "ALS Rate Billing with BLS Only When Written Agreement Exists",
+            "description": "BLS supplier may only bill the ALS base rate when a written agreement with ALS supplier exists. Upon request, copy of agreement or attestation must be provided.",
+            "sql_implementation": "SELECT \n  L1.claim_number, \n  L1.line_number, \n  'PEND_FOR_REVIEW' AS adjudication_action, \n  'Claim for ALS rate by BLS supplier requires contract documentation per policy.' AS denial_reason \nFROM claim_line L1 \nWHERE L1.procedure_code IN ('A0426', 'A0427', 'A0433') -- ALS rates\n  AND L1.modifiers LIKE '%BLS%';",
+            "logic_confidence": 70,
+            "confidence_justification": "Requires assumption on modifier usage to identify BLS supplier billing ALS code.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 9,
+            "rule_name": "Paramedic Intercept Code Restrictions",
+            "description": "Paramedic intercept (A0432) separately payable only when services furnished in a rural New York area, by contract with volunteer ambulance services, and medically necessary.",
+            "sql_implementation": "SELECT \n  L1.claim_number, \n  L1.line_number, \n  'PEND_FOR_REVIEW' AS adjudication_action, \n  'A0432: Paramedic Intercept is only reimbursable if in rural NY and under qualifying contract.' AS denial_reason \nFROM claim_line L1 \nJOIN claim C1 ON L1.claim_number = C1.claim_number \nWHERE L1.procedure_code = 'A0432' \n  AND NOT (C1.state = 'NY' AND C1.market_type = 'Medicare Advantage');",
+            "logic_confidence": 85,
+            "confidence_justification": "Geography and contract requirement clear, rural area check not available in table but state/market is enforced.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 10,
+            "rule_name": "Commercial Market Treatment in Place Codes Not Covered in NY",
+            "description": "Commercial business in NY does not separately reimburse codes G2021 or G2022 for Treatment in Place.",
+            "sql_implementation": "SELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Treatment in Place codes G2021 or G2022 are not separately reimbursed in NY commercial market.' AS denial_reason \nFROM claim_line L1 \nJOIN claim C1 ON L1.claim_number = C1.claim_number \nWHERE L1.procedure_code IN ('G2021', 'G2022') \n  AND C1.market_type = 'Commercial' \n  AND C1.state = 'NY';",
+            "logic_confidence": 100,
+            "confidence_justification": "Policy is explicit regarding these codes and NY commercial business.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-054"
+}

@@ -1,0 +1,72 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-002           
+Subject:  Co-Surgery  
+Effective Date:  August 1, 2016  End Date:   
+Issue Date:  March 3, 2025  Revised Date :    March 2025   
+Date Reviewed:  February 2025   
+Source:  Reimbursement Policy  
+ 
+ 
+PURPOSE:  
+ 
+The purpose of this policy is to provide direction on co -surgery services . These se rvices may be required 
+because of the complex nature of the procedure(s) and/or the patient's condition . The additional physician 
+is not acting as an assistant at surgery  in a co -surgery situation . Please refer to the medical policies cross 
+referenced below for more information on co-surgery procedures.  
+ 
+REIMBURSEMENT GUIDELINES:  
+Co-Surgeons are defined as two or more surgeons, working together simultaneously as primary 
+surgeons, to perform distinct parts of an operative procedure. Co -surgery is always performed during the 
+same operative session.  
+ 
+The Plan will reimburse co -surgery procedures at 62.5% of the contract allowance, per surgeon per 
+procedure . 
+ 
+Note :  Delaware reimbursement reference s Chapter 12 of the Medicare Claims Processing Manual.  
+ 
+Coding and billing  
+• Both surgeons must agree to  append  Modifier 62 on their claim  
+• Each co -surgeon must append modifier 62 to the primary Current Procedural Terminology (CPT) 
+code to indicate that they worked together on the procedure  Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy.  
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+ HISTORY VERSIONPage 2 of 2 
+ 
+ • Procedure code and diagnosis code should be the same on each co-surgeon’s claim  
+• Billed amount may differ  for each surgeon  
+• Modifier 62 should not be used when a surgeon acts as an assistant surgeon  
+ 
+DEFINITIONS:  
+Modifier  Definition  
+62 Co-Surg ery 
+ 
+RELATED POLICIES:  
+Refer to the following Commercial Medical Policies for additional information:  
+• S-112: Co -Surgery  
+Refer to the following Medicare Advantage Medical Policies for additional information : 
+• N-112: Co-Surgery  
+Refer to the following Reimbursement  Policies for additional information:  
+• RP-035: Correct Coding Guidelines  
+ 
+REFERENCES : 
+• CMS online Manual, Pub. 100 -04. Chapter 12  
+ 
+POLICY UPDATE HISTORY INFORMATION:  
+8 / 2016  Implementation  
+11 / 2021  Added NY region applicable to the policy  
+1 / 2022  Added Delaware Medicare Advantage applicable to the policy  
+6 / 2022  Added billing guidance and definition sections  
+7 / 2023  Administrative policy review with no changes in policy direction  
+3 / 2025  Administrative policy review with no changes in policy direction  
+ 
+ 

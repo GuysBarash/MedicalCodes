@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Associated Services - Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.2em;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .rules-container {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .rules-header {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #60a5fa;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+
+        .rule {
+            background: rgba(51, 65, 85, 0.8);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .rule:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .rule-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .rule-header:hover {
+            background: rgba(71, 85, 105, 0.5);
+        }
+
+        .rule-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .rule-number {
+            background: #3b82f6;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .rule-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .rule-badges {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .classification-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .confidence-badge {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            color: #60a5fa;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.expanded {
+            transform: rotate(180deg);
+        }
+
+        .rule-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .rule-content.expanded {
+            max-height: 3000px;
+        }
+
+        .rule-body {
+            padding: 25px;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1em;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .section-content {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 15px;
+            border-radius: 6px;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .sql-code {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .sql-code pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .justification {
+            font-style: italic;
+            color: #94a3b8;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #3b82f6;
+            padding: 10px 20px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #60a5fa;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header-info {
+                grid-template-columns: 1fr;
+            }
+
+            .rule-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .rule-badges {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Associated Services</h1>
+            <div class="header-info">
+                <div class="info-card">
+                    <div class="info-label">Policy Number</div>
+                    <div class="info-value">RP-059</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Document Name</div>
+                    <div class="info-value">rp-059</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Total Rules</div>
+                    <div class="info-value">4</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Avg Confidence</div>
+                    <div class="info-value">82.5%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rules-container">
+            <h2 class="rules-header">Policy Rules (4)</h2>
+
+            <div class="stats-bar">
+
+                <div class="stat-item">
+                    <div class="stat-label">Service Not Covered</div>
+                    <div class="stat-value">4</div>
+                </div>
+
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">1</div>
+                        <div class="rule-name">Deny Associated Services When Principal Service is Denied</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">65%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">If a principal procedure, visit, or service is denied (including not medically necessary denials), all associated services (anesthesia, assistant/co-surgery, E&amp;M, pathology, radiology, facility, lab/diagnostic, supplies, injections/infusions, contrast media, drugs) related to the denied principal service will also be denied, regardless of provider or claim.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Associated service denied because principal procedure or service on claim was denied as non-covered or not medically necessary&#x27; AS denial_reason
+FROM claim_line L1
+WHERE EXISTS (
+  SELECT 1
+  FROM claim_line L2
+  WHERE L2.claim_number = L1.claim_number
+    AND L2.dos_from = L1.dos_from
+    AND L2.line_number != L1.line_number
+    AND L2.procedure_code = &#x27;[DENIED_PRINCIPAL_CODE]&#x27;
+    AND (L2.[denied_reason] LIKE &#x27;%not covered%&#x27; OR L2.[denied_reason] LIKE &#x27;%not medically necessary%&#x27;)
+);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 65%</div>
+                            <div class="section-content justification">Policy is explicit but practical claim line identification of associated services and links to principal denials require assumption of claim system denial reason fields and code relationships.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">2</div>
+                        <div class="rule-name">Deny Anesthesia Service Related to Denied Surgery</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Anesthesia services provided on the same DOS as a denied surgical service are not separately reimbursable.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH ANESTHESIA_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;00100&#x27;), (&#x27;00102&#x27;), (&#x27;00103&#x27;), (&#x27;00104&#x27;), (&#x27;00120&#x27;), (&#x27;00124&#x27;), (&#x27;00126&#x27;), (&#x27;00140&#x27;), (&#x27;00142&#x27;), (&#x27;00144&#x27;), (&#x27;00145&#x27;), (&#x27;00147&#x27;), (&#x27;00148&#x27;), (&#x27;00160&#x27;), (&#x27;00162&#x27;), (&#x27;00164&#x27;), (&#x27;00170&#x27;), (&#x27;00172&#x27;), (&#x27;00174&#x27;), (&#x27;00176&#x27;), (&#x27;00190&#x27;), (&#x27;00192&#x27;), (&#x27;00210&#x27;), (&#x27;00211&#x27;), (&#x27;00212&#x27;), (&#x27;00214&#x27;), (&#x27;00215&#x27;), (&#x27;00216&#x27;), (&#x27;00218&#x27;), (&#x27;00220&#x27;), (&#x27;00222&#x27;), (&#x27;00300&#x27;), (&#x27;00320&#x27;), (&#x27;00322&#x27;), (&#x27;00350&#x27;), (&#x27;00352&#x27;), (&#x27;00400&#x27;), (&#x27;00402&#x27;), (&#x27;00404&#x27;), (&#x27;00406&#x27;), (&#x27;00410&#x27;), (&#x27;00420&#x27;), (&#x27;00450&#x27;), (&#x27;00454&#x27;), (&#x27;00470&#x27;), (&#x27;00472&#x27;), (&#x27;00474&#x27;), (&#x27;00500&#x27;), (&#x27;00520&#x27;), (&#x27;00522&#x27;), (&#x27;00524&#x27;), (&#x27;00528&#x27;), (&#x27;00529&#x27;), (&#x27;00530&#x27;), (&#x27;00532&#x27;), (&#x27;00534&#x27;), (&#x27;00537&#x27;), (&#x27;00539&#x27;), (&#x27;00541&#x27;), (&#x27;00542&#x27;), (&#x27;00546&#x27;), (&#x27;00548&#x27;), (&#x27;00550&#x27;), (&#x27;00560&#x27;), (&#x27;00561&#x27;), (&#x27;00562&#x27;), (&#x27;00563&#x27;), (&#x27;00566&#x27;), (&#x27;00567&#x27;), (&#x27;00580&#x27;), (&#x27;00600&#x27;), (&#x27;00604&#x27;), (&#x27;00620&#x27;), (&#x27;00625&#x27;), (&#x27;00626&#x27;), (&#x27;00630&#x27;), (&#x27;00632&#x27;), (&#x27;00635&#x27;), (&#x27;00640&#x27;), (&#x27;00670&#x27;), (&#x27;00700&#x27;), (&#x27;00702&#x27;), (&#x27;00730&#x27;), (&#x27;00731&#x27;), (&#x27;00732&#x27;), (&#x27;00750&#x27;), (&#x27;00752&#x27;), (&#x27;00754&#x27;), (&#x27;00756&#x27;), (&#x27;00770&#x27;), (&#x27;00790&#x27;), (&#x27;00797&#x27;), (&#x27;00800&#x27;), (&#x27;00802&#x27;), (&#x27;00810&#x27;), (&#x27;00811&#x27;), (&#x27;00812&#x27;), (&#x27;00813&#x27;), (&#x27;00820&#x27;), (&#x27;00830&#x27;), (&#x27;00832&#x27;), (&#x27;00840&#x27;), (&#x27;00844&#x27;), (&#x27;00846&#x27;), (&#x27;00848&#x27;), (&#x27;00851&#x27;), (&#x27;00860&#x27;), (&#x27;00862&#x27;), (&#x27;00864&#x27;), (&#x27;00865&#x27;), (&#x27;00866&#x27;), (&#x27;00868&#x27;), (&#x27;00870&#x27;), (&#x27;00872&#x27;), (&#x27;00873&#x27;), (&#x27;00880&#x27;), (&#x27;00882&#x27;), (&#x27;00902&#x27;), (&#x27;00904&#x27;), (&#x27;00906&#x27;), (&#x27;00908&#x27;), (&#x27;00910&#x27;), (&#x27;00912&#x27;), (&#x27;00914&#x27;), (&#x27;00916&#x27;), (&#x27;00918&#x27;), (&#x27;00920&#x27;), (&#x27;00922&#x27;), (&#x27;00924&#x27;), (&#x27;00926&#x27;), (&#x27;00928&#x27;), (&#x27;00930&#x27;), (&#x27;00932&#x27;), (&#x27;00934&#x27;), (&#x27;00936&#x27;), (&#x27;00938&#x27;), (&#x27;00940&#x27;), (&#x27;00942&#x27;), (&#x27;00944&#x27;), (&#x27;00948&#x27;), (&#x27;00950&#x27;), (&#x27;00952&#x27;), (&#x27;01112&#x27;), (&#x27;01120&#x27;), (&#x27;01130&#x27;), (&#x27;01140&#x27;), (&#x27;01150&#x27;), (&#x27;01160&#x27;), (&#x27;01170&#x27;), (&#x27;01180&#x27;), (&#x27;01190&#x27;), (&#x27;01200&#x27;), (&#x27;01202&#x27;), (&#x27;01210&#x27;), (&#x27;01212&#x27;), (&#x27;01214&#x27;), (&#x27;01215&#x27;), (&#x27;01220&#x27;), (&#x27;01230&#x27;), (&#x27;01234&#x27;), (&#x27;01250&#x27;), (&#x27;01260&#x27;), (&#x27;01270&#x27;), (&#x27;01272&#x27;), (&#x27;01274&#x27;), (&#x27;01280&#x27;), (&#x27;01290&#x27;), (&#x27;01320&#x27;), (&#x27;01340&#x27;), (&#x27;01360&#x27;), (&#x27;01380&#x27;), (&#x27;01382&#x27;), (&#x27;01390&#x27;), (&#x27;01392&#x27;), (&#x27;01400&#x27;), (&#x27;01402&#x27;), (&#x27;01404&#x27;), (&#x27;01420&#x27;), (&#x27;01440&#x27;), (&#x27;01442&#x27;), (&#x27;01444&#x27;), (&#x27;01462&#x27;), (&#x27;01464&#x27;), (&#x27;01470&#x27;), (&#x27;01472&#x27;), (&#x27;01474&#x27;), (&#x27;01480&#x27;), (&#x27;01482&#x27;), (&#x27;01484&#x27;), (&#x27;01486&#x27;), (&#x27;01490&#x27;), (&#x27;01500&#x27;), (&#x27;01502&#x27;), (&#x27;01520&#x27;), (&#x27;01522&#x27;), (&#x27;01610&#x27;), (&#x27;01620&#x27;), (&#x27;01622&#x27;), (&#x27;01630&#x27;), (&#x27;01634&#x27;), (&#x27;01636&#x27;), (&#x27;01638&#x27;), (&#x27;01710&#x27;), (&#x27;01712&#x27;), (&#x27;01714&#x27;), (&#x27;01716&#x27;), (&#x27;01730&#x27;), (&#x27;01732&#x27;), (&#x27;01740&#x27;), (&#x27;01742&#x27;), (&#x27;01744&#x27;), (&#x27;01756&#x27;), (&#x27;01770&#x27;), (&#x27;01772&#x27;), (&#x27;01780&#x27;), (&#x27;01810&#x27;), (&#x27;01820&#x27;), (&#x27;01829&#x27;), (&#x27;01830&#x27;), (&#x27;01832&#x27;), (&#x27;01840&#x27;), (&#x27;01842&#x27;), (&#x27;01844&#x27;), (&#x27;01916&#x27;), (&#x27;01920&#x27;), (&#x27;01922&#x27;), (&#x27;01924&#x27;), (&#x27;01925&#x27;), (&#x27;01926&#x27;), (&#x27;01930&#x27;), (&#x27;01931&#x27;), (&#x27;01932&#x27;), (&#x27;01933&#x27;), (&#x27;01935&#x27;), (&#x27;01936&#x27;), (&#x27;01951&#x27;), (&#x27;01952&#x27;), (&#x27;01953&#x27;), (&#x27;01958&#x27;), (&#x27;01960&#x27;), (&#x27;01961&#x27;), (&#x27;01962&#x27;), (&#x27;01963&#x27;), (&#x27;01965&#x27;), (&#x27;01966&#x27;), (&#x27;01967&#x27;), (&#x27;01968&#x27;), (&#x27;01969&#x27;), (&#x27;01990&#x27;), (&#x27;01991&#x27;), (&#x27;01992&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Anesthesia service denied as principal surgery is denied as non-covered or not medically necessary&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM ANESTHESIA_CODES)
+  AND EXISTS (
+    SELECT 1
+    FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.dos_from = L1.dos_from
+      AND L2.line_number != L1.line_number
+      AND L2.[denied_reason] LIKE &#x27;%not covered%&#x27;
+  );</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Explicit anesthesia code logic and denial trigger by principal service denial.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">3</div>
+                        <div class="rule-name">Deny Assistant/Co/Team Surgery Related to Denied Surgery</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Assistant, co-surgery, and team surgery services (modifiers 80, 81, 82, AS, 62, 66) on same DOS as a denied surgical service are not eligible.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Assistant/Co-/Team surgery service denied as related surgery was denied as non-covered or not medically necessary&#x27; AS denial_reason
+FROM claim_line L1
+WHERE (
+    L1.modifiers LIKE &#x27;%80%&#x27;
+    OR L1.modifiers LIKE &#x27;%81%&#x27;
+    OR L1.modifiers LIKE &#x27;%82%&#x27;
+    OR L1.modifiers LIKE &#x27;%AS%&#x27;
+    OR L1.modifiers LIKE &#x27;%62%&#x27;
+    OR L1.modifiers LIKE &#x27;%66%&#x27;
+)
+AND EXISTS (
+    SELECT 1
+    FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.dos_from = L1.dos_from
+      AND L2.line_number != L1.line_number
+      AND L2.[denied_reason] LIKE &#x27;%not covered%&#x27;
+);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Explicit modifier list and relationship to principal denied service.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">4</div>
+                        <div class="rule-name">Deny Pathology Services with Same Diagnosis as Denied Service</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">85%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Pathology services that are reported with the same diagnosis as a denied service are not eligible for reimbursement.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Pathology service denied as same diagnosis as denied principal service&#x27; AS denial_reason
+FROM claim_line L1
+WHERE EXISTS (
+    SELECT 1
+    FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.dos_from = L1.dos_from
+      AND L2.line_number != L1.line_number
+      AND L2.diagnosis_codes = L1.diagnosis_codes
+      AND L2.[denied_reason] LIKE &#x27;%not covered%&#x27;
+);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 85%</div>
+                            <div class="section-content justification">Policy text explicit but claim system matching based on diagnosis field assumes compatible coding.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleRule(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+
+            content.classList.toggle('expanded');
+            icon.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>

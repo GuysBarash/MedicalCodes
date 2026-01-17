@@ -1,0 +1,25 @@
+{
+    "policy_name": "Assistant at Surgery Services",
+    "policy_number": "RP-001",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Modifier AS Requirement for Non-Physician Providers",
+            "description": "For assistant at surgery services performed by employed physician assistants (PA), certified registered nurse practitioners (CRNP), nurse practitioners (NP), clinical nurse specialists (CNS), or certified nurse midwives (CNM), the AS modifier must be reported on claim lines. Failure to append modifier AS for these providers when billing assistant at surgery services will result in denial.",
+            "sql_implementation": "WITH AS_MODIFIER_PROVIDERS AS ( \n  SELECT code FROM (VALUES \n    ('PA'), ('CRNP'), ('NP'), ('CNS'), ('CNM')\n  ) AS t(code)\n)\n\nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Assistant at surgery services by PA, CRNP, NP, CNS, or CNM require modifier AS.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE (\n  -- NPI belongs to a provider type in the AS_MODIFIER_PROVIDERS reference (assumed in context, or flagged elsewhere)\n  L1.modifiers IS NULL OR L1.modifiers NOT LIKE '%AS%'\n);",
+            "logic_confidence": 75,
+            "confidence_justification": "The policy makes clear that modifier AS must be used when reporting assistant surgery for PA, CRNP, NP, CNS, and CNM. However, reliable provider type identification requires external data or assumptions about mapping NPI/TIN to provider type, which is not available in the schema.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Provider Must Report Assistant at Surgery Services Using Assigned NPI",
+            "description": "PAs, NPs, and CNSs must report their assistant at surgery services using their own assigned NPI. Claims where the NPI used does not match the rendering PA, NP, or CNS would not be reimbursed.",
+            "sql_implementation": "SELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'PA, NP, and CNS assistant at surgery services must be billed using the provider\\'s assigned NPI.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE (\n  -- NPI on claim does not correspond to PA, NP, or CNS assistant at surgery service provider\n  -- (Assumption needed: NPI matches rendering provider, which is outside the schema)\n  1=0 -- not verifiable in current schema\n);",
+            "logic_confidence": 60,
+            "confidence_justification": "Policy explicitly requires correct NPI reporting, but the claim schema lacks provider type detail to enforce this. Rule included for completeness but cannot be fully enforced with existing database fields.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-001"
+}

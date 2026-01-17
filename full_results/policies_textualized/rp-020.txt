@@ -1,0 +1,283 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-020           
+Subject:  Preventive Medicine  and Office/Outpatient Evaluation and Management Services  
+Effective Date:  January 15, 2018  End Date:   
+Issue Date:  August 25 , 2025 Revised Date :        August  2025  
+Date Reviewed:  May 2025   
+Source:  Reimbursement Policy  
+ 
+ 
+ 
+REIMBURSEMENT GUIDELINES:  
+The Evaluation and Management (E/M) Service Code Section of the Current Procedural Terminology  
+(CPT® ) Manual is divided into different types of E/M services. There are broad categories, such as 
+office/outpatient visits, inpatient hospital visits, consultations, preventive medicine services, etc. This 
+policy addresses the circumstances surrounding the app ropriate reporting of preventive medicine and 
+office/outpatient E/M services for reimbursement.  
+Annual Routine Physical Exam  (Commercial and Medicare Advantage)  
+When  billing the 99XXX codes for a routine physical exam , the provider must p erform  a head -to-toe exam 
+and cannot bill for a separate breast and pelvic exam, digital rectal exam, or counseling to promote healthy 
+behavior.  Please refer to RP-021 Annual Gynecological and Rectal Exams  for additional direction on pelvic 
+and rectal exams.  
+Annual Wellness Visit (Medicare Advantage Only)  
+The Annual Wellness Visit (AWV) is a yearly appointment with a Medicare beneficiary’s primary care 
+physician ( PCP) to create or update a personalized prevention plan (PPPS). This plan may help prevent 
+illness based on current health and risk factors.  An AWV is not a physical exam . Therefore, it is incorrect to 
+report an encounter for a general medical examination diagnosis code with an AWV.  
+Welcome to Medicare Visit (Medicare Advantage only)  Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy.  
+Reimbursement Policy designation of Professional or Facility applications  is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 7 
+ 
+ Members may receive either the Welcome to Medicare Visit or AWV, along with the annual routine physical 
+exam, on the same day from the same PCP, if all components of both services are provided and fully 
+documented in the medical record. Do not submit either of these  types of  visits with modifier  25 appended . 
+Note : See the ‘Additional Billing Information and Guidelines’ section for a list of the specific components 
+included in the visits mentioned above . 
+ 
+Preventive Medicine Service with Office/Outpatient E/M Service  
+ 
+If an abnormality or a preexisting problem is addressed in the process of performing a preventive 
+medicine evaluation and management (E/M) service , and the problem/abnormality is significant enough to 
+require additional work to perform the key components of a problem -oriented E/M service, then the 
+appropriate Office/Outpatient E/M code  may also be separately reported with the Preventive Medicine 
+E/M service . 
+Note : Modifier 25  should be added to the office/ outpatient code to indicate that a significant, separately 
+identifiable E/M visit was provided by the same physician , or physician group,  on the same day 
+as the preventive medicine service . Member benefits, including copay and applicable cost share , 
+will apply to additional visits reported.  Modifier FT  should be added to the office/outpatient code 
+to indicate that  an unrelated evaluation and management ( E/M) visit during a postoperative 
+period, or on the same day as a procedure or another e/m visit.   
+Note : Facilities reimbursed on the Outpatient Prospective Payment System (OPPS) method are 
+required  to report Condition Code G0 to indicate multiple medical visits on the same day.  
+ 
+When a Preventive Medicine E/M visit  and an Office/Outpatient E/M visit with modifier 25 appended are 
+billed by the same provider , or provider group,  on the same day, reimbursement for the Preventive 
+Medicine E/M will be at 100% of the allowable amount for the procedure code. Reimbursement for the 
+Office/Outpatient E/M visit (with modifier 25 appended) will be 50% of the allowable amount for the 
+procedure code. The reduction in fees for the E /M visit is due to the shared resources for the overlapping 
+services (such as practice expenses) that are already factored into the reimbursement for the Preventive 
+Medicine E/M visit . 
+Payment for the Office/Outpatient E/M service and/or the Preventive Medicine service will also be subject 
+to coverage limitations specified within the individual member’s contract.  
+ 
+Applicable Preventative Medicine E/M Codes:  
+ 
+99381  99382  99383  99384  99385  99386  99387  99391  99392  
+99393  99394  99395  99396  99397  G0402  G0438  G0439  *G0468  
+ 
+*Note : Federally Qualified Health Center ( FQHC) use only  
+ 
+Applicable Office or Other Outpatient E/M Codes:  
+ 
+99202  99203  99204  99205  99211  99212  99213  99214  99215  
+99242  99243  99244  99245  99415  99416  G0245  G0246  S0285  
+S0610  S0612                Page 3 of 7 
+ 
+  
+Initial Preventive Physical Exam (IPPE)  and Annual Wellness Visits (AWV)  with Routine Physical Exams  
+ 
+Note : This section only applies to Medicare Advantage  only. 
+ 
+The Plan permits providers to bill for both an Annual Wellness Visit (AWV)  or an Initial Preventive Physical 
+Exam (IPPE)  and Routine Physical on the same date of service (DOS).  This encourages providers to 
+schedule both important visits with their patients to best assess and manage their care, including a 
+comprehensive health assessment as part of the AWV along with the physical examination included as part 
+of the physical.  When a IPPE or AWV visit and a Routine Physical Exam are billed by the same provider, or 
+provider group, on the same day, reimbursement for the IPPE/AWV will be 100% of the allow ed amount for 
+the procedure code . Reimbursement for the Routine Physical Exam will be  made at  50% of the allow ed 
+amount  for the procedure code.   
+ 
+Applicable IPPE and AWV Codes :  
+ 
+G0402  G0438  G0439  *G0468  
+ 
+*Note : FQHC use only  
+ 
+Applicable Routine Physical Exam Codes:  
+ 
+99381  99382  99383  99384  99385  99386  99387  
+99391  99392  99393  99394  99395  99396  99397  
+ 
+Should the r eporting of preventive medicine and Office/Outpatient E/M service /visit by the same physician 
+or physician group occurring on the same day be necessary,  the patient’s records must contain sufficient 
+documentation regarding the appropriaten ess of performing both service /visit and documentation that the 
+key components of the Office/Outpatient E/M service /visit have been met.  If the reported Office/Outpatient 
+E/M service does not meet the component requirements, it will not be eligible for reimbursement or 
+retainment of reimbursement.  Payment  for the Office/Outpatient E/M service /visit and/or the preventive 
+medicine service /visit will also be subject to coverage limitations specified within the individual member’s 
+contract.   
+ 
+ 
+DEFINITIONS:  
+ 
+Term  Definition  
+New 
+Patient  Individual who has not received any professional services, Evaluation and Management (E/M) service or other 
+face-to-face service (e.g., surgical procedure) from the same physician and/or other qualified health care 
+professional or physician group practice (same physician specialty/sub -specialty) within t he previous three years.  
+Established 
+Patient  An established patient is one who has received professional services, E/M  service or other face -to-face service 
+(e.g., surgical procedure) from the physician/qualified health care professional or another physician/qualified health 
+care professional of the exact same specialty and subspecialty who belongs to the same group practi ce, within the 
+past three years.  
+FQHC  Federally Qualifie d Health Centers are community -based healthcare providers that provide primary care services 
+in underserved communities.  
+ Page 4 of 7 
+ 
+ Modifier  Definition  
+25 Significant, separately identifiable E&M service by the same physician or other qualified health care professional 
+on the same day.  
+CG Policy criteria applied  
+FT Unrelated evaluation and management (E&M) visit during a postoperative period, or on the same day as a 
+procedure or another E&M visit. Report when an E&M visit is furnished within the global period but is unrelated, or 
+when one or more additional E&M visits furnished on the same day are unrelated.  
+ 
+ 
+ADDITIONAL BILLING INFORMATION AND GUIDELINES:  
+The medical record should document that all items below were provided for the applicable service.  
+IPPE “Welcome to Medicare Visit” (Medicare Advantage only)  
+A welcome to Medicare visit is a one -time preventive E/M service that includes the following components:  
+1. Review of a patient’s medical and social history, including past medical and surgical history, 
+current medications and supplements, family history, diet, physical activities and history of 
+substance use  
+2. Review of a patient’s potential risk factors for depression  
+3. Review of a patient’s functional ability and safety level, including hearing impairment, activities of 
+daily living (ADLs), fall risk and home safety  
+4. An exam with height, weight, body mass index, blood pressure, visual acuity and other 
+measurements  
+5. End-of-life planning assistance, such as an advance directive, with a patient’s consent  
+6. Review current opioid prescriptions  
+7. Screen for potential substance use disorders (SUDs)  
+8. Education, counseling and referral, based on the results of numbers one (1) through seven (7) in 
+this list  
+9. Education, counseling and referral, including a brief written plan for obtaining a screening EKG, as 
+appropriate, and other appropriate screenings and/or Medicare Part B preventive services  
+Annual Wellness Visit (Medicare Advantage only)  
+An AWV allows the physician and patient to develop or update a personalized prevention plan. The 
+following components will be included in these visits:  
+1. Perform or review patient Health Risk Assessment (HRA), including demographic data, health 
+status self -assessment, psychosocial and behavioral risks, ADLs and instrumental ADLs (IADLs)  
+2. Establish or update record of patient’s medical and family history, including medical events of 
+patient’s family that pose increased risk, past medical and surgical history, and use of medications 
+and supplements  
+3. Establish or update list of patient’s current medical care providers and suppliers  
+4. Measure height, weight, body mass index (BMI), blood pressure and other routine measurements  
+5. Detect any cognitive impairment  
+6. Review potential depression risk factors, including current or past experiences with depression or 
+other mood disorders (not included in subsequent AWV; can be provided and billed separately)  Page 5 of 7 
+ 
+ 7. Review functional ability and level of safety  
+8. Establish or update screening schedule for the next 5 –10 years, as appropriate  
+9. Establish or update list of patient’s risk factors and conditions where primary, secondary or tertiary 
+interventions are recommended or underway, including mental health conditions such as 
+depression, SUD(s), and cognitive impairment  
+10. Provide or update personalized health advice and appropriate referrals to health education or 
+preventive counseling services or programs to reduce health risks and promote self -management 
+and wellness, including fall prevention, nutrition, physical activit y, tobacco -use cessation, weight 
+loss and cognition  
+11. Provide Advance Care Planning (ACP) services, such as advance directive preparation, at 
+patient’s discretion (Note: This is an optional component)  
+12. Review current opioid prescriptions  
+13. Screen for potential SUDs  
+14. Conduct Social Determinants of Health (SDOH) risk assessment (optional component)  
+Annual Routine Physical Exam (Commercial  only) 
+A routine physical exam is a  comprehensive physical examination that screens for disease, promotes a 
+healthy lifestyle , and assesses a patient’s potential risk factors for future medical problems. Any clinical 
+laboratory tests or other diagnostic services performed at the time of the wellness visit may be subject to a 
+copay or coinsurance  based on the member’s benefit . These visits include the following components : 
+1. Health history  
+2. Vital signs  
+3. General appearance  
+4. Heart exam  
+5. Lung exam  
+6. Head and neck exam  
+7. Abdominal exam  
+8. Neurological exam  
+9. Dermatological exam  
+10. Extremities exam  
+11. Male physical exam (if deferred, document reason) – Testicular, hernia, penis , and prostate exams  
+12. Female physical exam (if deferred, document reason) – Breast and pelvic exams  
+13. Counseling to include healthy behaviors and screening services  
+Note : Services listed above will not be separately reimbursed when billed with the same date of service 
+as the codes listed below. The services above are considered components of the codes below.  
+Applicable Codes:  99385  99386  99387  99395  99396  99397  
+Pap and Pelvic Exams  (Commercial and Medicare Advantage)  
+Well-woman exams with or without specimen collection for smears and cultures should include at least 7 of 
+the following:  
+ 
+1. Inspection and palpation of breasts for masses /lumps, tenderness, symmetry or nipple discharge  
+2. Digital rectal examination, including sphincter tone and presence of hemorrhoids or rectal masses  
+3. Examination of external genitalia (e.g. general appearance, hair distribution or lesions)  Page 6 of 7 
+ 
+ 4. Examination of urethral meatus (e.g. size, location, lesions or prolapse)  
+5. Examination of urethra (e.g. masses, tenderness or scarring)  
+6. Examination of bladder (e.g. fullness, masses or tenderness)  
+7. Examination of vagina (e.g. general appearance, estrogen effect, discharge, lesions, pelvic 
+support, cystocele or rectocele)  
+8. Examination of cervix (e.g. general appearance, lesions or discharge)  
+9. Examination of uterus (e.g. size, contour, position, mobility, tenderness, consistency, descent or 
+support)  
+10. Examination of adnexa/parametria (e.g. masses, tenderness, organomegaly or nodularity)  
+11. Examination of anus and perineum  
+ 
+Note : Refer to RP -021 Annual Gynecological and Rectal Exams  for additional direction.  
+ 
+ 
+RELATED POLICIES:  
+ 
+Refer to the following Reimbursement  Policies for additional information:  
+• RP-009: Modifiers 25, 59, XE, XP, XS, XU, FT  
+• RP-021: Annual Gynecological and Rectal Exams  
+• RP-035: Correct Coding Guidelines  
+• RP-037: Emergency Evaluation and Management Coding Guidelines  
+• RP-057: Evaluation and Management Services  
+ 
+REFERENCES:  
+• Centers for Medicare and Medicaid Services (CMS); Medicare Claims Processing Manual, Chapter 
+12; section 30.6  
+ 
+• Centers for Medicare and Medicaid Services (CMS); Medicare Claims Processing Manual, 
+Transmittal 1807, CR1254  
+• American Medical Association (AMA) Current Procedural Terminology (CPT®) and associated 
+publications and services  
+ 
+• Centers for Medicare and Medicaid Services (CMS); National Coverage Determination, Pub 100 -3, 
+210.2 : Screening Pap Smears and Pelvic Exams for Early Detection of Cervical or Vaginal Cancer  
+ 
+• Centers for Medicare and Medicaid Services (CMS);  MLN 6675421: Annual Wellness Visits  
+ 
+• Centers for Medicare and Medicaid Services (CMS);  Welcome to Medicare Preventive Visits  
+  
+• Centers for Medicare and Medicaid Services (CMS); Healthcare Common Procedure Coding 
+System, HCPCS Release and Code Sets  
+ 
+• Current version of AMA CPT Manual, Evaluation and Management (E/M) Service Code Section . Page 7 of 7 
+ 
+  
+ 
+POLICY UPDATE HISTORY INFORMATION : 
+1 / 2018  Implementation  
+1 / 2021  Removed code 99201  
+11 / 2021  Added N ew York  region applicable to the policy  
+1 / 2022  Added modifier FT  
+6 / 2022  Provider Manual Chapter 6 Unit 4 reference removed  
+1 / 2023  Added direction for routine physicals billed with IPPE or AWV and modifier CG usage  
+applicable  to New York M edicare Advantage  only 
+1 / 2025  Applied  Medicare Advantage direction for routine physicals billed with IPPE or AWV and 
+modifier CG usage to Delaware, West Virginia, and Pennsylvania  regions  
+5 / 2025  Added direction for preventive medicine services billed in conjunction with E /M services 
+applicable to Commercial and Medicare Advantage  
+8 / 2025  Added criteria and direction for various visits  and exam types  
+ 
+ 

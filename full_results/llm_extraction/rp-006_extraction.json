@@ -1,0 +1,25 @@
+{
+    "policy_name": "Multiple Endoscopy Procedures",
+    "policy_number": "RP-006",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Base Code Not Separately Payable When Reported With Same Group Endoscopy",
+            "description": "When an endoscopic base procedure code is billed with another related endoscopic code from the same group for the same patient on the same day, payment for the base code is included in the allowed amount for the other procedure. The base code should be denied.",
+            "sql_implementation": "WITH ENDOSCOPY_GROUPS AS (\\n  SELECT '29805' AS base_code, '29806' AS code UNION ALL\\n  SELECT '29805', '29807' UNION ALL\\n  SELECT '29805', '29819' UNION ALL\\n  SELECT '29805', '29820' UNION ALL\\n  SELECT '29805', '29821' UNION ALL\\n  SELECT '29805', '29822' UNION ALL\\n  SELECT '29805', '29823' UNION ALL\\n  SELECT '29805', '29824' UNION ALL\\n  SELECT '29805', '29825' UNION ALL\\n  SELECT '29805', '29827' UNION ALL\\n  SELECT '29805', '29828' UNION ALL\\n  -- [SNIP: Repeat for each group as in policy Appendix A, mapping base_code to all codes in group]\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Base endoscopy code ' || L1.procedure_code || ' not separately payable when billed with other endoscopy in same group.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE EXISTS (\\n  SELECT 1\\n  FROM ENDOSCOPY_GROUPS G\\n  WHERE G.base_code = L1.procedure_code\\n)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    JOIN ENDOSCOPY_GROUPS G2 ON L2.procedure_code = G2.code AND L1.procedure_code = G2.base_code\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L1.dos_from = L2.dos_from\\n  )\\n  AND (C1.market_type IN ('Commercial', 'Medicare Advantage'))\\n  AND (C1.state IN ('PA', 'WV', 'NY') OR (C1.state = 'DE' AND C1.market_type = 'Medicare Advantage'))\\n  AND (C1.claim_type_form IN ('UB', '1500'));",
+            "logic_confidence": 94,
+            "confidence_justification": "Rule is explicit in text and based on clear group lists; all codes and logic are provided in the policy.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Delaware Commercial Market Exclusion",
+            "description": "This policy does not apply to Commercial claims in Delaware. No edits should be performed for those claims.",
+            "sql_implementation": "SELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'SKIP_POLICY' AS adjudication_action,\\n  'Multiple Endoscopy Procedures policy does not apply to Delaware Commercial claims.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE C1.market_type = 'Commercial' AND C1.state = 'DE';",
+            "logic_confidence": 100,
+            "confidence_justification": "Policy specifically states Commercial Delaware claims are excluded from this policy.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-006"
+}

@@ -1,0 +1,51 @@
+Highmark Reimbursement Policy Bulletin  
+Bulletin Number:  
+Subject:  
+Effective Date:  End Date:  
+Issue Date:  Revised Date :  January 2025  
+Date Reviewed:  
+Source:  RP-0 73 
+Performance Measurement 
+July 4 , 2022 
+January 1 , 2025 
+October 2024 
+Reimbursemen t Policy 
+PURPOSE:  
+Performance measurement  codes are developed from the American Medical Association (AMA) and 
+Centers for Medicare and Medicaid Services (CMS) to decrease the need for record abstraction and chart 
+review.  The intent was to minimize the administrative burden on physicians, other health care 
+professionals, hospitals, and entities seeking to measure the quality of patient care.  
+REIMBURSEMENT GUIDELINES:  
+Performance measurement  codes are to facilitate data collection about the quality of care rendered by 
+coding certain services and test results that support nationally established performance measures . These 
+codes  have evidence -based  results  on contributing to quality patient care.  
+Performance Measurement codes can relay important information related to health outcome measures 
+such as:  
+•Body Mass index (BMI)
+•Cardiovascular Disease (CVD) cholesterol management
+•Controlling Blood Pressure
+•Comprehensive diabetes care
+•Tobacco cessation
+The Centers for Medicare and Medicaid Services (CMS) has assigned performance measurement codes  a 
+status “M” (Measurement codes used for reporting purposes only)  on the Medicare Physician Fee Schedule Applicable Commercial Market      PA    WV   DE   NY 
+Applicable Medicare Advantage Market      PA    WV   DE   NY 
+Applicable Claim Type      UB  1500  
+  A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy . 
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 2 
+ 
+ (MPFS) and  uses the se codes  to assist with performance measurement  for various reasons . Also, the 
+MPFS does not assign  Relative Value Units (RVUs) , nor does CMS provide  reimbursement  for these 
+services . The  Plan will not provide reimbursement for these codes, but providers are required to report  a 
+nominal  one-dollar  charge for accurate processing through the claim system .  
+ 
+REFERENCES:  
+• American Medical Association ; Category ll codes  
+Category II codes | American Medical Association (ama -assn.org)  
+ 
+POLICY UPDATE HISTORY INFORMATION:  
+7 / 2022  Implementation  
+1 / 2024  Removed codes 1100F, 1101F, 0518F, 1090F, .and 0509F from NY MA exceptions  
+1 / 2025  The NY exceptions to this policy no longer apply  
+ 

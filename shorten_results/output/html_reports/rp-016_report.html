@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physician Laboratory and Pathology Services - Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.2em;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .rules-container {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .rules-header {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #60a5fa;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+
+        .rule {
+            background: rgba(51, 65, 85, 0.8);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .rule:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .rule-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .rule-header:hover {
+            background: rgba(71, 85, 105, 0.5);
+        }
+
+        .rule-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .rule-number {
+            background: #3b82f6;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .rule-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .rule-badges {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .classification-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .confidence-badge {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            color: #60a5fa;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.expanded {
+            transform: rotate(180deg);
+        }
+
+        .rule-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .rule-content.expanded {
+            max-height: 3000px;
+        }
+
+        .rule-body {
+            padding: 25px;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1em;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .section-content {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 15px;
+            border-radius: 6px;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .sql-code {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .sql-code pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .justification {
+            font-style: italic;
+            color: #94a3b8;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #3b82f6;
+            padding: 10px 20px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #60a5fa;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header-info {
+                grid-template-columns: 1fr;
+            }
+
+            .rule-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .rule-badges {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Physician Laboratory and Pathology Services</h1>
+            <div class="header-info">
+                <div class="info-card">
+                    <div class="info-label">Policy Number</div>
+                    <div class="info-value">RP-016</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Document Name</div>
+                    <div class="info-value">rp-016</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Total Rules</div>
+                    <div class="info-value">8</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Avg Confidence</div>
+                    <div class="info-value">90.4%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rules-container">
+            <h2 class="rules-header">Policy Rules (8)</h2>
+
+            <div class="stats-bar">
+
+                <div class="stat-item">
+                    <div class="stat-label">Service Not Covered</div>
+                    <div class="stat-value">7</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-label">Mutual Exclusion</div>
+                    <div class="stat-value">1</div>
+                </div>
+
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">1</div>
+                        <div class="rule-name">Professional Component of Clinical Pathology Not Covered</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Claims reporting only the professional component (modifier 26) of clinical pathology studies should be denied in all places of service, unless specifically addressed as covered in this policy.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH CLINICAL_PATHOLOGY_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;83020&#x27;), (&#x27;84165&#x27;), (&#x27;84166&#x27;), (&#x27;84181&#x27;), (&#x27;84182&#x27;), (&#x27;85060&#x27;), (&#x27;85097&#x27;), (&#x27;85390&#x27;),
+    (&#x27;85576&#x27;), (&#x27;86153&#x27;), (&#x27;86255&#x27;), (&#x27;86256&#x27;), (&#x27;86320&#x27;), (&#x27;86325&#x27;), (&#x27;86334&#x27;), (&#x27;86335&#x27;),
+    (&#x27;87164&#x27;), (&#x27;87207&#x27;), (&#x27;88371&#x27;), (&#x27;88372&#x27;), (&#x27;88375&#x27;), (&#x27;89060&#x27;), (&#x27;86077&#x27;), (&#x27;86078&#x27;),
+    (&#x27;86079&#x27;), (&#x27;G0452&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Professional component (modifier 26) of clinical pathology studies not covered, except those specifically listed as eligible.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.modifiers LIKE &#x27;%26%&#x27;
+  AND L1.procedure_code NOT IN (SELECT code FROM CLINICAL_PATHOLOGY_CODES);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Policy clearly states that clinical pathology professional component billing is not covered except for codes specifically listed.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">2</div>
+                        <div class="rule-name">Total or Technical Component of Clinical Pathology in Institutional Settings Not Covered</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">85%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Claims reporting clinical pathology studies (total charge or modifier TC) rendered in a hospital (inpatient or outpatient) or skilled nursing facility should be denied.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH CLINICAL_PATHOLOGY_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;83020&#x27;), (&#x27;84165&#x27;), (&#x27;84166&#x27;), (&#x27;84181&#x27;), (&#x27;84182&#x27;), (&#x27;85060&#x27;), (&#x27;85097&#x27;), (&#x27;85390&#x27;),
+    (&#x27;85576&#x27;), (&#x27;86153&#x27;), (&#x27;86255&#x27;), (&#x27;86256&#x27;), (&#x27;86320&#x27;), (&#x27;86325&#x27;), (&#x27;86334&#x27;), (&#x27;86335&#x27;),
+    (&#x27;87164&#x27;), (&#x27;87207&#x27;), (&#x27;88371&#x27;), (&#x27;88372&#x27;), (&#x27;88375&#x27;), (&#x27;89060&#x27;), (&#x27;86077&#x27;), (&#x27;86078&#x27;),
+    (&#x27;86079&#x27;), (&#x27;G0452&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Clinical pathology studies (total or TC modifier) in hospital or skilled nursing facility settings not covered.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE (L1.modifiers LIKE &#x27;%TC%&#x27; OR L1.modifiers IS NULL OR L1.modifiers = &#x27;&#x27;)
+  AND L1.procedure_code IN (SELECT code FROM CLINICAL_PATHOLOGY_CODES)
+  AND (L1.pos IN (&#x27;19&#x27;, &#x27;21&#x27;, &#x27;22&#x27;, &#x27;23&#x27;, &#x27;31&#x27;) OR C1.claim_type_form = &#x27;UB&#x27;);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 85%</div>
+                            <div class="section-content justification">Policy explicitly denies total or technical clinical pathology in institutions. Modifiers and POS are clearly outlined.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">3</div>
+                        <div class="rule-name">Anatomic Pathology Total Service Limitation by Place of Service</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Anatomic pathology claims (see specified codes) performed in a physician office or independent laboratory should be reimbursed as a total service (without 26/TC). When performed in a hospital or skilled nursing facility, only the professional component should be reimbursed.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH ANATOMIC_PATHOLOGY_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;85097&#x27;), (&#x27;85396&#x27;), (&#x27;88000&#x27;), (&#x27;88005&#x27;), (&#x27;88007&#x27;), (&#x27;88012&#x27;), (&#x27;88014&#x27;), (&#x27;88016&#x27;),
+    (&#x27;88020&#x27;), (&#x27;88025&#x27;), (&#x27;88027&#x27;), (&#x27;88028&#x27;), (&#x27;88029&#x27;), (&#x27;88036&#x27;), (&#x27;88037&#x27;), (&#x27;88040&#x27;),
+    (&#x27;88045&#x27;), (&#x27;88099&#x27;), (&#x27;88104&#x27;), (&#x27;88106&#x27;), (&#x27;88108&#x27;), (&#x27;88112&#x27;), (&#x27;88120&#x27;), (&#x27;88121&#x27;),
+    (&#x27;88125&#x27;), (&#x27;88130&#x27;), (&#x27;88140&#x27;), (&#x27;88141&#x27;), (&#x27;88142&#x27;), (&#x27;88143&#x27;), (&#x27;88147&#x27;), (&#x27;88148&#x27;),
+    (&#x27;88150&#x27;), (&#x27;88152&#x27;), (&#x27;88153&#x27;), (&#x27;88155&#x27;), (&#x27;88160&#x27;), (&#x27;88161&#x27;), (&#x27;88162&#x27;), (&#x27;88164&#x27;),
+    (&#x27;88165&#x27;), (&#x27;88166&#x27;), (&#x27;88167&#x27;), (&#x27;88172&#x27;), (&#x27;88173&#x27;), (&#x27;88174&#x27;), (&#x27;88175&#x27;), (&#x27;88177&#x27;),
+    (&#x27;88182&#x27;), (&#x27;88184&#x27;), (&#x27;88185&#x27;), (&#x27;88187&#x27;), (&#x27;88188&#x27;), (&#x27;88189&#x27;), (&#x27;88230&#x27;), (&#x27;88233&#x27;),
+    (&#x27;88235&#x27;), (&#x27;88237&#x27;), (&#x27;88239&#x27;), (&#x27;88240&#x27;), (&#x27;88241&#x27;), (&#x27;88245&#x27;), (&#x27;88248&#x27;), (&#x27;88249&#x27;),
+    (&#x27;88261&#x27;), (&#x27;88262&#x27;), (&#x27;88263&#x27;), (&#x27;88264&#x27;), (&#x27;88267&#x27;), (&#x27;88269&#x27;), (&#x27;88271&#x27;), (&#x27;88272&#x27;),
+    (&#x27;88273&#x27;), (&#x27;88274&#x27;), (&#x27;88275&#x27;), (&#x27;88280&#x27;), (&#x27;88283&#x27;), (&#x27;88285&#x27;), (&#x27;88289&#x27;), (&#x27;88291&#x27;),
+    (&#x27;88299&#x27;), (&#x27;88300&#x27;), (&#x27;88302&#x27;), (&#x27;88304&#x27;), (&#x27;88305&#x27;), (&#x27;88307&#x27;), (&#x27;88309&#x27;), (&#x27;88311&#x27;),
+    (&#x27;88312&#x27;), (&#x27;88313&#x27;), (&#x27;88314&#x27;), (&#x27;88319&#x27;), (&#x27;88321&#x27;), (&#x27;88323&#x27;), (&#x27;88325&#x27;), (&#x27;88329&#x27;),
+    (&#x27;88331&#x27;), (&#x27;88332&#x27;), (&#x27;88333&#x27;), (&#x27;88334&#x27;), (&#x27;88341&#x27;), (&#x27;88342&#x27;), (&#x27;88344&#x27;), (&#x27;88346&#x27;),
+    (&#x27;88348&#x27;), (&#x27;88350&#x27;), (&#x27;88355&#x27;), (&#x27;88356&#x27;), (&#x27;88358&#x27;), (&#x27;88360&#x27;), (&#x27;88361&#x27;), (&#x27;88362&#x27;),
+    (&#x27;88363&#x27;), (&#x27;88364&#x27;), (&#x27;88365&#x27;), (&#x27;88366&#x27;), (&#x27;88367&#x27;), (&#x27;88368&#x27;), (&#x27;88369&#x27;), (&#x27;88371&#x27;),
+    (&#x27;88372&#x27;), (&#x27;88373&#x27;), (&#x27;88374&#x27;), (&#x27;88375&#x27;), (&#x27;88377&#x27;), (&#x27;88380&#x27;), (&#x27;88381&#x27;), (&#x27;88387&#x27;),
+    (&#x27;89220&#x27;), (&#x27;89250&#x27;), (&#x27;89251&#x27;), (&#x27;89253&#x27;), (&#x27;89254&#x27;), (&#x27;89255&#x27;), (&#x27;89257&#x27;), (&#x27;89260&#x27;),
+    (&#x27;89261&#x27;), (&#x27;89268&#x27;), (&#x27;89272&#x27;), (&#x27;89280&#x27;), (&#x27;89281&#x27;), (&#x27;89300&#x27;), (&#x27;89310&#x27;), (&#x27;89320&#x27;),
+    (&#x27;89321&#x27;), (&#x27;89322&#x27;), (&#x27;89325&#x27;), (&#x27;89335&#x27;), (&#x27;89342&#x27;), (&#x27;89343&#x27;), (&#x27;89344&#x27;), (&#x27;89346&#x27;),
+    (&#x27;89352&#x27;), (&#x27;89353&#x27;), (&#x27;89354&#x27;), (&#x27;89356&#x27;), (&#x27;G0416&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Anatomic pathology total service code billed in facility setting; only professional component allowed.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM ANATOMIC_PATHOLOGY_CODES)
+  AND (L1.pos IN (&#x27;19&#x27;,&#x27;21&#x27;,&#x27;22&#x27;,&#x27;23&#x27;,&#x27;31&#x27;) OR C1.claim_type_form = &#x27;UB&#x27;)
+  AND (L1.modifiers IS NULL OR L1.modifiers = &#x27;&#x27; OR L1.modifiers NOT LIKE &#x27;%26%&#x27; AND L1.modifiers NOT LIKE &#x27;%TC%&#x27;);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Policy provides explicit instruction on total service reimbursement by setting with a comprehensive code list.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">4</div>
+                        <div class="rule-name">Surgical Pathology Billing Restrictions on Antibody Stain Codes</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">88%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Code 88341 may only be reported in conjunction with code 88342. Only one unit of each code 88341, 88342, and 88344 may be reported per separately identifiable antibody per specimen.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH AB_STAIN_CODES AS (
+  SELECT code FROM (VALUES (&#x27;88341&#x27;), (&#x27;88342&#x27;), (&#x27;88344&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Antibody stain code (88341) not billed with 88342, or more than one unit billed for 88341, 88342, or 88344 on the same specimen.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code = &#x27;88341&#x27;
+  AND NOT EXISTS (
+    SELECT 1 FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.procedure_code = &#x27;88342&#x27;
+      AND L2.dos_from = L1.dos_from
+  )
+UNION
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;More than one unit of 88341, 88342, or 88344 billed per service.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM AB_STAIN_CODES)
+  AND L1.units &gt; 1;</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 88%</div>
+                            <div class="section-content justification">Direct code usage and billing frequency spelled out in policy, though same-specimen logic may require specimen-level linking.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">5</div>
+                        <div class="rule-name">Non-Coverage of Total/TC Component for Professional-Only Codes</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">95%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">For specific codes representing physician-only services (85060, 85097, 86077, 86078, 86079, 88141, 88321, 88325, 88329), the technical component (modifier TC) and total component are not covered.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH PROF_ONLY_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;85060&#x27;), (&#x27;85097&#x27;), (&#x27;86077&#x27;), (&#x27;86078&#x27;), (&#x27;86079&#x27;), (&#x27;88141&#x27;), (&#x27;88321&#x27;), (&#x27;88325&#x27;), (&#x27;88329&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Technical or total component of professional-only code not covered.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM PROF_ONLY_CODES)
+  AND (L1.modifiers LIKE &#x27;%TC%&#x27; OR L1.modifiers IS NULL OR L1.modifiers = &#x27;&#x27;);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 95%</div>
+                            <div class="section-content justification">List of professional-only services and non-coverage for total/TC components is explicit and unambiguous.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">6</div>
+                        <div class="rule-name">Non-Coverage of Professional Component For Non-Policy Codes</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">92%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Claims reporting only the professional component (modifier 26) for laboratory and pathology services not addressed in this policy are not covered.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH ALLOWED_PC_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;83020&#x27;), (&#x27;84181&#x27;), (&#x27;85390&#x27;), (&#x27;86255&#x27;), (&#x27;86325&#x27;), (&#x27;87164&#x27;), (&#x27;88372&#x27;), (&#x27;G0452&#x27;),
+    (&#x27;84165&#x27;), (&#x27;84182&#x27;), (&#x27;85576&#x27;), (&#x27;86256&#x27;), (&#x27;86334&#x27;), (&#x27;87207&#x27;), (&#x27;88375&#x27;),
+    (&#x27;84166&#x27;), (&#x27;85060&#x27;), (&#x27;86153&#x27;), (&#x27;86320&#x27;), (&#x27;86335&#x27;), (&#x27;88371&#x27;), (&#x27;89060&#x27;),
+    (&#x27;86077&#x27;), (&#x27;86078&#x27;), (&#x27;86079&#x27;), (&#x27;88104&#x27;), (&#x27;88106&#x27;), (&#x27;88108&#x27;), (&#x27;88112&#x27;), (&#x27;88120&#x27;),
+    (&#x27;88121&#x27;), (&#x27;88125&#x27;), (&#x27;88161&#x27;), (&#x27;88172&#x27;), (&#x27;88177&#x27;), (&#x27;88160&#x27;), (&#x27;88162&#x27;), (&#x27;88173&#x27;),
+    (&#x27;88182&#x27;), (&#x27;85097&#x27;), (&#x27;85390&#x27;), (&#x27;85576&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Professional component (modifier 26) billed for a code not covered by policy.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.modifiers LIKE &#x27;%26%&#x27;
+  AND L1.procedure_code NOT IN (SELECT code FROM ALLOWED_PC_CODES);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 92%</div>
+                            <div class="section-content justification">Policy directly states only policy-listed codes are payable for professional component; if not listed, deny.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">7</div>
+                        <div class="rule-name">Coverage Exclusion for Autopsy Codes</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">93%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Autopsies are not covered under surgical pathology services.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH AUTOPSY_CODES AS (
+  SELECT code FROM (VALUES (&#x27;88000&#x27;), (&#x27;88005&#x27;), (&#x27;88007&#x27;), (&#x27;88012&#x27;), (&#x27;88014&#x27;), (&#x27;88016&#x27;), (&#x27;88020&#x27;), (&#x27;88025&#x27;), (&#x27;88027&#x27;), (&#x27;88028&#x27;), (&#x27;88029&#x27;), (&#x27;88036&#x27;), (&#x27;88037&#x27;), (&#x27;88040&#x27;), (&#x27;88045&#x27;), (&#x27;88099&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Autopsy-related pathology code not covered.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM AUTOPSY_CODES);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 93%</div>
+                            <div class="section-content justification">Policy is explicit in stating autopsies are excluded from covered surgical pathology.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">8</div>
+                        <div class="rule-name">Professional Component for Out-of-State Clinical Pathology</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Claims for clinical pathology studies performed out-of-state are reimbursable regardless of place of service.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;SKIP_POLICY&#x27; AS adjudication_action,
+  &#x27;Out-of-state clinical pathology study: do not apply in-state place-of-service limitations.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE C1.state NOT IN (&#x27;PA&#x27;,&#x27;WV&#x27;,&#x27;DE&#x27;,&#x27;NY&#x27;);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">No restrictions for out-of-state claims per explicit policy statement; state value is directly referenced.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleRule(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+
+            content.classList.toggle('expanded');
+            icon.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+{
+    "policy_name": "Services Not Separately Reimbursed",
+    "policy_number": "RP-041",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Non-Separately Reimbursable Codes Denied for Commercial & Medicare Advantage",
+            "description": "Specified procedure codes are not separately reimbursed by the Plan in PA, WV, or DE commercial and Medicare Advantage markets. Submission of these codes will be denied, as reimbursement is considered part of global allowance for other services.",
+            "sql_implementation": "WITH NON_SEPARATE_CODES AS (\n  SELECT code FROM (VALUES\n    ('20930'), ('20936'), ('22841'), ('34839'), ('36000'), ('36416'), ('38204'), ('69209'), ('69210'), ('76140'), ('90885'), ('90887'), ('90889'), ('92260'), ('92352'), ('92355'), ('92358'), ('92371'), ('92531'), ('92532'), ('92533'), ('92534'), ('92605'), ('92606'), ('92618'), ('92921'), ('92925'), ('92929'), ('92934'), ('92938'), ('93740'), ('93770'), ('94005'), ('94150'), ('94760'), ('94761'), ('96902'), ('97010'), ('97602'), ('98006'), ('98007'), ('98008'), ('98009'), ('98010'), ('98011'), ('98012'), ('98013'), ('98014'), ('98000'), ('98001'), ('98002'), ('98003'), ('98004'), ('98005'), ('98015'), ('99000'), ('99001'), ('99002'), ('99024'), ('99070'), ('99078'), ('99080'), ('99090'), ('99100'), ('99116'), ('99135'), ('99140'), ('99172'), ('99173'), ('99366'), ('99367'), ('99368'), ('99374'), ('99377'), ('99378'), ('99379'), ('99380'), ('99483'), ('A4220'), ('A4262'), ('A4263'), ('A4270'), ('A4300'), ('A4550'), ('A4556'), ('A4557'), ('A4558'), ('A4565'), ('A4570'), ('A4580'), ('A4590'), ('E0445'), ('J1642'), ('Q3031'), ('Q4001'), ('Q4002'), ('Q4003'), ('Q4004'), ('Q4005'), ('Q4006'), ('Q4007'), ('Q4008'), ('Q4009'), ('Q4010'), ('Q4011'), ('Q4012'), ('Q4013'), ('Q4016'), ('Q4017'), ('Q4018'), ('Q4019'), ('Q4020'), ('Q4021'), ('Q4022'), ('Q4023'), ('Q4024'), ('Q4025'), ('Q4026'), ('Q4027'), ('Q4028'), ('Q4029'), ('Q4030'), ('Q4033'), ('Q4034'), ('Q4035'), ('Q4036'), ('Q4037'), ('Q4038'), ('Q4039'), ('Q4040'), ('Q4041'), ('Q4042'), ('Q4043'), ('Q4044'), ('Q4045'), ('Q4046'), ('Q4047'), ('R0076'), ('S0395'), ('S3600'), ('S3601'), ('S8450'), ('S8451'), ('S8452'), ('S9110'), ('S9430'), ('S9981'), ('S9982')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Procedure code ' || L1.procedure_code || ' is not separately reimbursed per Plan policy' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM NON_SEPARATE_CODES)\n  AND C1.market_type IN ('COMMERCIAL', 'MEDICARE_ADVANTAGE')\n  AND C1.state IN ('PA', 'WV', 'DE')\n  AND C1.claim_type_form IN ('1500', 'UB');",
+            "logic_confidence": 95,
+            "confidence_justification": "Direct and explicit code list provided, with clear market, state, and claim type applicability.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "State Variation - Certain Codes Covered Only in NY",
+            "description": "Procedure codes 98000-98015 are only separately reimbursed in New York. If billed in PA, WV, or DE, these will be denied.",
+            "sql_implementation": "WITH STATE_VARIANT_CODES AS (\n  SELECT code FROM (VALUES\n    ('98000'), ('98001'), ('98002'), ('98003'), ('98004'), ('98005'), ('98006'), ('98007'), ('98008'), ('98009'), ('98010'), ('98011'), ('98012'), ('98013'), ('98014'), ('98015')\n  ) AS t(code)\n)\nSELECT\n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Procedure code ' || L1.procedure_code || ' not separately reimbursable outside New York per Plan policy' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM STATE_VARIANT_CODES)\n  AND C1.state <> 'NY';",
+            "logic_confidence": 93,
+            "confidence_justification": "Policy explicitly addresses the exception for 98000-98015 in NY vs. other states.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Date-Specific Non-Separate Reimbursement for Certain Codes",
+            "description": "Codes 90887, 99024, 99374, 99377, 99378, 99379, 99380, 99483 became not separately reimbursed after July 6, 2023, except for New York where some codes were always not separately reimbursed.",
+            "sql_implementation": "WITH DATE_CODES AS (\n  SELECT code FROM (VALUES\n    ('90887'), ('99024'), ('99374'), ('99377'), ('99378'), ('99379'), ('99380'), ('99483')\n  ) AS t(code)\n)\nSELECT\n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Procedure code ' || L1.procedure_code || ' is not separately reimbursed after July 6, 2023 per Plan policy' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM DATE_CODES)\n  AND ((C1.state <> 'NY' AND L1.dos_from >= '2023-07-06') OR (C1.state = 'NY'));",
+            "logic_confidence": 92,
+            "confidence_justification": "Effective date and New York exception are both unambiguously addressed in the document.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Date-Specific Denial for Codes 99000 and 99001",
+            "description": "Codes 99000 and 99001 are not separately reimbursed after July 6, 2023, regardless of region.",
+            "sql_implementation": "WITH ALWAYS_NON_REIMBURSE_CODES AS (\n  SELECT code FROM (VALUES\n    ('99000'), ('99001')\n  ) AS t(code)\n)\nSELECT\n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Procedure code ' || L1.procedure_code || ' not separately reimbursed after July 6, 2023 per Plan policy' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM ALWAYS_NON_REIMBURSE_CODES)\n  AND L1.dos_from >= '2023-07-06';",
+            "logic_confidence": 95,
+            "confidence_justification": "Code list and effective date are directly listed for all regions.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Hot and Cold Packs Not Separately Reimbursed for Certain Facility Claims",
+            "description": "Reimbursement for hot and cold packs (code 97010) on facility claims may be denied post-pay based on provider contractual methodology.",
+            "sql_implementation": "WITH CODES_HOT_COLD_PACKS AS (\n  SELECT code FROM (VALUES ('97010')) AS t(code)\n)\nSELECT\n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Reimbursement for code 97010 (hot and cold packs) is not separately reimbursed on facility claims per contractual agreement' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM CODES_HOT_COLD_PACKS)\n  AND C1.claim_type_form = 'UB';",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy explicitly describes denial of code 97010 on facility claims, subject to provider contract terms.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-041"
+}

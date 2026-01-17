@@ -1,0 +1,54 @@
+Highmark Reimbursement Policy Bulletin  
+Bulletin Number:  
+Subject:  
+Effective Date:  End Date:  
+Issue Date:  Revised Date :     October 2023  
+Date Reviewed:  
+Source:  RP-0 71 
+Incremental Nursing 
+March 21 , 2022 
+October 23, 2023 
+October 2023 
+Reimbursemen t Policy 
+PURPOSE:  
+This policy defines i ncremental nursing and addresses the Plans position when charges are submitted for 
+consideration on reimbursement for services.    
+REIMBURSEMENT GUIDELINES:  
+Incremental nursing is defined as extraordinary charges for nursing services assessed in addition to the 
+normal nursi ng charge associated with the typical room and board unit.  The following revenue codes that 
+begin with 023x represent Incremental nursing charges:  
+Rev Code  Description  
+0230  General Classification  
+0231  Nursery  
+0232  OB 
+0233  ICU 
+0234  CCU  
+0235  Hospice  
+0239  Other  Applicable Commercial Market      PA    WV   DE   NY 
+Applicable Medicare Advantage Market      PA    WV   DE   NY 
+Applicable Claim Type      UB  1500  
+  A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy.  
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes  direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 2 
+ 
+ Outpatient Services:  
+When reporting Incremental nursing for services rendered on an outpatient basis, the facility must report 
+the revenue code with the appropriate HCPCS code for services to be considered for reimbursement.    
+Inpatient Services:  
+The revenue codes for incremental nursing typically are bundled into the room and board charge reported 
+on the claim.   The Plan will not make separate reimbursement for these services.    
+ 
+RELATED POLICIES:  
+ 
+Refer to the following Reimbursement Policies for additional information:  
+• RP-035: Correct Coding Guidelines  
+ 
+REFERENCES:  
+• Centers for Medicare and Medicaid , Pub. 100 -4 Medicare Claims Processing; Transmittal 1395  
+ 
+POLICY UPDATE HISTORY INFORMATION:  
+3 / 2021  Implementation  
+9 / 2022  Make policy applicable to New York Medicare Advantage  
+10 / 2023  Administrative policy review with no changes in policy direction  
+ 

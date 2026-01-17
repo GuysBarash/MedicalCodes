@@ -1,0 +1,43 @@
+{
+    "policy_name": "Annual Gynecological and Rectal Exams",
+    "policy_number": "RP-021",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Limit on Annual Gynecological Exams and Pap Smear",
+            "description": "Reimbursement limited to one gynecological exam (G0101, S0610, S0612, S0613) and one routine pap smear (G0123, G0143, G0144, G0145, G0147, G0148) per calendar year for all females; for Women's Health Federal Mandate, limit is two exams per calendar year.",
+            "sql_implementation": "WITH GYNE_CODES AS ( \n  SELECT code FROM (VALUES ('G0101'),('S0610'),('S0612'),('S0613')) AS t(code)\n), PAP_CODES AS (\n  SELECT code FROM (VALUES ('G0123'),('G0143'),('G0144'),('G0145'),('G0147'),('G0148')) AS t(code)\n), GYNE_LINES AS (\n  SELECT C1.patient_id, YEAR(L1.dos_from) as year, COUNT(*) as gyne_count\n  FROM claim_line L1 JOIN claim C1 ON L1.claim_number = C1.claim_number\n  WHERE L1.procedure_code IN (SELECT code FROM GYNE_CODES) AND C1.gender = 'F'\n  GROUP BY C1.patient_id, YEAR(L1.dos_from)\n), PAP_LINES AS (\n  SELECT C1.patient_id, YEAR(L1.dos_from) as year, COUNT(*) as pap_count\n  FROM claim_line L1 JOIN claim C1 ON L1.claim_number = C1.claim_number\n  WHERE L1.procedure_code IN (SELECT code FROM PAP_CODES) AND C1.gender = 'F'\n  GROUP BY C1.patient_id, YEAR(L1.dos_from)\n)\nSELECT L1.claim_number, L1.line_number, 'DENY' AS adjudication_action, \n  'Exceeds annual allowed count for gynecological exam or pap smear' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nLEFT JOIN GYNE_LINES GY ON C1.patient_id = GY.patient_id AND YEAR(L1.dos_from) = GY.year\nLEFT JOIN PAP_LINES P1 ON C1.patient_id = P1.patient_id AND YEAR(L1.dos_from) = P1.year\nWHERE ((L1.procedure_code IN (SELECT code FROM GYNE_CODES) AND GY.gyne_count > 1) OR\n       (L1.procedure_code IN (SELECT code FROM PAP_CODES) AND P1.pap_count > 1))\n  AND C1.gender = 'F';",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy specifies explicit code lists, gender, and annual frequency.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "HPV Screening Frequency Limit (Ages 30+)",
+            "description": "Reimbursement limited to one HPV screening (87623, 87624, 87625, 876250) every three years for ages 30 and older.",
+            "sql_implementation": "WITH HPV_CODES AS (\n  SELECT code FROM (VALUES ('87623'),('87624'),('87625'),('876250')) AS t(code)\n), ELIGIBLE_CLAIMS AS (\n  SELECT L1.claim_number, L1.line_number, C1.patient_id, C1.dob, L1.dos_from, L1.procedure_code,\n    DATEDIFF(year, C1.dob, L1.dos_from) AS age\n  FROM claim_line L1 JOIN claim C1 ON L1.claim_number = C1.claim_number\n  WHERE L1.procedure_code IN (SELECT code FROM HPV_CODES)\n), PRIOR_SCREENINGS AS (\n  SELECT E1.patient_id, E1.dos_from, COUNT(*) as screening_count\n  FROM ELIGIBLE_CLAIMS E1\n  JOIN ELIGIBLE_CLAIMS E2 ON E1.patient_id = E2.patient_id \n    AND E1.dos_from > E2.dos_from\n    AND DATEDIFF(day, E2.dos_from, E1.dos_from) <= 1095\n  WHERE E1.age >= 30\n  GROUP BY E1.patient_id, E1.dos_from\n)\nSELECT E1.claim_number, E1.line_number, 'DENY' AS adjudication_action,\n  'HPV screening exceeds 1 in 3 years for patient age 30 and older' AS denial_reason\nFROM ELIGIBLE_CLAIMS E1\nJOIN PRIOR_SCREENINGS PS ON E1.patient_id = PS.patient_id AND E1.dos_from = PS.dos_from\nWHERE E1.age >= 30;",
+            "logic_confidence": 93,
+            "confidence_justification": "Clear code list, age and frequency window specified.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Pap Smear (Q0091) Not Separately Reimbursable With Gynecological Exam or E/M",
+            "description": "Pap smear collection (Q0091) is not separately reimbursed when billed with gynecological examination (G0101, S0610, S0612, S0613) or E/M services (99202-99215, 99381-99387, 99391-99397, G0463) on the same day. Only the exam or E/M service will be reimbursed.",
+            "sql_implementation": "WITH GYNE_CODES AS (\n  SELECT code FROM (VALUES ('G0101'),('S0610'),('S0612'),('S0613')) AS t(code)\n), EM_CODES AS (\n  SELECT code FROM (VALUES ('99202'),('99203'),('99204'),('99205'),('99211'),('99212'),('99213'),('99214'),('99215'),('99381'),('99382'),('99383'),('99384'),('99385'),('99386'),('99387'),('99391'),('99392'),('99393'),('99394'),('99395'),('99396'),('99397'),('G0463')) AS t(code)\n)\nSELECT\n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Pap smear collection Q0091 not separately reimbursed with gynecological exam or E/M service on same day' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code = 'Q0091'\n  AND EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.dos_from = L1.dos_from\n      AND (L2.procedure_code IN (SELECT code FROM GYNE_CODES) OR L2.procedure_code IN (SELECT code FROM EM_CODES))\n  );",
+            "logic_confidence": 98,
+            "confidence_justification": "Code lists and logic provided verbatim in the policy.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Screening Rectal Examination Not Separately Payable With E/M or Gynecological Exam",
+            "description": "Screening rectal examination codes (G0102, S0601, S0610, S0612, G0463) are not separately reimbursed when billed with an E/M or gynecological examination on the same day; only the E/M or gynecological examination will be reimbursed.",
+            "sql_implementation": "WITH RECTAL_CODES AS (\n  SELECT code FROM (VALUES ('G0102'),('S0601'),('S0610'),('S0612'),('G0463')) AS t(code)\n), GYNE_CODES AS (\n  SELECT code FROM (VALUES ('G0101'),('S0610'),('S0612'),('S0613')) AS t(code)\n), EM_CODES AS (\n  SELECT code FROM (VALUES ('99202'),('99203'),('99204'),('99205'),('99211'),('99212'),('99213'),('99214'),('99215'),('99381'),('99382'),('99383'),('99384'),('99385'),('99386'),('99387'),('99391'),('99392'),('99393'),('99394'),('99395'),('99396'),('99397'),('G0463')) AS t(code)\n)\nSELECT\n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Rectal examination not separately reimbursed with E/M or gynecological exam on same day' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM RECTAL_CODES)\n  AND EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.dos_from = L1.dos_from\n      AND (L2.procedure_code IN (SELECT code FROM GYNE_CODES) OR L2.procedure_code IN (SELECT code FROM EM_CODES))\n  );",
+            "logic_confidence": 97,
+            "confidence_justification": "Policy is explicit regarding mutually exclusive billing for specified codes.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-021"
+}

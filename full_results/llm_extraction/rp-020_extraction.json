@@ -1,0 +1,52 @@
+{
+    "policy_name": "Preventive Medicine and Office/Outpatient Evaluation and Management Services",
+    "policy_number": "RP-020",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Preventive Medicine E/M and Office/Outpatient E/M Mutual Exclusion Without Modifier 25 or FT",
+            "description": "Office/Outpatient E/M codes (e.g. 99202-99215, 99415-99416, G0245, G0246, S0285, S0610, S0612) cannot be billed on the same day as Preventive Medicine E/M codes (99381-99397, G0402, G0438, G0439, G0468) by the same provider unless modifier 25 or FT is appended to the Office/Outpatient E/M code line.",
+            "sql_implementation": "WITH PREVENTIVE_CODES AS (\\n  SELECT code FROM (VALUES\\n    ('99381'), ('99382'), ('99383'), ('99384'), ('99385'), ('99386'), ('99387'),\\n    ('99391'), ('99392'), ('99393'), ('99394'), ('99395'), ('99396'), ('99397'),\\n    ('G0402'), ('G0438'), ('G0439'), ('G0468')\\n  ) AS t(code)\\n),\\nOFFICE_CODES AS (\\n  SELECT code FROM (VALUES\\n    ('99202'), ('99203'), ('99204'), ('99205'), ('99211'), ('99212'), ('99213'), ('99214'), ('99215'),\\n    ('99242'), ('99243'), ('99244'), ('99245'), ('99415'), ('99416'), ('G0245'), ('G0246'), ('S0285'),\\n    ('S0610'), ('S0612')\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Office/Outpatient E/M service requires modifier 25 or FT when billed on the same day as preventive E/M by same provider' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM OFFICE_CODES)\\n  AND NOT (L1.modifiers LIKE '%25%' OR L1.modifiers LIKE '%FT%')\\n  AND EXISTS (\\n    SELECT 1 FROM claim_line L2\\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.procedure_code IN (SELECT code FROM PREVENTIVE_CODES)\\n      AND L2.dos_from = L1.dos_from\\n      AND C2.npi = C1.npi\\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Explicit code lists and modifier requirements are stated in the policy with no ambiguity.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Annual Routine Physical Exam Components Not Separately Reimbursed",
+            "description": "Components of the annual routine physical exam (health history, vital signs, counseling, head-to-toe exams) are not separately reimbursed when billed on the same DOS as routine physical codes.",
+            "sql_implementation": "WITH ROUTINE_PHYSICAL_CODES AS (\\n  SELECT code FROM (VALUES\\n    ('99385'), ('99386'), ('99387'), ('99395'), ('99396'), ('99397')\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Exam component is not separately reimbursable when billed with annual routine physical exam code on same day' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code NOT IN (SELECT code FROM ROUTINE_PHYSICAL_CODES)\\n  AND EXISTS (\\n    SELECT 1 FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.procedure_code IN (SELECT code FROM ROUTINE_PHYSICAL_CODES)\\n      AND L2.dos_from = L1.dos_from\\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy explicitly lists that components are not separately reimbursed when routine physical code is present.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "No Modifier 25 on Welcome to Medicare or Annual Wellness Visits",
+            "description": "Do not submit Welcome to Medicare Visit (G0402) or Annual Wellness Visit codes (G0438, G0439, G0468) with modifier 25 appended.",
+            "sql_implementation": "WITH AWV_CODES AS (\\n  SELECT code FROM (VALUES\\n    ('G0402'), ('G0438'), ('G0439'), ('G0468')\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Do not bill Welcome to Medicare or Annual Wellness Visit codes with modifier 25' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM AWV_CODES)\\n  AND L1.modifiers LIKE '%25%';",
+            "logic_confidence": 100,
+            "confidence_justification": "Policy directly instructs not to submit these codes with modifier 25. Explicit code list.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Preventive Medicine Codes Not Separately Reimbursed with Breast, Pelvic, Digital Rectal Exam, or Counseling Codes",
+            "description": "When billing preventive medicine codes, do not bill a separate line for breast and pelvic exam, digital rectal exam, or counseling to promote healthy behavior. Only the preventive medicine code will be paid.",
+            "sql_implementation": "WITH PREVENTIVE_CODES AS (\\n  SELECT code FROM (VALUES\\n    ('99381'), ('99382'), ('99383'), ('99384'), ('99385'), ('99386'), ('99387'),\\n    ('99391'), ('99392'), ('99393'), ('99394'), ('99395'), ('99396'), ('99397'),\\n    ('G0402'), ('G0438'), ('G0439'), ('G0468')\\n  ) AS t(code)\\n),\\nCOMPONENT_CODES AS (\\n  SELECT code FROM (VALUES\\n    ('88141'), ('88142'), ('88143'), ('88147'), ('88148'), ('88150'), ('88152'), ('88153'), ('88154'), ('88164'),\\n    ('99173'), ('99201'), ('99354'), ('99401'), ('99402'), ('99403'), ('99404'), ('99406'), ('99407')\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Breast, pelvic, digital rectal exam, or counseling billed with preventive medicine exam is not separately reimbursable' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM COMPONENT_CODES)\\n  AND EXISTS (\\n    SELECT 1 FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.procedure_code IN (SELECT code FROM PREVENTIVE_CODES)\\n      AND L2.dos_from = L1.dos_from\\n  );",
+            "logic_confidence": 70,
+            "confidence_justification": "Policy prohibits separate reimbursement but does not provide a precise code list for all components; commonly used component codes are listed using industry standard CPT for breast/pelvic/counseling.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Diagnosis Exclusion: AWV Codes With General Medical Exam Diagnosis",
+            "description": "Annual Wellness Visit (AWV) should not be billed with a general medical examination diagnosis code.",
+            "sql_implementation": "WITH AWV_CODES AS (\\n  SELECT code FROM (VALUES ('G0402'), ('G0438'), ('G0439'), ('G0468')) AS t(code)\\n),\\nGEN_MED_EXAM_DX AS (\\n  SELECT code FROM (VALUES ('Z00.00'), ('Z00.01'), ('V70.0'), ('V70.8'), ('V70.9')) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'AWV cannot be billed with diagnosis for general medical examination' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM AWV_CODES)\\n  AND (\\n    ',' || L1.diagnosis_codes || ',' LIKE '%Z00.00%' OR\\n    ',' || L1.diagnosis_codes || ',' LIKE '%Z00.01%' OR\\n    ',' || L1.diagnosis_codes || ',' LIKE '%V70.0%' OR\\n    ',' || L1.diagnosis_codes || ',' LIKE '%V70.8%' OR\\n    ',' || L1.diagnosis_codes || ',' LIKE '%V70.9%'\\n  );",
+            "logic_confidence": 85,
+            "confidence_justification": "Policy says AWV is not a physical and cannot be billed with gen exam codes; gen medical exam diagnosis codes are industry standard but list may not be exhaustive.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-020"
+}

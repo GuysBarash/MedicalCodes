@@ -1,0 +1,135 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-038           
+Subject:  Out of Network Services  
+Effective Date:  November 1, 2018  End Date:   
+Issue Date:  February 5 , 202 4 Revised Date :        February 2024  
+Date Reviewed:  January  2024  
+Source:  Reimbursement Policy  
+ 
+ 
+PURPOSE:  
+This policy is designed to provide direction on HIGHMARK’s (The Plan) reimbursement for out -of-network 
+(OON) services. OON reimbursement applies  to claims where the submitting provider has not entered into 
+a contractual arrangement with The Plan or appropriate B lue Cross Blue Shield  (BCBS) licensee (within the 
+service area where services are delivered) requiring the provider to accept the  allowable reimbursement as 
+"payment in full.” Reimbursement for OON  services uses standard reimbursement  methodologies  to ensure 
+adequate provider reimbursement is maintained for emergent and non -emergen t services delivered by both 
+In-Area OON and Out -of-Area (OOA)  OON  providers.   Highmark is fully compliant with all federal (e.g. No 
+Surprises Act (NSA) ). and all state laws regarding surprise billing prohibitions.    
+ 
+REIMBURSEMENT GUIDELINES:  
+OON r eimbursement is applicable to any claim where the s ubmitting provider is not contracted with The 
+Plan or appropriate BCBS licensee  (e.g. non -participating) . OON reimbursement is  subject to the member's 
+benefits as a covered or non -covered service and the member could  be held liable for the difference 
+between allowable  and provider charge as indicated on the explanation of benefits (EOB ) (also known as 
+“balance billing”).  The federal government and some states regulate the occurrence of provider “balance 
+billing.”  Highmark reserves the right to price claim up to provider charges to comply with comply with State 
+Law.   Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy . 
+.  
+HISTORY VERSIONPage 2 of 4 
+ 
+  
+The Federal No Surprises Act  (NSA)  
+Highmark is fully compliant with the NSA.  Highmark sets reimbursement allowable values for all eligible 
+services at the specific Highmark qualifying payment amount (QPA).  For BlueCard claims, The Plan relies 
+solely on the BCBS Host plan to provide us wit h compliant pricing for the BCBS licensee’s region.  The 
+Plan will price the NSA claim in the event another BCBS licensee’s member is delivered service in our 
+regional footprint.  
+ 
+Claims not meeting NSA eligibility  
+Emergent  services are reimbursed at the median of  participating providers’ rates (DE law requires 
+emergent claims to be paid at 100%tile of participating rates) and  non-emergent  services are reimbursed at 
+the 0%tile1 of participating providers’ rates.   For institutional providers, a prevailing methodology is 
+established based on a standard reimbursement methodology for each facility type .  The calculation of the 
+plan allowance is based on an adjusted contractual allowance for like services rendered by a “like” network 
+provider in the same geographic regio n.  
+ 
+For OOA , OON claims not priced by the Host plan ( e.g., local BCBS Licensee), Highmark will apply local 
+pricing methodologies to arrive at a claim  price, but will also apply regional geographic “cost of living” 
+adjustment factors to the calculated price to arrive at a final geographically adjusted claim price.  
+For p rofessional providers  delivering non-emergent  services, The Plan  pays 75 percent of the applicable 
+network fee schedule  (In-Area  OON) or 100 percent of CMS rates (OOA OON) , with one exception.  The 
+Plan will pay 100 percent of the applicable network fee schedule  or CMS rates  for the following benefit 
+categories:  
+o Chemotherapy  
+o Immunizations  
+o Injections  
+o Pharmaceuticals  
+ 
+Note : The Administration codes for these benefit categories will be reimbursed at 75 percent of the 
+applicable network fee schedule for non-emergent  services.  
+ 
+ 1. Facility prevailing rates (100%tile, median, and 0%tile) and median fee schedules are calculated every five years  and 
+updated by The Plan based on the current contracted rates dataset for each methodology.   In the interim years, The Plan 
+will apply an adjustment factor to all rates and fee schedules which generally aligns with the federal CPI -U.   Page 3 of 4 
+ 
+ Reimbursement Summary  
+The Federal No Surprises Act  (NSA)  
+Compliant QPA Payment  
+Default Reimbursement when claim is not eligible for NSA pricing  
+Professional OON  
+➢ In-Area and Bluecard Host1 
+o Emergent Services:   Median of Standard participating providers’ rates  
+(100%tile in DE)**  
+o Non-Emergent Services:  75% of Standard participating providers’ rates  
+ 
+➢ OOA (Home) *2 
+o Highmark will accept recommended Host plan pricing unless default priced to charge; if no 
+acceptable Host plan pricing is available ➔ 
+o Emergent Services:    Median of Standard participating providers’ rates  
+o Non-Emergent Services:   CMS rates  
+Institutional/Facility OON  
+➢ In-Area  and Bluecard Host 
+o Emergent Services:   Median of Standard participating providers’ rates                          
+(100%tile in DE)**  
+o Non-Emergent Services:   0%tile of Standard participating providers’ rates  
+ 
+➢ OOA (Home) * 
+o Highmark will accept recommended Host plan pricing unless default priced to charge, if no 
+acceptable Host plan pricing is available ➔ 
+o Emergent Services:   Median of Standard participating providers’ rates  
+o Non-Emergent Services:   0%tile of Standard participating providers’ rates  
+*Note : OOA/Home reimbursement only applies when the Host Plan fails  to provide pricing or the Host 
+Plan pricing defaults to provider charges  (not priced) . 
+**Note :  Delaware state regulations require The Plan to reimburse OON emergent services at the 100%tile 
+of participating rates; the providers must be directly paid.    
+1. Host refers to BlueCard claims processing when another Blue plan’s member has services delivered within the Highmark 
+service area.  
+ 
+2. Home refers to BlueCard claims processing when a Highmark member has services delivered from an OON provider in the 
+service area of another BCBS licensee.  
+ Page 4 of 4 
+ 
+ ADDITIONAL BILLING INFORMATION AND GUIDELINES:  
+Billing  requirements are specific, follow established industry standards, and are strictly enforced.   Failure to 
+adhere to the required standards may result in claim denial until requirements are met.   Reimbursement 
+may be dependent upon medical policy, reimbursement policy, or other administrative policies depending 
+on the specific situation and location of service delivery.    
+This is a standard reimbursement policy and other contractual agreements directing other reimbursement 
+methods for OON claims may supersede this policy, as applicable.  
+ 
+ 
+REFERENCES : 
+• Cornell Law School: Legal Information Institute (n.d.). 29 CFR 2590.715 -2719A - Patient 
+protections.  Retrieved from https://www.law.cornell.edu/cfr/text/29/2590.715 -2719A  
+Keane, K. (July 26, 2017). Non -PAR emergency service claims pricing.  Blue Cross Blue Shield 
+Association memo.  
+ 
+POLICY UPDATE HISTORY INFORMATION:  
+11 / 2018  Implementation  
+7 / 2021  Added new policy header with expanded regional checkboxes  
+5 / 2022  Updated with NSA payment info and specified reference allowable data refresh timeline  
+1 / 2023  Added NY applicable to the policy  
+2 / 2024  Administrative policy review with no changes in policy direction  
+ 
+ 

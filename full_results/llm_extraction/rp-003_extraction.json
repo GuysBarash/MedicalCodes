@@ -1,0 +1,43 @@
+{
+    "policy_name": "Convenience Kits, Drug and Biological Wastage",
+    "policy_number": "RP-003",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Convenience Kits Not Reimbursed",
+            "description": "Convenience kits (J3490) are considered part of the provider\u2019s supply allowance for drug or biological administration and are not reimbursed. These charges are non-billable and providers cannot bill the member.",
+            "sql_implementation": "WITH CONVENIENCE_KIT_CODES AS (\n  SELECT code FROM (VALUES ('J3490')) AS t(code)\n)\n\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Convenience kit code J3490 is not reimbursable; considered part of supply allowance.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM CONVENIENCE_KIT_CODES);",
+            "logic_confidence": 99,
+            "confidence_justification": "Policy states explicitly that J3490 is non-reimbursable with precise code.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Modifier Requirement for Single-Use Drug Containers Effective 10/01/2023",
+            "description": "For drugs from single-use or single-dose containers on or after 10/01/2023, claim lines must append either the JW or JZ modifier. Claims for these drugs without either modifier may be rejected as unprocessable.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Single-use drug container codes require JW or JZ modifier after 2023-10-01; missing or incorrect modifier.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.dos_from >= '2023-10-01'\n  AND (\n    L1.modifiers IS NULL\n    OR (\n      L1.modifiers NOT LIKE '%JW%' AND L1.modifiers NOT LIKE '%JZ%'\n    )\n  );",
+            "logic_confidence": 92,
+            "confidence_justification": "Policy explicitly requires JW or JZ modifier for single-use drugs on/after stated date.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "JW Modifier Not Allowed for Multi-dose Vials",
+            "description": "The JW modifier must not be used to report wastage for multi-dose vials or multi-use packages.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'JW modifier is not allowed for multi-dose vials or multi-use packages.' AS denial_reason\nFROM claim_line L1\nWHERE L1.modifiers LIKE '%JW%'\n  AND L1.procedure_code IN (SELECT code FROM (\n    VALUES ('MULTIDOSE_PLACEHOLDER')\n  ) AS t(code));",
+            "logic_confidence": 65,
+            "confidence_justification": "Explicit prohibition but requires external data to identify multi-dose codes.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "JW Modifier Not Allowed for Contrast Material",
+            "description": "Discarded contrast material billed with modifier JW is not reimbursed. Only the amount administered should be reported.",
+            "sql_implementation": "WITH CONTRAST_CODES AS (\n  SELECT code FROM (VALUES ('Q9950'), ('Q9951'), ('Q9952'), ('Q9953'), ('Q9954'), ('Q9955'), ('Q9956'), ('Q9957'), ('Q9958'), ('Q9959'), ('Q9960'), ('Q9961'), ('Q9962'), ('Q9963'), ('Q9964'), ('Q9965'), ('Q9966'), ('Q9967'), ('Q9968'), ('Q9969'), ('Q9970')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'JW modifier not allowed for contrast material codes; only administered units are reimbursable.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM CONTRAST_CODES)\n  AND L1.modifiers LIKE '%JW%';",
+            "logic_confidence": 85,
+            "confidence_justification": "Rule is explicit but contrast code set inferred from common usage; could be updated with the payer's definitive list.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-003"
+}

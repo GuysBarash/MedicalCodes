@@ -1,0 +1,77 @@
+Highmark Reimbursement Policy Bulletin  
+Bulletin Number:  
+Subject:  
+Effective Date:  End Date:  
+Issue Date:  Revised Date :        April 2024  
+Date Reviewed:  
+Source:  MRP-007  
+Modifiers CO and CQ 
+March 28, 2022 
+April 15 , 2024 
+April 2024 
+Reimbursemen t Policy 
+PURPOSE:  
+The purpose of this policy is to provide direction on the use of Therapy Services modifiers CO and CQ.  
+Modifiers CO and CQ were developed by the Centers for Medicare and Medicaid Services as payment 
+modifiers to help accurately code and bill for Therapy S ervices. Their intent is to reduce clinician burden, 
+focus on outcomes, and promote interoperability of Electronic Health Records.  
+REIMBURSEMENT GUIDELINES:  
+When an Occupational Therapist Assistant (OTA) or Physical Therapist Assistant (PTA) furnishes 10 
+percent or more of the Therapy, append modifiers CO or CQ to the service provided in addition to the GP 
+and GO therapy modifiers which are used to indicate the services are furnished under a physical therapy or 
+occupational therapy plan of care. Modifiers CO and CQ a re used to modify the payment, payment for 
+these services will be set at 88 percent of the applicable payment schedule. These modifiers are applicable 
+to facilities reimbursed from the Outpatient Prospective Payment System (OPPS) methodology and 
+providers that follow the Medicare Physicians Fee Schedule (MPFS).  These modifiers d o not apply to 
+outpatient therapy services furnished in critical access hospitals . 
+The following reimbursement reductions apply to services rendered by the listed Therapy Assistants:  
+Practitioner  Reimbursement Rate  (% of fee schedule)  
+Physical Therapy Assistant  88% 
+Occupational Therapy Assistant  88% Applicable Commercial Market      PA    WV   DE   NY 
+Applicable Medicare Advantage Market      PA    WV   DE   NY 
+Applicable Claim Type      UB  1500  
+  A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy . 
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 3 
+ 
+ Reminder:  PTA’s and OTA’s may not provide evaluations or assessment services, make clinical judgement 
+or decisions, develop, manage or furnish skilled maintenance program services, or take responsibility for 
+the service.  
+DEFINITIONS:  
+Modifier  Definition  
+CO Outpatient occupational therapy services furnished in whole or in part by an occupational therapy 
+assistant.  
+CQ Outpatient physical therapy services furnished in whole or in part by a physical therapist assistant.  
+ 
+RELATED POLICIES:  
+ 
+Refer to the following Medical Policies for additional information : 
+• Commercial Policy Y -1: Physical Medicine  
+• Commercial Policy Y -2: Occupational Therapy  
+• Commercial Policy Y -9: Manipulation Services  
+• Medical Advantage Policy Y -1: Therapy and Rehabilitation Services (Physical Therapy, 
+Occupational Therapy)  
+ 
+Refer to the following Reimbursement  Policies for additional information:  
+• RP-051 Multiple Procedure Payment Reduction for Therapy Services  
+• RP-067 Specific Service Daily Maximum  
+ 
+ 
+ADDITIONAL BILLING INFORMATION AND GUIDELINES:  
+ 
+• Centers for Medicare and Medicaid Services. (2021, March 3). Billing Examples Using CO/CQ 
+Modifiers for Services Provided by PTAs& OTAs.   
+ 
+• Centers for Medicare and Medicaid Services. (2019, November 1).  New Modifiers to Identify 
+Physical Therapy (PT) and Occupational Therapy (OT) Services Provided by a Therapy Assistant. 
+(Transmittal 4440).   
+ 
+• CMS MLN Matters Article MM12397 issued November 22, 2021.  
+ 
+POLICY UPDATE HISTORY INFORMATION:  
+3 / 2022  Implementation  added OPPS verbiage  
+9 / 2022  Added New York Medicare Advantage applicable to policy  Page 3 of 3 
+ 
+ 4 / 2024  Changed reimbursement rate percentage  
+ 

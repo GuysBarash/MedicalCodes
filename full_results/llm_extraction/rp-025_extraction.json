@@ -1,0 +1,43 @@
+{
+    "policy_name": "Implantation of Subcutaneous Intravascular Catheter",
+    "policy_number": "RP-025",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Catheter Maintenance Code 96523 Not Allowed with Other Same-Day Services",
+            "description": "Procedure code 96523, for catheter maintenance, should not be reported in conjunction with other services on the same day; if billed with any other procedure code on the same date of service, code 96523 is denied.",
+            "sql_implementation": "WITH MAINTENANCE_CODE AS (\\n  SELECT code FROM (VALUES ('96523')) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Code 96523 (catheter maintenance) not allowed with other same-day services' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM MAINTENANCE_CODE)\\n  AND EXISTS (\\n    SELECT 1 \\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n  );",
+            "logic_confidence": 98,
+            "confidence_justification": "Policy is explicit; provides a single, clear code and logic with no ambiguity.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Port Puncture Not Eligible Separately with Medical Care",
+            "description": "Port puncture services are not separately reimbursable when performed with other medical care on the same day. If both are billed and itemized, deny port puncture and reimburse only the medical care. Independent port puncture should be billed as 37799.",
+            "sql_implementation": "WITH PORT_PUNCTURE_CODE AS (\\n  SELECT code FROM (VALUES ('37799')) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Port puncture not eligible as a separate service when performed with medical care on the same day' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM PORT_PUNCTURE_CODE)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code NOT IN (SELECT code FROM PORT_PUNCTURE_CODE)\\n  );",
+            "logic_confidence": 93,
+            "confidence_justification": "Policy explicitly states port puncture is bundled except when performed independently; 37799 is clearly given.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Removal Allowance Included in Placement of Central Venous Catheter",
+            "description": "Removal of a central venous catheter is included in the allowance for placement on the same claim and is not reimbursed separately when billed with placement.",
+            "sql_implementation": "WITH PLACEMENT_CODES AS (\\n  SELECT code FROM (VALUES ('36555'), ('36556'), ('36557'), ('36558'), ('36560'), ('36561')) AS t(code)\\n),\\nREMOVAL_CODES AS (\\n  SELECT code FROM (VALUES ('36589'), ('36590')) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Removal of central venous catheter is included in the allowance for its placement when both billed on same claim/date' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM REMOVAL_CODES)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code IN (SELECT code FROM PLACEMENT_CODES)\\n  );",
+            "logic_confidence": 85,
+            "confidence_justification": "Removal and placement concepts are explicitly addressed; placement/removal codes are interpreted from standard coding practice.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Modifier 25 or FT Required for Same-Day Medical Care and Port Puncture",
+            "description": "If a port puncture and medical care are performed on the same day, payment for both requires use of modifier 25 or FT on the E/M code to indicate a distinct and separately identifiable service.",
+            "sql_implementation": "WITH PORT_PUNCTURE_CODE AS (\\n  SELECT code FROM (VALUES ('37799')) AS t(code)\\n),\\nEM_CODES AS (\\n  SELECT code FROM (VALUES ('99202'), ('99203'), ('99204'), ('99205'), ('99211'), ('99212'), ('99213'), ('99214'), ('99215')) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'E/M service on same day as port puncture requires modifier 25 or FT for separate reimbursement' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM EM_CODES)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code IN (SELECT code FROM PORT_PUNCTURE_CODE)\\n  )\\n  AND (L1.modifiers IS NULL OR (L1.modifiers NOT LIKE '%25%' AND L1.modifiers NOT LIKE '%FT%'));",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy is explicit about 25 and FT modifier requirements; standard E/M codes inferred for practical use.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-025"
+}

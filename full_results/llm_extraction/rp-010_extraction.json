@@ -1,0 +1,61 @@
+{
+    "policy_name": "Incident To Services",
+    "policy_number": "RP-010",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Incident To Billing Only Allowed in POS 11",
+            "description": "Incident-To services for commercial and Medicare Advantage are only allowed in place of service (POS) 11 (office).",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Incident-To services are only covered for place of service 11 (office)' AS denial_reason\nFROM claim_line L1\nWHERE L1.pos != '11';",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy explicitly states Incident-To only applies to POS 11.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "SA Modifier Required for APP Incident To in Commercial Claims (Excl. NY)",
+            "description": "For commercial claims (excluding New York), all Incident-To services rendered by Advanced Practice Providers (APPs) require the SA modifier to be appended.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'SA modifier must be present for Incident-To services rendered by APPs in Commercial claims (excludes NY)' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE C1.market_type = 'COMM'\n  AND C1.state != 'NY'\n  AND L1.modifiers NOT LIKE '%SA%';",
+            "logic_confidence": 95,
+            "confidence_justification": "Explicit requirement for SA modifier on Commercial, non-NY, APP Incident-To services.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Incident To Not Payable in Hospital or Skilled Nursing Facility",
+            "description": "Incident-To services are not covered in hospital or skilled nursing facility settings.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Incident-To services are not covered in hospital or skilled nursing facility settings' AS denial_reason\nFROM claim_line L1\nWHERE L1.pos IN ('21', '22', '23', '31', '32', '51', '52');",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy text clearly excludes incident-to in all hospital and SNF locations.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Delaware Commercial Restriction for Incident To",
+            "description": "For Delaware commercial market, Incident-To policy applies only to claims for contracted primary care providers.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'SKIP_POLICY' AS adjudication_action,\n  'Incident-To does not apply for Delaware commercial market unless provider is contracted primary care provider' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE C1.market_type = 'COMM' AND C1.state = 'DE'\n  AND [provider is not a contracted primary care provider];",
+            "logic_confidence": 70,
+            "confidence_justification": "Requires additional contracted PCP reference data; rule logic supported by explicit state policy text.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "NY APPs Must Always List As Rendering Provider",
+            "description": "All APPs in New York must always list themselves as the rendering provider, not incident-to.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'NY APPs must list themselves as rendering provider; incident-to billing not allowed' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE C1.state = 'NY'\n  AND [rendering provider not APP];",
+            "logic_confidence": 80,
+            "confidence_justification": "NY exclusion is explicit in the policy, but rendering provider info may require additional lookup/data.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "NY Medicare Advantage - Only Certain Providers May Render Psychological Incident To Services",
+            "description": "In NY Medicare Advantage, only doctorate or masters level psychologists, clinical social workers, CNS, NP, and other specified providers may render psychological services as incident to for specific procedure codes.",
+            "sql_implementation": "WITH NY_INCIDENT_TO_PSY_CODES AS (\n  SELECT code FROM (VALUES \n    ('90785'), ('90832'), ('90833'), ('90834'), ('90836'), ('90837'), ('90838'), \n    ('90846'), ('90847'), ('90849'), ('90853'), ('90880'), ('90899')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Only specified NY providers may render psychological services incident to for codes: 90785, 90832, 90833, 90834, 90836, 90837, 90838, 90846, 90847, 90849, 90853, 90880, 90899' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE C1.state = 'NY'\n  AND C1.market_type = 'MA'\n  AND L1.procedure_code IN (SELECT code FROM NY_INCIDENT_TO_PSY_CODES)\n  AND [rendering provider NOT in allowed list];",
+            "logic_confidence": 90,
+            "confidence_justification": "Code list and provider lists explicitly defined for NY MA plan; rendering provider type may require external reference.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-010"
+}

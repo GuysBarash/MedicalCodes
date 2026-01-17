@@ -1,0 +1,70 @@
+{
+    "policy_name": "Telemedicine and Telehealth Services",
+    "policy_number": "RP-046",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Telehealth Service POS Code Requirements",
+            "description": "Telehealth services delivered outside the patient's home must be billed with POS '02'. Services delivered in the patient's home must be billed with POS '10'.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Telehealth services must use POS 02 when delivered outside the home, POS 10 when delivered in the home.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE ((C1.claim_type_form = '1500' AND L1.pos NOT IN ('02', '10'))\n  OR (C1.claim_type_form = 'UB' AND L1.pos NOT IN ('02', '10')));",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy explicitly requires certain POS values based on patient location for all markets.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Required Telehealth Modifiers for Telecommunication Codes",
+            "description": "Modifiers GT, 93, 95, FQ, GQ, or FR must be appended as appropriate for telehealth services. For audio-only mental health telehealth, FQ or 93 modifier must be present.",
+            "sql_implementation": "WITH TELEHEALTH_CODES AS (\n  SELECT code FROM (VALUES \n    ('99201'), ('99202'), ('99203'), ('99204'), ('99205'),\n    ('99211'), ('99212'), ('99213'), ('99214'), ('99215'),\n    ('G0463'), ('98966'), ('98967'), ('98968'), ('Q3014'),\n    ('99421'), ('99422'), ('99423')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Telehealth services require an appropriate telehealth modifier (GT, 93, 95, FQ, GQ, FR).' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM TELEHEALTH_CODES)\n  AND (\n    (L1.modifiers NOT LIKE '%GT%' AND\n     L1.modifiers NOT LIKE '%93%' AND\n     L1.modifiers NOT LIKE '%95%' AND\n     L1.modifiers NOT LIKE '%FQ%' AND\n     L1.modifiers NOT LIKE '%GQ%' AND\n     L1.modifiers NOT LIKE '%FR%')\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Modifier requirements and code lists explicitly specified in the policy.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Non-reimbursable Services for Virtual Visits",
+            "description": "The Plan does not reimburse e-Visits, unsecured/unstructured services (e.g., Skype, instant messaging), telephone-only conversations, facsimiles, or email communications billed as telehealth.",
+            "sql_implementation": "WITH NONREIMBURSABLE_CODES AS (\n  SELECT code FROM (VALUES \n    ('99421'), ('99422'), ('99423'),\n    ('99441'), ('99442'), ('99443')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Non-reimbursable telehealth services: e-Visits, unsecured/unstructured comms, phone, fax, or email.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM NONREIMBURSABLE_CODES);",
+            "logic_confidence": 95,
+            "confidence_justification": "Codes and non-covered service types are explicitly identified.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Originating Site Fee Not Paid to Distant Site",
+            "description": "Originating site facility fee (Q3014) is only reimbursed for the originating medical site; distant sites may not bill Q3014.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Access fee Q3014 is not reimbursed when reported by distant site provider.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code = 'Q3014'\n  AND (\n    (C1.state = 'DE' AND L1.pos = '02')\n    OR (C1.state = 'WV' AND L1.pos = '02')\n    OR (C1.state = 'PA' AND L1.pos = '02')\n  )\n  AND EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number \n      AND L2.line_number != L1.line_number\n      AND L2.procedure_code NOT IN ('Q3014')\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Rule and code explicitly addressed for site/payment restriction.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Single Originating Site Access Fee per Encounter",
+            "description": "Only one claim for originating site access fee (Q3014) will be reimbursed per encounter.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Only one Q3014 originating site fee reimbursed per encounter.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code = 'Q3014'\n  AND EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.procedure_code = 'Q3014'\n      AND L2.dos_from = L1.dos_from\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy explicitly states one originating site access fee per encounter.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "Diagnostic Device Telehealth POS Exclusion",
+            "description": "Holter and similar diagnostic monitoring (93224, 93225, 93226, 93227) must be billed in their historically appropriate POS, not POS 02 or 10.",
+            "sql_implementation": "WITH HOLTER_CODES AS (\n  SELECT code FROM (VALUES \n    ('93224'), ('93225'), ('93226'), ('93227')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Holter/diagnostic services must not be billed with POS 02 or 10.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM HOLTER_CODES)\n  AND L1.pos IN ('02', '10');",
+            "logic_confidence": 95,
+            "confidence_justification": "Diagnostic code and POS exclusion are clearly listed and restricted.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 7,
+            "rule_name": "Codes 98000-98015 Not Separately Reimbursed in Select States",
+            "description": "Codes 98000-98015 are not separately reimbursed in Pennsylvania, Delaware, or West Virginia.",
+            "sql_implementation": "WITH EXCLUDED_CODES AS (\n  SELECT code FROM (VALUES\n    ('98000'), ('98001'), ('98002'), ('98003'), ('98004'), ('98005'), ('98006'),\n    ('98007'), ('98008'), ('98009'), ('98010'), ('98011'), ('98012'), ('98013'),\n    ('98014'), ('98015')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Codes 98000-98015 are not separately reimbursed in PA, DE, or WV.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM EXCLUDED_CODES)\n  AND C1.state IN ('PA', 'DE', 'WV');",
+            "logic_confidence": 100,
+            "confidence_justification": "Code list and state exclusion are explicit.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-046"
+}

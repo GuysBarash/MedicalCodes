@@ -1,0 +1,61 @@
+{
+    "policy_name": "Hemodialysis and Peritoneal Dialysis",
+    "policy_number": "RP-027",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Consultations and Medical Visits Not Separately Reimbursable on Same Day as Outpatient Dialysis",
+            "description": "Consultations and medical visits provided on the same day as outpatient dialysis procedures by the same provider, provider group, or associate are not eligible for separate reimbursement. Payment is included in the dialysis allowance.",
+            "sql_implementation": "WITH DIALYSIS_CODES AS ( \n  SELECT code FROM (VALUES ('90935'), ('90937'), ('90940'), ('90945'), ('90947'), ('G0491'), ('G0492')) AS t(code)\n), CONSULT_CODES AS ( \n  SELECT code FROM (VALUES ('99202'), ('99203'), ('99204'), ('99205'), ('99211'), ('99212'), ('99213'), ('99214'), ('99215'), ('99242'), ('99243'), ('99244'), ('99245'), ('99281'), ('99282'), ('99283'), ('99284'), ('99285'), ('99288'), ('99342'), ('99344'), ('99345'), ('99347'), ('99348'), ('99349'), ('99350'), ('99381'), ('99382'), ('99383'), ('99384'), ('99385'), ('99386'), ('99401'), ('99402'), ('99403'), ('99404'), ('99411'), ('99412'), ('99429'), ('99485'), ('99486'), ('99499'), ('G0380'), ('G0381'), ('G0382'), ('G0383'), ('G0384')) AS t(code)\n)\nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Consultation or medical visit code ' || L1.procedure_code || ' is not separately reimbursable on same day as outpatient dialysis procedure' AS denial_reason \nFROM claim_line L1 \nJOIN claim C1 ON L1.claim_number = C1.claim_number \nWHERE L1.procedure_code IN (SELECT code FROM CONSULT_CODES)\n  AND EXISTS ( \n    SELECT 1 FROM claim_line L2 \n    WHERE L2.claim_number = L1.claim_number \n      AND L2.line_number != L1.line_number \n      AND L2.dos_from = L1.dos_from \n      AND L2.procedure_code IN (SELECT code FROM DIALYSIS_CODES) \n  )\n  AND C1.claim_type_form IN ('UB', '1500')\n  AND C1.market_type IN ('Commercial', 'Medicare Advantage')\n  AND C1.state IN ('PA','WV','DE','NY')\n  AND NOT (L1.modifiers LIKE '%25%' OR L1.modifiers LIKE '%FT%');",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy explicitly denies consult/medical visit codes on same day as dialysis for a fixed code list and specified claim attributes.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Inpatient Consults and Medical Visits Not Separately Reimbursable with Hospital Dialysis",
+            "description": "Inpatient consultations and visits on the same day as dialysis by the same provider, provider group, or associate are not separately reimbursable. Payment is included in the dialysis procedure allowance.",
+            "sql_implementation": "WITH INPATIENT_CODES AS ( \n  SELECT code FROM (VALUES ('99221'), ('99222'), ('99223'), ('99231'), ('99232'), ('99252'), ('99253'), ('99254'), ('99255')) AS t(code)\n), DIALYSIS_CODES AS ( \n  SELECT code FROM (VALUES ('90935'), ('90937'), ('90940'), ('90945'), ('90947')) AS t(code)\n)\nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Inpatient consult/visit code ' || L1.procedure_code || ' denied when billed with inpatient dialysis on same day' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM INPATIENT_CODES)\n  AND EXISTS ( \n    SELECT 1 FROM claim_line L2 \n    WHERE L2.claim_number = L1.claim_number \n      AND L2.line_number != L1.line_number \n      AND L2.dos_from = L1.dos_from \n      AND L2.procedure_code IN (SELECT code FROM DIALYSIS_CODES) \n  )\n  AND NOT (L1.modifiers LIKE '%25%' OR L1.modifiers LIKE '%FT%');",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy clearly lists inpatient codes and their relationship to dialysis services; no interpretation required.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Modifier 25 or FT Required for Non-Renal E/M Services",
+            "description": "Consultations and medical care for non-renal conditions on same day as dialysis must append modifier 25 or FT, otherwise E/M will be denied as bundled.",
+            "sql_implementation": "WITH CONSULT_CODES AS (\n  SELECT code FROM (VALUES ('99202'), ('99203'), ('99204'), ('99205'), ('99211'), ('99212'), ('99213'), ('99214'), ('99215'), ('99242'), ('99243'), ('99244'), ('99245'), ('99281'), ('99282'), ('99283'), ('99284'), ('99285'), ('99288'), ('99342'), ('99344'), ('99345'), ('99347'), ('99348'), ('99349'), ('99350'), ('99381'), ('99382'), ('99383'), ('99384'), ('99385'), ('99386'), ('99401'), ('99402'), ('99403'), ('99404'), ('99411'), ('99412'), ('99429'), ('99485'), ('99486'), ('99499'), ('G0380'), ('G0381'), ('G0382'), ('G0383'), ('G0384')) AS t(code)\n), DIALYSIS_CODES AS (\n  SELECT code FROM (VALUES ('90935'), ('90937'), ('90940'), ('90945'), ('90947'), ('G0491'), ('G0492')) AS t(code)\n)\nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Medical visit or consultation code ' || L1.procedure_code || ' on same day as dialysis must have modifier 25 or FT for non-renal condition. Otherwise, denied as bundled.' AS denial_reason\nFROM claim_line L1 \nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM CONSULT_CODES)\n  AND EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number \n      AND L2.line_number != L1.line_number\n      AND L2.dos_from = L1.dos_from\n      AND L2.procedure_code IN (SELECT code FROM DIALYSIS_CODES)\n  )\n  AND NOT (L1.modifiers LIKE '%25%' OR L1.modifiers LIKE '%FT%');",
+            "logic_confidence": 100,
+            "confidence_justification": "Direct statement in policy\u2014modifier 25 or FT required for separate payment of E/M on same day as dialysis.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "G0257 Denied for Unscheduled/Emergency Dialysis in NY",
+            "description": "Unscheduled/emergency dialysis in outpatient hospital (G0257) not reimbursed in NY.",
+            "sql_implementation": "SELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'G0257 not reimbursed for unscheduled or emergency dialysis in NY.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code = 'G0257'\n  AND C1.state = 'NY';",
+            "logic_confidence": 95,
+            "confidence_justification": "Explicit NY exclusion for G0257; language and code are unambiguous.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "CAPD Sessions by Physician Denied Regardless of POS",
+            "description": "Physician charges for CAPD sessions, regardless of place of service, should be denied.",
+            "sql_implementation": "WITH CAPD_CODES AS ( \n  SELECT code FROM (VALUES ('90945'), ('90947')) AS t(code)\n)\nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Physician charges for CAPD session code ' || L1.procedure_code || ' denied regardless of place of service.' AS denial_reason \nFROM claim_line L1 \nWHERE L1.procedure_code IN (SELECT code FROM CAPD_CODES);",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy clearly states CAPD physician charges are non-reimbursable; only codes require mild inference.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "Dialysis-Related Services Not Covered",
+            "description": "Services associated with self-dialysis, staff-assisted dialysis, monthly maintenance, home visit for hemodialysis, dialysis training, access flow study, and certain related activities are not covered.",
+            "sql_implementation": "WITH NONCOVERED_CODES AS (\n  SELECT code FROM (VALUES ('90940'), ('90951'), ('90952'), ('90953'), ('90954'), ('90955'), ('90956'), ('90957'), ('90958'), ('90959'), ('90960'), ('90961'), ('90962'), ('90963'), ('90964'), ('90965'), ('90966'), ('90967'), ('90968'), ('90969'), ('90970'), ('90989'), ('99512')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Service code ' || L1.procedure_code || ' is considered not covered under the dialysis policy.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM NONCOVERED_CODES);",
+            "logic_confidence": 100,
+            "confidence_justification": "Policy provides explicit list of not-covered codes with no ambiguity.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-027"
+}

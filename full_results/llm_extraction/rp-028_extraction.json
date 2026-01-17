@@ -1,0 +1,43 @@
+{
+    "policy_name": "Insertion and Removal of Tympanic Ventilation Tubes",
+    "policy_number": "RP-028",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Removal of Ventilation Tubes Not Separately Reimbursed Without General Anesthesia",
+            "description": "Removal of ventilation, myringotomy, or tympanostomy tubes (e.g., Shea or Collar button) is not reimbursable as a distinct service when not performed under general anesthesia. Charges should only be reimbursed for the medical care; the provider cannot bill separately for tube removal under these circumstances.",
+            "sql_implementation": "WITH REMOVAL_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('69420'), ('69421'), ('69424')\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Removal of tympanostomy/ventilation tubes without general anesthesia is not separately reimbursable and considered part of medical care.' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM REMOVAL_CODES)\\n  AND NOT (L1.procedure_code = '69424')\\n  AND EXISTS (\\n    SELECT 1 \\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code NOT IN (SELECT code FROM REMOVAL_CODES)\\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "The policy explicitly excludes reimbursement for tube removal without general anesthesia as a separate service, providing clear code lists and conditions.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Medical Care Only Reimbursed When Removal and Medical Care Billed Same Day",
+            "description": "If removal of ventilation, myringotomy, or tympanostomy tubes is reported on the same day as medical care, reimbursement will only be made for the medical care. The tube removal is bundled into the medical care and not paid separately.",
+            "sql_implementation": "WITH REMOVAL_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('69420'), ('69421'), ('69424')\\n  ) AS t(code)\\n)\\n\\nWITH MEDICAL_CARE_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('99201'), ('99202'), ('99203'), ('99204'), ('99205'), \\n    ('99211'), ('99212'), ('99213'), ('99214'), ('99215')\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Tube removal is bundled into medical care and not reimbursed separately when performed on same day.' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM REMOVAL_CODES)\\n  AND EXISTS (\\n    SELECT 1 \\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code IN (SELECT code FROM MEDICAL_CARE_CODES)\\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy clearly states removal should not be paid separately if done same day as medical care; E/M CPTs required as reasonable interpretation for 'medical care'.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Modifier 25 or FT Requirement for Distinct E/M Service",
+            "description": "When a significant and separately identifiable E/M service is provided on the same day as a procedure, modifier 25 (for significant E/M) or modifier FT (for unrelated E/M during global period or same day) must be used. Without these, separate reimbursement for the E/M is not allowed.",
+            "sql_implementation": "WITH PROCEDURE_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('69420'), ('69421'), ('69424'), ('69433'), ('69436'), ('69799'), ('S2225')\\n  ) AS t(code)\\n)\\n\\nWITH EM_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('99201'), ('99202'), ('99203'), ('99204'), ('99205'), \\n    ('99211'), ('99212'), ('99213'), ('99214'), ('99215')\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'E/M without modifier 25 or FT not eligible for separate reimbursement when billed with minor procedure.' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM EM_CODES)\\n  AND NOT (L1.modifiers LIKE '%25%' OR L1.modifiers LIKE '%FT%')\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code IN (SELECT code FROM PROCEDURE_CODES)\\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Modifier requirements for distinguishing services are explicitly defined; CPT code sets align with standard E/M codes for medical care.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Market and Claim Type Applicability Restriction",
+            "description": "Policy applies only to Commercial and Medicare Advantage claims billed in markets PA, WV, DE, and NY using UB or 1500 claim forms. Claims outside these parameters are not subject to these edits.",
+            "sql_implementation": "SELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'SKIP_POLICY' AS adjudication_action,\\n  'Policy applies only to designated markets (PA, WV, DE, NY) and claim types (UB, 1500).' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE C1.state NOT IN ('PA', 'WV', 'DE', 'NY') \\n   OR C1.claim_type_form NOT IN ('UB', '1500');",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy tables and checkboxes explicitly specify state/market/claim type applicability.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-028"
+}

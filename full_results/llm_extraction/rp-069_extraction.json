@@ -1,0 +1,97 @@
+{
+    "policy_name": "DME Maintenance, Repair and Replacement",
+    "policy_number": "RP-069",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Loaner Equipment Only Covered For Member-Owned DME (K0462)",
+            "description": "Reimbursement for code K0462 (loaner equipment) is allowed only for member-owned DME. Billing K0462 for rented or supplier-owned equipment is not reimbursed.",
+            "sql_implementation": "WITH K0462_CODE AS ( \n  SELECT code FROM (VALUES ('K0462')) AS t(code)\n) \nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'K0462 not reimbursed when billed for rented or supplier-owned DME' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM K0462_CODE)\n  AND (C1.claim_type_form IS NULL OR C1.claim_type_form = 'UB');",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy explicitly states K0462 only covered for member-owned DME, not rentals or supplier-owned equipment.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Maintenance Not Covered: Routine Servicing Exclusion",
+            "description": "Routine periodic maintenance/services, such as testing, cleaning, regulating, and checking of DME, are not reimbursed and should be denied.",
+            "sql_implementation": "WITH MAINTENANCE_CODES AS (\n  SELECT code FROM (VALUES ('K0739'), ('K0740')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Routine periodic maintenance of DME is not reimbursed' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM MAINTENANCE_CODES)\n  AND L1.modifiers LIKE '%MS%';",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy provides explicit denial for routine periodic servicing billed as maintenance.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "DME Repairs Not Covered If Due To Abuse Or Neglect",
+            "description": "Repairs or replacements for DME that are required due to member or caregiver abuse, neglect, or malicious damage are not reimbursed.",
+            "sql_implementation": "WITH REPAIR_CODES AS (\n  SELECT code FROM (VALUES ('K0739'), ('K0740')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Repair or replacement due to abuse, neglect, or malicious damage is not reimbursed' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM REPAIR_CODES)\n  AND (\n    L1.diagnosis_codes LIKE '%T74%' OR L1.diagnosis_codes LIKE '%T76%' OR L1.diagnosis_codes LIKE '%Z91.41%' OR L1.diagnosis_codes LIKE '%Z91.42%'\n  );",
+            "logic_confidence": 75,
+            "confidence_justification": "Abuse/neglect status inferred from diagnosis codes; some interpretation required.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Rental Not To Exceed Purchase Except Life Sustaining DME",
+            "description": "Total reimbursement for a rental DME item may not exceed its purchase price, except for life-sustaining equipment (see RP-070 for exception).",
+            "sql_implementation": "-- Pricing calculation required; not implemented per instructions.\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'SKIP_POLICY' AS adjudication_action,\n  'Policy requires pricing comparison; not automated in SQL.' AS denial_reason\nFROM claim_line L1\nWHERE 1=0;",
+            "logic_confidence": 50,
+            "confidence_justification": "Policy is clear, but enforcement requires pricing data not in claim_line.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Maintenance Not Covered For Rented DME",
+            "description": "Maintenance of rented DME is not reimbursed; separate maintenance charges for rented DME are denied.",
+            "sql_implementation": "WITH MAINTENANCE_CODES AS (\n  SELECT code FROM (VALUES ('K0739'), ('K0740')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Maintenance of rented DME is not reimbursed' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM MAINTENANCE_CODES)\n  AND (\n    L1.modifiers LIKE '%BR%' -- Indicates rental\n  );",
+            "logic_confidence": 92,
+            "confidence_justification": "Policy states maintenance for rentals is included and not separately billable.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "Non-Coverage of K0740",
+            "description": "Code K0740 (repair/nonroutine service for oxygen equipment) is considered non-covered and always denied.",
+            "sql_implementation": "WITH NONCOVERED_CODE AS (\n  SELECT code FROM (VALUES ('K0740')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'K0740 is a non-covered code for all DME claims' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM NONCOVERED_CODE);",
+            "logic_confidence": 98,
+            "confidence_justification": "Explicit policy language lists K0740 as non-covered and denied for all submissions.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 7,
+            "rule_name": "Maintenance Must Be Performed By Authorized Technician",
+            "description": "DME maintenance is reimbursed only if performed by an authorized technician, per manufacturer recommendation; otherwise, it must be denied.",
+            "sql_implementation": "-- Requires credentialing info not in schema; not automated in SQL.\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'SKIP_POLICY' AS adjudication_action,\n  'Requires technician authorization review; not automated in SQL.' AS denial_reason\nFROM claim_line L1\nWHERE 1=0;",
+            "logic_confidence": 60,
+            "confidence_justification": "Enforcement requires external provider credentialing data not present in claim schema.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 8,
+            "rule_name": "Replacement For Irreparable Wear Not Covered Within Reasonable Useful Lifetime",
+            "description": "Replacement of DME due to irreparable wear is not reimbursable during the reasonable useful lifetime of the equipment (minimum 5 years).",
+            "sql_implementation": "-- Requires equipment purchase date not in schema; not automated in SQL.\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'SKIP_POLICY' AS adjudication_action,\n  'Requires durable equipment purchase date for useful lifetime calculation; not automated in SQL.' AS denial_reason\nFROM claim_line L1\nWHERE 1=0;",
+            "logic_confidence": 65,
+            "confidence_justification": "Rule is explicit, but enforcement requires equipment delivery/purchase date not present in claim data.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 9,
+            "rule_name": "K0462 For Rental Members Only",
+            "description": "Reimbursement for code K0462 is made only when DME is rented by the member.",
+            "sql_implementation": "WITH K0462_CODE AS (\n  SELECT code FROM (VALUES ('K0462')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'K0462 reimbursed only for rented DME; denied otherwise.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM K0462_CODE)\n  AND (L1.modifiers NOT LIKE '%BR%');",
+            "logic_confidence": 85,
+            "confidence_justification": "Requires inference of rental status via BR modifier; explicit in policy but based on claim data conventions.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 10,
+            "rule_name": "K0739 Only For Purchased DME",
+            "description": "Code K0739 is reimbursable only for DME that has been purchased by the member, not for rented DME.",
+            "sql_implementation": "WITH K0739_CODE AS (\n  SELECT code FROM (VALUES ('K0739')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'K0739 reimbursed only for purchased DME; denied if billed for rental.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM K0739_CODE)\n  AND (L1.modifiers LIKE '%BR%');",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy explicitly assigns K0739 to purchased DME; rental status determined via BR modifier.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-069"
+}

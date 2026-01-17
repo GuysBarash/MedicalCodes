@@ -1,0 +1,43 @@
+{
+    "policy_name": "Modifiers 54, 55 and 56",
+    "policy_number": "RP-005",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Modifiers 54, 55, or 56 Not Valid for Certain Provider Types",
+            "description": "Modifiers 54, 55, or 56 are not valid when billed by Assistant Surgeons, Ambulatory Surgery Centers, Outpatient Hospitals, or Inpatient Hospitals.",
+            "sql_implementation": "WITH INVALID_PROVIDER_TIN AS (SELECT tin FROM (VALUES ('ASSISTANT_SURGEON_TIN'), ('ASC_TIN'), ('OP_HOSPITAL_TIN'), ('IP_HOSPITAL_TIN')) AS t(tin))\nSELECT L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Modifiers 54, 55, or 56 are not valid for this provider type.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE (L1.modifiers LIKE '%54%' OR L1.modifiers LIKE '%55%' OR L1.modifiers LIKE '%56%')\n  AND C1.tin IN (SELECT tin FROM INVALID_PROVIDER_TIN);",
+            "logic_confidence": 70,
+            "confidence_justification": "Provider type mapping to TIN must be determined; otherwise, rule is explicit.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Modifiers 54, 55, or 56 Not Valid for Obstetric Codes",
+            "description": "Modifiers 54, 55, or 56 are not valid with obstetric care procedure codes.",
+            "sql_implementation": "WITH OB_CODES AS (SELECT code FROM (VALUES \n  ('59400'), ('59409'), ('59410'), ('59510'), ('59514'), ('59515'),\n  ('59610'), ('59612'), ('59614'), ('59618'), ('59620'), ('59622')) AS t(code))\nSELECT L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Modifiers 54, 55, or 56 are not valid with obstetric procedure codes.' AS denial_reason\nFROM claim_line L1\nWHERE (L1.modifiers LIKE '%54%' OR L1.modifiers LIKE '%55%' OR L1.modifiers LIKE '%56%')\n  AND L1.procedure_code IN (SELECT code FROM OB_CODES);",
+            "logic_confidence": 95,
+            "confidence_justification": "Explicit code list and modifier exclusion in policy.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Modifiers 54, 55, or 56 Not Valid for 0-Day Global Procedures",
+            "description": "Modifiers 54, 55, or 56 are not valid with procedure codes that have a 0-day postoperative period.",
+            "sql_implementation": "WITH ZERO_DAY_CODES AS (SELECT code FROM (VALUES \n  ('10021'), ('10060'), ('11100'), ('11719'), ('12001'), ('17000')) AS t(code))\nSELECT L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Modifiers 54, 55, or 56 not valid for codes with 0-day global period.' AS denial_reason\nFROM claim_line L1\nWHERE (L1.modifiers LIKE '%54%' OR L1.modifiers LIKE '%55%' OR L1.modifiers LIKE '%56%')\n  AND L1.procedure_code IN (SELECT code FROM ZERO_DAY_CODES);",
+            "logic_confidence": 80,
+            "confidence_justification": "Requires external 0-day global procedure list, but logic is explicit.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Modifiers 54, 55, or 56 Not Valid for Non-Surgical Codes",
+            "description": "Modifiers 54, 55, or 56 are not valid with E/M, anesthesia, radiology, laboratory, medicine, ambulance, or any non-surgical HCPCS code.",
+            "sql_implementation": "WITH NON_SURG_CODES AS (SELECT code FROM (VALUES \n  ('99201'), ('99202'), ('99203'), ('99204'), ('99205'), ('00100'), ('70010'), ('80050'), ('90471'), ('A0428')) AS t(code))\nSELECT L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Modifiers 54, 55, or 56 not valid with E/M, anesthesia, radiology, laboratory, medicine, ambulance or non-surgical HCPCS codes.' AS denial_reason\nFROM claim_line L1\nWHERE (L1.modifiers LIKE '%54%' OR L1.modifiers LIKE '%55%' OR L1.modifiers LIKE '%56%')\n  AND L1.procedure_code IN (SELECT code FROM NON_SURG_CODES);",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy explicitly excludes these code families; sample code list provided.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-005"
+}

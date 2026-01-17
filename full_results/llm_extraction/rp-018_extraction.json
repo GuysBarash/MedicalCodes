@@ -1,0 +1,25 @@
+{
+    "policy_name": "Myocardial Perfusion SPECT Imaging",
+    "policy_number": "RP-018",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Only One Cardiovascular Stress Study Eligible Per Day",
+            "description": "If two cardiovascular stress studies (93015, 93016, 93017, 93018, 94621) are performed on the same day for the same patient as part of exercise and resting nuclear studies, only one is eligible. The additional cardiovascular stress study charge is denied.",
+            "sql_implementation": "WITH STRESS_CODES AS (\\n  SELECT code FROM (VALUES\\n    ('93015'), ('93016'), ('93017'), ('93018'), ('94621')\\n  ) AS t(code)\\n)\\n\\nSELECT\\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Only one cardiovascular stress study is eligible per patient per day; additional services are denied.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM STRESS_CODES)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\\n    WHERE L2.procedure_code IN (SELECT code FROM STRESS_CODES)\\n      AND L1.claim_number != L2.claim_number\\n      AND C1.patient_id = C2.patient_id\\n      AND L1.dos_from = L2.dos_from\\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy explicitly requires limiting to one stress study per day when both are performed; specific procedure codes are provided.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Planar and SPECT Not Separately Payable Same Day",
+            "description": "Payment for both a planar (standard) nuclear myocardial imaging and a SPECT study for the same patient at the same time is not allowed. Only the SPECT study is eligible if both are reported.",
+            "sql_implementation": "WITH PLANAR_CODES AS (\\n  SELECT code FROM (VALUES ('78464'), ('78465'), ('78478'), ('78480')) AS t(code)\\n),\\nSPECT_CODES AS (\\n  SELECT code FROM (VALUES ('78451'), ('78452'), ('78453'), ('78454')) AS t(code)\\n)\\n\\nSELECT\\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Planar myocardial imaging not separately payable when SPECT study billed for same patient, same time.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM PLANAR_CODES)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\\n    WHERE L2.procedure_code IN (SELECT code FROM SPECT_CODES)\\n      AND C1.patient_id = C2.patient_id\\n      AND L1.dos_from = L2.dos_from\\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy states only the SPECT study is payable; typical code sets for planar and SPECT provided, but assumes standard code mappings.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-018"
+}

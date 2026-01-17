@@ -1,0 +1,77 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-025         
+Subject:  Implantation of Subcutaneous Intravascular Catheter  
+Effective Date:  January 29, 2018  End Date:   
+Issue Date:  June 2, 2025  Revised Date :         June 2025   
+Date Reviewed:  May 2025   
+Source:  Reimbursement Policy  
+ 
+ 
+REIMBURSEMENT GUIDELINES:  
+Surgical implantation of an intravascular catheter system is usually accomplished under local anesthesia. 
+The catheter is inserted at the appropriate location and subcutaneously routed to the portal implantation 
+site. The portal is implanted, connected with the catheter, and checked for patency and flow.  Finally, the 
+entire system is flushed with heparin to prevent thrombosis.  
+ 
+Implantation of a subcutaneous intravascular catheter is an eligible surgical procedure.  
+ 
+Subcutaneous intravascular catheter maintenance (e.g., flushing of a vascular access port) is eligible for 
+reimbursement  as a distinct and separate service.  
+ 
+Code 96523 re presents catheter maintenance. Do  not report code 96523  in conjunction with other  
+services provided on the same day. 
+ 
+Port puncture ( e.g. access) is considered p art of a doctor's medical care and  it is not eligible as a distinct 
+and separate service when performed with medical services. If port puncture is reported on the same day 
+as medical care, and the charges are itemized, reimbursement will only be made for the medical 
+care.   Payment for the medical care performed on the same date of service includes the allowance for the 
+port puncture.  When  port punct ure is performed independently, use procedure code 37799 . 
+ 
+Note:  The allowance for the removal of a central venous catheter ( i.e. Hickman, Broviac) is included in 
+the allowance for the placement of the catheter.   Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy . 
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 2 
+ 
+ Modifier 25 and FT Exception  
+Modifier 25  may be reported with medical care to identify it as a significant, separately identifiable service 
+from the port puncture.    
+Modifier FT  may be reported to identify an evaluation and management (E/M)  as an unrelated E/M visit 
+during a postoperative period, or on the same day as a procedure or another E/M visit.   
+When the 25 or FT  modifier is reported, the patient’s records must clearly document separately 
+identifiable medical care was rendered.  
+ 
+DEFINITIONS:  
+Modifier  Definition  
+25 Significant, separately identifiable E&M service by the same physician or other qualified health care 
+professional on the same day.  
+FT Unrelated evaluation and management (E/M) visit during a postoperative period, or on the same day as a 
+procedure or another E/M visit. (Report when an E/M visit is furnished within the global period but is unrelated, 
+or when one or more additional E/M visits furnished on the same are unrelated.  
+ 
+ 
+RELATED POLICIES:  
+ 
+Refer to the following Reimbursement  Policies for additional information:  
+• RP-009: Modifiers 25, 59, XE, XP, XS , XU, FT 
+• RP-035: Correct Coding Guidelines  
+ 
+POLICY UPDATE HISTORY INFORMATION:  
+1 / 2018  Implementation  
+11 / 2021  Added NY region applicable to the policy  
+1 / 2022  Added modifier FT  
+6 / 2022  Removed S -52 Medical Policy Reference  
+7 / 2023  Administrative policy review with no changes in policy direction  
+6 / 2025  Administrative policy review with no changes in policy direction  
+ 
+ 

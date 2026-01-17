@@ -1,0 +1,325 @@
+Highmark Reimbursement Policy Bulletin  
+Bulletin Number:  RP-053  
+Subject:  Advanced Gene and Cellular Therapies  
+Effective Date:  October 1, 2019  End Date:  
+Issue Date:  February 24, 2025  Revised Date :   February  2025 
+Date Reviewed:  November  2024 
+Source:  Reimbursement Policy  
+PURPOSE:  
+This policy is designed to provide direction on how the Cellular  and Gene  Therap ies specified on this policy 
+are reimbursed by the Plan when eligible  and when the contract between Provider and the Plan does not 
+have a stated reimbursement method for Cellular and Gene Therapies.  
+This policy does not guarantee coverage or clinical approval for Commercial or Medicare Advantage. The 
+Plan’s determination of coverage will be based on Centers for Medicare and Medicaid ( CMS ) coverage 
+guidelines for Commercial and Medicare Advantage claims.  
+REIMBURSEMENT GUIDELINES:  
+The scenarios outlined below are common examples that should be followed for all cell and gene therapies 
+outlined in this policy , where applicable .  
+Professional (1500)  
+Professional reimbursement pricing methodology will be  documented for applicability at a future date only 
+at this time. Professional claims will be  reimbursed at 100% of the CMS established professional rate.  
+If no Medicare professional rate exists, then the drug(s) – referenced below – will pay at the wholesale 
+acquisition cost (WAC) , or invoice cost .  
+Facility (UB)  
+Outpatient  Applicable Commercial Market      PA    WV   DE   NY 
+Applicable Medicare Advantage Market      PA    WV   DE   NY 
+Applicable Claim Type      UB  1500  
+  A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy . 
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 6 
+All claims must include revenue codes created by National Uniform Billing Committee (NUBC) effective 
+January 1, 2018,  to capture  Chimeric Antigen Receptor T -cell (CAR -T) services and products.  The 087X 
+revenue code series must be included for services related to the therapy . Specifically , revenue codes 0874 
+and 0875 must be reported for the actual infusion or injection of the drug. The Plan  is requiring revenue 
+code 0891 be used to report the actual drug.  
+Value Code 90 with the invoice/acquisition cost needs to also be reported on any claim reporting  revenue 
+code 891.  Revenue code 0892 - “Special Processed Drugs” - FDA Approved Gene Therapy.  This mirrors 
+the existing code 0891 for cell therapy products. This Revenue code is more appropriate to bill for gene 
+therapies.  
+Note:  When drugs with Not Otherwise Classified ( NOC ) or temporary codes are assigned a specific 
+code, they will remain applicable to this Policy. 
+Note : Outpatient claims will be reimbursed at 100% of the CMS established  Ambulatory Payment 
+Classification  (APC) rate. If no APC rate exists, then the drug(s) – referenced below – will pay at 
+the Wholesale Acquisition Cost (WAC) , or invoice cost .  
+Scenario 1: CAR -T Dosing and Preparation Services and Viable T -cells Administered in Hospital 
+Outpatient Department (HOPD) Setting  
+When administer ing the CAR -T drug in the hospital outpatient setting, report  Current Procedural 
+Terminology  (CPT) code 0540T for the administration and  Healthcare Common Procedure Coding System  
+(HCPCS ) Q-code Q2041 or Q2042 for the drug/biological. As discussed in the C alendar Year (C Y) 2019 
+Outpatient Prospective Payment System Ambulatory Surgery Center ( OPPS/ASC ) final rule (83 FR 58904), 
+the procedures described by CPT codes 0537T (collection/handling), 0538T (preparation for transport), and 
+0539T (receipt and preparation ) represent the various steps required to collect and prepare the genetically 
+modified T -cells, and these steps are not paid separately under the OPPS.  
+Report the charges for these various steps to collect and prepare the CAR T -cells separately and Highmark  
+will reject them on the outpatient claim, or they may be included in the charge reported for the biological.  
+Note : When including the charges for collection and preparation of the CAR T -cells in the charge for the 
+CAR -T product, outpatient providers should code the CAR -T product service on the date that the 
+CAR -T administration took place and not on the date when the cells were collected.  
+Scenario 2: CAR -T Dosing and Preparation Services Administered in HOPD  Setting, but Viable T -
+cells Not Administered  
+In instances when the CAR -T drug is not ultimately administered to the beneficiary, but the CAR -T 
+preparation services are initiated or performed in the HOPD setting , the hospital may not report the drug Q -
+code (which only applies when the T -cells are administered in the HOPD setting). HOPDs may report CPT 
+codes 0537T, 0538T, and 0539T (as appropriate) and the charges associated with each code under the 
+appropriate re venue code on the HOPD claim. Highmark  will reject these codes.  Page 3 of 6 
+ 
+  
+Scenario 3: CAR -T Dosing and Preparation Services Administered in HOPD  Setting, but Viable T -
+cells Administered in the Hospital Inpatient Setting  
+When CAR T -cell preparation services are initiated and furnished in the hospital outpatient setting, but the 
+CAR T-cells are administered in the inpatient setting, the hospital may not report the drug Q -code (which 
+only applies when the T -cells are administered in the HOPD setting). Report the charge associated with the 
+various steps to collect and prepare the CAR T -cells on the inpatient claim (Type of Bill 11 X) separately 
+using revenue codes 0871, 0872, or 0873. Alternatively, the hospital may include the charges for these 
+various steps in the charge reported for the biological using revenue code 0891 – Special Proc essed Drugs 
+– FDA (U.S. Food and Drug Administration) Approved Cell Therapy – charges for modified cell therapy.  
+Note :    When the cells are collected in the hospital outpatient setting and the CAR -T is administered in the       
+hospital inpatient setting, inpatient providers should report the date that the CAR -T administration 
+took place and not the date the cells were collected.  
+Inpatient  
+If the claim is billed as inpatient, the drug charge will not be included in the DRG cost outlier calculation. 
+The drug will be reimbursed separately per the outpatient reimbursement guidelines outlined in this policy.  
+For facilities billing  inpatient services , the drug payment will be included in their negotiated case rate.  
+ 
+Note:  When drugs with NOC or temporary codes are assigned a specific  code, they will remain 
+applicable to this policy.  
+ 
+APPLICABLE CELLULAR & GENE THERAPY PRODUCTS AND RELATED PLAN POLICIES:  
+HCPCs  Product Name  Related Highmark Medical Policies  
+ Cellular Therapies: CAR -T & TCR Therapies  Commercial  Medicare  Advantage  
+Q2041  
+Q2042  
+Q2053  
+Q2054  
+Q2055  
+Q2056  
+NOC  • Yescarta (axicabtagene ciloleucel)  
+• Kymriah (tisagenlecleucel)  
+• Tecartus (brexucabtagene autoleucel)  
+• Breyanzi (lisocabtagene maraleucel)  
+• Abecma (idecabtagene vicleucel)  
+• Carvykti (ciltacabtagene autoleucel)  
+• Tecelra (afamitresgene autoleucel)  • I-180: Chimeric Antigen 
+Receptor T -Cell & T -cell 
+receptor (TCR) Therapies  • N-258: Chimeric Antigen 
+Receptor T -Cell Therapy – 
+NCD 110.24  
+ Other Cellular Therapies  Commercial  Medicare  Advantage  
+Q2043  • Provenge (sipuleucel -T)** • I-26: Autologous Cellular 
+Immunotherapy for Prostate 
+Cancer  
+• S-11: Pheresis Therapy  • I-106: sipuleucel -T (Provenge)  
+• N-256: Autologous Cellular 
+Immunotherapy Treatment – 
+NCD 110.22  
+NOC  
+ 
+NOC  
+ 
+ 
+NOC  • Omisirge (omidubicel -onlv)  
+ 
+• Lantidra (donislecel)  
+ 
+ 
+• Amtagvi (Lifileucel)  
+ • S-226: Placental/Umbilical 
+Cord Blood as a Source of 
+Stem Cells  
+• S-144: Islet Cell 
+Transplantation  
+• I-283: Lifileucel (Amtagvi)  
+ • N/A 
+ 
+• N/A 
+ 
+ 
+• I-295: Lifileucel (Amtagvi)  
+ Gene Therapies  Commercial  Medicare  Advantage  Page 4 of 6 
+ 
+ J3398  
+ 
+J3399  
+ 
+ 
+J1411  
+ 
+J1412  
+ 
+ 
+J1413  
+ 
+J3393   
+ 
+NOC  
+ 
+NOC  
+ 
+J3394  
+ 
+NOC  
+ 
+NOC  • Luxturna (voretigene neparvovec -rzyl) 
+ 
+• Zolgensma (onasemnogene abeparvovec -
+xioi) 
+ 
+• Hemgenix (etranacogene dezaparvovec)  
+ 
+• Roctavian ( valoctocogene roxaparvovec -
+rvox)  
+ 
+• Elevidys (delandistrogene moxeparvovec)  
+ 
+• Zynteglo (betibeglogene autotemcel)  
+ 
+• Skysona (elivaldogene autotemcel)  
+ 
+• Casgevy (exagamglogene autotemcel)  
+ 
+• Lyfgenia  (lovotibeglogene autotemcel)  
+ 
+• Lenmeldy ( atidarsagene autotemcel)  
+ 
+• Beqvez (fidanacogene elaparvovec -dzkt)  • I-183: Voretigene Neparvovec -
+rzyl (Luxturna)  
+• I-157: Treatment of Spinal 
+Muscular Atrophy  
+ 
+• I-259: Entranacogene 
+dezaparvovec (Hemgenix)  
+• I-271: Valoctocogene 
+Roxaparvovec -rvox 
+(Roctavian)  
+• I-269: Delandistrogene 
+moxeparvovec (Elevidys)  
+• I-253: Betibeglogene 
+autotemcel (Zynteglo)  
+• I-258: Elivaldogene autotemcel 
+(Skysona)  
+• I-281: Exagamglogene 
+autotemcel (Casgevy)  
+• I-282: Lovotibeglogene 
+autotemcel (Lyfgenia)  
+ 
+• I-284 
+ 
+• I-285 
+ • I-183: Voretigene Neparvovec -
+rzyl (Luxturna)  
+• I-239: Treatment of Spinal 
+Muscular Atrophy  
+ 
+• I-269: Entranacogene 
+dezaparvovec (Hemgenix)  
+• I-280: Valoctocogene 
+Roxaparvovec -rvox 
+(Roctavian)  
+• N/A 
+ 
+• N/A 
+ 
+• N/A  
+ 
+• I-290: Exagamglogene 
+autotemcel (Casgevy)  
+• I-291: Lovotibeglogene 
+autotemcel (Lyfgenia)  
+ 
+• N/A 
+ 
+• I-296 
+J9325  
+ 
+J9029  
+ 
+J3401  • Imlygic (talimogene laherparepvec)**  
+ 
+• Adstiladrin (nadofaragene firadenovec)**  
+ 
+• Vyjuvek  (beremeagene geperpavec -svdt)**  • I-147: Talimogene 
+Laherparepvec (Imlygic)  
+• I-264: Nadofaragene 
+firadenovec -vncg (Adstiladrin)  
+• G-49: Beremagene 
+geperpavec -svdt (Vyjuvek)  
+ • I-147: Talimogene 
+Laherparepvec (Imlygic)  
+• I-274: Nadofaragene 
+firadenovec -vncg (Adstiladrin)  
+• G-55: Beremagene 
+geperpavec -svdt (Vyjuvek)  
+ RNA Therapies  Commercial  Medicare  Advantage  
+J2326  • Spinraza (nusinersen)**  • I-157: Treatment of Spinal 
+Muscular Atrophy  • I-239: Treatment of Spinal 
+Muscular Atrophy  
+**May warrant multiple administrations based on recommended use, as outlined in the product prescribing information.  
+ 
+Place of service (inpatient/outpatient) may be variable based on patient -specific requirements, unique administration 
+requirements, need for close monitoring, and specifications in treatment protocols by each qualified treatment center.  
+ 
+NOC (not otherwise classified) codes for unclassified biologic drugs consists of J3590 and C9399 (for hospital outpatient use  
+only). When drugs with NOC or temporary codes are assigned a specific code, they will remain applicable to this Policy.  
+ 
+DEFINITIONS:  
+Term or 
+Acronym  Definition  
+Gene Therapy  The use of genetic material in the treatment or prevention of disease. The transferred 
+genetic material changes how cells produce disease modifying protein(s). The 
+therapeutic impact can include gene addition, correction, silencing, reprogramming, or 
+cell elimination.  Page 5 of 6 
+ 
+ Cell Therapy  The transfer of intact, live cells into a patient to help reduce  or cure  a disease. The cells 
+may be autologous (originating from the patient) or allogeneic (originating from donor).  
+The type of cells administered depends on the treatment  and can be classified by their 
+potential to transform into different cell types .  
+Chimeric Antigen 
+Receptor (CAR )-T 
+Cell Therapy  A method  of modifying the patient’s own immune cells (T -cells) to express a receptor on 
+their surface that recognizes structures (antigens) on the surface of malignant cells. 
+Once the receptor binds to a tumor antigen, the T -cell is stimulated to attack the 
+malign ant cells.  
+RNA therapy  The use of shorter sequences of genetic material in RNA format to treat or prevent a 
+disease. The se therapies typically require  repeat dosing to maintain a therapeutic effect 
+since the DNA is not being enhanced or modified.  
+ 
+MODIFIER S: 
+Modifier LU: Fractionated payment of CAR -T-Therapy  
+The Plan does not reimburse fractionate amounts for CAR -T therapy services. Providers should not report 
+this modifier or bill fractionated CAR -T services on claims.  
+ 
+REFERENCES:  
+• National Uniform Billing Committee, UB -04 Data Specifications Manual 202 4 
+             National Uniform Billing Committee | NUBC  
+ 
+• MLN Matters, SE19009, Chimeric Antigen Receptor (CAR) T -Cell Therapy Revenue Code and 
+HCPCS Setup Revisions  
+https://www.cms.gov/Outreach -and-Education/Medicare -Learning -Network -MLN/MLNMattersArticles/downloads/SE19009.pdf  
+ 
+• MLN Matters, SE19024 , Billing Instructions for Beneficiaries Enrolled in Medicare Advantage (MA) 
+Plans for Services Covered by Decision Memo CAG -00451N  
+https://www.cms.gov/Outreach -and-Education/Medicare -Learning -Network -MLN/MLNMattersArticles/Downloads/SE19024.pdf  
+ 
+POLICY UPDATE HISTORY INFORMATION:  
+10 / 2019  Implementation  
+1 / 2020  Added Medicare Statement, removed medical policy I-180, ref MLN article, ref. N -XXX-001 
+5 / 2020  Updated Inpatient guidelines for CPT codes Q2042 and Q2041  
+11 / 2020  Added new Revenue code under the Outpatient Section. Also added a new drug Tecartus  
+1 / 2021  Removed Medicare Statement, Added Code C9073 for Tercartus  
+7 / 2021  Added C9076 and C9399. Added new policy header with expanded regional checkboxes  
+10 / 2021  Added Q2054 in place of C9076, Q2053 in place of C9073, C9081 in place of C9399  
+1 / 2022  Replaced C9081 with new code Q2055 for the same drug  
+4 / 2022  Removed  I-206 Onasemnogene Abeparvovec (Zolgensma)  
+5 / 2022  Removed Value Code 86 replaced with Value Code 90 under Outpatient Section  
+7 / 2022  Added code C9098  
+10 / 2022  Replaced C9098 with new code Q2056 for the same drug  
+1 / 2023  Added direction for modifier LU  Page 6 of 6 
+ 
+ 1 / 2024 Added n ovel therapie s, HCPCs codes, and corresponding medical policies  since the last update . 
+Administrative changes were also made for clarity and align ment  with current contracts.  
+8 / 2024  Added novel therapies, HCPCs codes, and updated corresponding medical policies. Administrative 
+changes were also made for clarity and alignment with current contracts.  
+2 / 202 5 Added new cell and gene therap ies Beqvez and Tecelra . Replaced NOC with updated HCPCs for 
+Zynteglo (J3393) and Lyfgenia (J3394). Updated references  for Lenmeldy and Beqvez.  
+ 

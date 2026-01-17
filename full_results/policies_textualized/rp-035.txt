@@ -1,0 +1,143 @@
+Highmark Reimbursement Policy Bulletin  
+Bulletin Number:  
+Subject:  
+Effective Date:  End Date:  
+Issue Date:  Revised Date :      March 2024  
+Date Reviewed:  
+Source:  RP-0 35  
+Corre ct Coding Guidelines 
+May 1 , 2018 
+March 18, 2024 
+February 2024 
+Reimbursemen t Policy 
+PURPOSE:  
+This policy outlines the systems and sources of coding information used to appropriately adjudicate claims.  
+REIMBURSEMENT GUIDELINES:  
+The Plan ’s coding rules are based on but are not limited to  the following guidelines and resources : 
+•National C orrect Coding Initiative (NCCI) including Medically Unlikely Edits (MUE)
+•American Medical Association (AMA)
+•Healthcare Common Procedure Coding System (HCPCS)
+•Current Procedure Terminology (CPT)
+•World Health Organization (WHO) ICD -10
+•The National Center for Health Statistics (NCHS) ICD -10-CM
+•Centers for Medicare and Medicaid Services (CMS) ICD -10-PCS
+•National and State Medical Societies and Associations
+•The Plan enhanced clinical editing processes
+•American Hospital Association (AHA)
+•American Medical Association (AMA) Current Procedural Terminology (CPT) Assistant
+Note : The Plan  reserves the right to customize these coding edits due to mandates and other business 
+reasons.   Applicable Commercial Market      PA    WV   DE   NY 
+Applicable Medicare Advantage Market      PA    WV   DE   NY 
+Applicable Claim Type      UB  1500  
+  A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy.  
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 4 
+ 
+ AMA and CMS Code Updates  
+ 
+The Plan  follows AMA and CMS guidance when new direction is provided concerning the retiring of codes, 
+alterations of existing codes, and issuance of new codes. Advance notice to providers may not always be 
+possible to accommodate these changes . Providers should follow AMA, or CMS, guidance as issued 
+regarding correct coding for services. The Plan will use best efforts to update its policies to reflect current 
+guidelines.   
+ 
+Medically Unlikely Edits  and National Correct Coding Initiative  
+ 
+MUE edits are applied to claims based on the values posted by CMS. The Plan reserves the right to apply  
+MUE edits outside of the CMS values when it is deemed clinically appropriate or use statistical methods to  
+determine MUEs when no industry standard MUEs are available.  
+ 
+NCCI edits are used to prevent improper payment when incorrect code combinations are reported.  The 
+NCCI contains one table of edits for physicians/practitioners and one table of edits for outpatient hospital 
+services.  The NCCI Policy Manual is available for as a reference tool for correct coding and to provide 
+rationale for edits.  Each chapter within the manual corresponds to a separate section of the CPT manual, it 
+is suggested to review chapter specific guidelines that pertain to specific procedure cod e ranges.  
+ 
+Add-on Code  
+ 
+Add-on procedures reported without a primary procedure will be denied as non -billable to the member by a 
+participating, preferred, or network provider.  
+ 
+Custom Edits  
+ 
+The Plan operationalizes the following custom editing procedures based off national coding standards:  
+ 
+Similar Codes  
+ 
+When two or more procedure codes represent services considered to be similar in nature to one another,  
+the procedure codes are identified as “similar codes” in The Plan’s processing system. “Similar codes” are  
+defined as any code(s) that should not be reported with or appended to another code on the same date of  
+service when:  
+ 
+      1. The codes are clinically duplicative; or 
+      2. When there is an AMA CPT parenthetic note indicating, “Do not report (code) in addition to (code).”  
+Example:  It is not appropriate to bill an obstetrical ultrasound and a non -obstetrical ultrasound on the 
+same date of service.    
+Note : This is not applicable to UB claims.  
+Procedure Terminology Combinations  
+ 
+The Plan’s claim processing system contains various edits used to appropriately adjudicate claims. One  
+example of these edits is procedure code combinations. Based on code terminology and/or guidelines from 
+the applicable governing entity, some codes represent a combination of two or more components. These Page 3 of 4 
+ 
+ components may also be represented by individual codes. If component codes are reported separately, 
+they may be combined into the combination or “total” procedure code.  
+Note : This is not applicable to UB claims.  
+ 
+Claim Submission of Services Guidelines  
+Reporting Place of Service  
+Physicians  are instructed to report the most specific Place of Service code when describing where the 
+patient was physically located when the services were rendered. The Place of Service Code reported by 
+the physician and other supplier should be assigned based on the same setting in which the patient 
+received the face -to-face service.  
+Note : This is not applicable to UB claims.  
+Reporting Services Rendered  
+Professional Billers :  Services rendered to a patient on the same day by the same performing provider 
+must  be reported on a single claim. This requirement will limit the amount of claim inquiries providers may 
+find necessary and post -pay adjudication corrections made by The Plan either through audit or other 
+means.  
+Facility Billers :  Services rendered to a patient on the same day in the same facility must  be reported on a 
+single claim.  This requirement will limit the amount of claim inquires providers may find necessary and 
+post-pay adjudication corrections made by the Plan either through audit or other means.  
+ 
+POLICY APPLICATION:  
+ 
+If appropriate coding guidelines and policies are not followed, the Plan may:  
+1. Reject or Deny the claim  
+2. Recover and/or recoup claim payment  
+ 
+REFERENCES : 
+• Payment Policy and Reimbursement Management; (2017) Hospital Outpatient Prospective 
+Payment System (OPPS) Based Payment Method.  
+https://www.highmark.com/health/pdfs/facility/hosp -opps -manual -2017 -q3.pdf  
+• MLN Matters; (2014) Update to 2014 Hospital Outpatient Clinical Diagnostic Laboratory Test 
+Payment and Billing.  
+https://www.cms.gov/Outreach -and-Education/Medicare -Learning -Network -
+MLN/MLNMattersArticles/Downloads/SE1412.pdf  
+• MLN Booklet Hospital Outpatient Prospective Payment System.  Page 4 of 4 
+ 
+ https://www.cms.gov/Outreach -and-Education/Medicare -Learning -Network -
+MLN/MLNProducts/downloads/HospitalOutpaysysfctsht.pdf  
+• Centers for Medicare & Medicaid Services; National Correct Coding Edits.  
+https://www.cms.gov/Medicare/Coding/NationalCorrectCodInitEd/index.html  
+• American Medical Association.  https://www.ama -assn.org/  
+ 
+• Center for Disease Control and Prevention.   https://www.cdc.gov/nchs/index.htm  
+ 
+• World Health Organization.   http://www.who.int/en/  
+ 
+• MLN Article Medicare National Correct Coding Initiative (NCCI) Tools.  
+MLN901346 -How-to-Use-the-Medicare -National -Correct -Coding -Initiative -(NCCI) -Tools (cms.gov)  
+ 
+POLICY UPDATE HISTORY INFORMATION:  
+5 / 2018  Implementation  
+8 / 2018  Added example on OB vs. non OB for similar codes  
+5 / 2019  Added AHA under Reimbursement Guidelines/Claims Submission of Services Guidelines  
+9 / 2020  Removed ICD -10 information and resource  
+11 / 2021  Added NY region applicable to the policy  
+1 / 2022  Added NCCI information  
+6 / 2022  Added AMA and CMS code updates information  
+8 / 2023  Administrative policy review with no changes in policy direction  
+3 / 2024  Added AMA CPT Assistant as a resource under Reimbursement Guidelines  
+ 

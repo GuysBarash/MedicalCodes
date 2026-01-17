@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appropriate Use Criteria for Advanced Diagnostic Imaging - Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.2em;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .rules-container {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .rules-header {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #60a5fa;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+
+        .rule {
+            background: rgba(51, 65, 85, 0.8);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .rule:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .rule-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .rule-header:hover {
+            background: rgba(71, 85, 105, 0.5);
+        }
+
+        .rule-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .rule-number {
+            background: #3b82f6;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .rule-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .rule-badges {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .classification-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .confidence-badge {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            color: #60a5fa;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.expanded {
+            transform: rotate(180deg);
+        }
+
+        .rule-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .rule-content.expanded {
+            max-height: 3000px;
+        }
+
+        .rule-body {
+            padding: 25px;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1em;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .section-content {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 15px;
+            border-radius: 6px;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .sql-code {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .sql-code pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .justification {
+            font-style: italic;
+            color: #94a3b8;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #3b82f6;
+            padding: 10px 20px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #60a5fa;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header-info {
+                grid-template-columns: 1fr;
+            }
+
+            .rule-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .rule-badges {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Appropriate Use Criteria for Advanced Diagnostic Imaging</h1>
+            <div class="header-info">
+                <div class="info-card">
+                    <div class="info-label">Policy Number</div>
+                    <div class="info-value">RP-075</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Document Name</div>
+                    <div class="info-value">rp-075</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Total Rules</div>
+                    <div class="info-value">2</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Avg Confidence</div>
+                    <div class="info-value">95.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rules-container">
+            <h2 class="rules-header">Policy Rules (2)</h2>
+
+            <div class="stats-bar">
+
+                <div class="stat-item">
+                    <div class="stat-label">Mutual Exclusion</div>
+                    <div class="stat-value">2</div>
+                </div>
+
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">1</div>
+                        <div class="rule-name">Modifier QQ Required for Advanced Diagnostic Imaging Claims</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">95%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Claims for advanced diagnostic imaging services must include modifier QQ to indicate that the ordering professional consulted a qualified clinical decision support mechanism (CDSM). Applies to specified MRI, CT, PET, nuclear medicine, and related codes, furnished in applicable settings (physician office, hospital outpatient, ASC, IDTF) and markets (PA, WV, DE, NY) for UB and 1500 claims.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH ADV_DIAG_IMG_CODES AS (
+  SELECT code FROM (VALUES
+    (&#x27;70336&#x27;), (&#x27;70540&#x27;), (&#x27;70542&#x27;), (&#x27;70543&#x27;), (&#x27;70544&#x27;), (&#x27;70545&#x27;), (&#x27;70546&#x27;), (&#x27;70547&#x27;), (&#x27;70548&#x27;), (&#x27;70549&#x27;),
+    (&#x27;70551&#x27;), (&#x27;70552&#x27;), (&#x27;70553&#x27;), (&#x27;70554&#x27;), (&#x27;70555&#x27;), (&#x27;71550&#x27;), (&#x27;71551&#x27;), (&#x27;71552&#x27;), (&#x27;71555&#x27;), (&#x27;72141&#x27;),
+    (&#x27;72142&#x27;), (&#x27;72146&#x27;), (&#x27;72147&#x27;), (&#x27;72148&#x27;), (&#x27;72149&#x27;), (&#x27;72156&#x27;), (&#x27;72157&#x27;), (&#x27;72158&#x27;), (&#x27;72159&#x27;), (&#x27;72195&#x27;),
+    (&#x27;72196&#x27;), (&#x27;72197&#x27;), (&#x27;72198&#x27;), (&#x27;73218&#x27;), (&#x27;73219&#x27;), (&#x27;73220&#x27;), (&#x27;73221&#x27;), (&#x27;73222&#x27;), (&#x27;73223&#x27;), (&#x27;73225&#x27;),
+    (&#x27;73718&#x27;), (&#x27;73719&#x27;), (&#x27;73720&#x27;), (&#x27;73721&#x27;), (&#x27;73722&#x27;), (&#x27;73723&#x27;), (&#x27;73725&#x27;), (&#x27;74181&#x27;), (&#x27;74182&#x27;), (&#x27;74183&#x27;),
+    (&#x27;74185&#x27;), (&#x27;75557&#x27;), (&#x27;75559&#x27;), (&#x27;75561&#x27;), (&#x27;75563&#x27;), (&#x27;75565&#x27;), (&#x27;76498&#x27;), (&#x27;77046&#x27;), (&#x27;77047&#x27;), (&#x27;77048&#x27;),
+    (&#x27;77049&#x27;), (&#x27;70450&#x27;), (&#x27;70460&#x27;), (&#x27;70470&#x27;), (&#x27;70480&#x27;), (&#x27;70481&#x27;), (&#x27;70482&#x27;), (&#x27;70486&#x27;), (&#x27;70487&#x27;), (&#x27;70488&#x27;),
+    (&#x27;70490&#x27;), (&#x27;70491&#x27;), (&#x27;70492&#x27;), (&#x27;70496&#x27;), (&#x27;70498&#x27;), (&#x27;71250&#x27;), (&#x27;71260&#x27;), (&#x27;71270&#x27;), (&#x27;71275&#x27;), (&#x27;72125&#x27;),
+    (&#x27;72126&#x27;), (&#x27;72127&#x27;), (&#x27;72128&#x27;), (&#x27;72129&#x27;), (&#x27;72130&#x27;), (&#x27;72131&#x27;), (&#x27;72132&#x27;), (&#x27;72133&#x27;), (&#x27;72191&#x27;), (&#x27;72192&#x27;),
+    (&#x27;72193&#x27;), (&#x27;72194&#x27;), (&#x27;73200&#x27;), (&#x27;73201&#x27;), (&#x27;73202&#x27;), (&#x27;73206&#x27;), (&#x27;73700&#x27;), (&#x27;73701&#x27;), (&#x27;73702&#x27;), (&#x27;73706&#x27;),
+    (&#x27;74150&#x27;), (&#x27;74160&#x27;), (&#x27;74170&#x27;), (&#x27;74174&#x27;), (&#x27;74175&#x27;), (&#x27;74176&#x27;), (&#x27;74177&#x27;), (&#x27;74178&#x27;), (&#x27;74261&#x27;), (&#x27;74262&#x27;),
+    (&#x27;74712&#x27;), (&#x27;74713&#x27;), (&#x27;75571&#x27;), (&#x27;75572&#x27;), (&#x27;75573&#x27;), (&#x27;75574&#x27;), (&#x27;75635&#x27;), (&#x27;76380&#x27;), (&#x27;76497&#x27;), (&#x27;76390&#x27;),
+    (&#x27;78012&#x27;), (&#x27;78013&#x27;), (&#x27;78014&#x27;), (&#x27;78015&#x27;), (&#x27;78016&#x27;), (&#x27;78018&#x27;), (&#x27;78020&#x27;), (&#x27;78070&#x27;), (&#x27;78071&#x27;), (&#x27;78072&#x27;),
+    (&#x27;78075&#x27;), (&#x27;78099&#x27;), (&#x27;78102&#x27;), (&#x27;78103&#x27;), (&#x27;78104&#x27;), (&#x27;78110&#x27;), (&#x27;78111&#x27;), (&#x27;78120&#x27;), (&#x27;78121&#x27;), (&#x27;78122&#x27;),
+    (&#x27;78130&#x27;), (&#x27;78135&#x27;), (&#x27;78140&#x27;), (&#x27;78185&#x27;), (&#x27;78191&#x27;), (&#x27;78195&#x27;), (&#x27;78199&#x27;), (&#x27;78201&#x27;), (&#x27;78202&#x27;), (&#x27;78215&#x27;),
+    (&#x27;78216&#x27;), (&#x27;78226&#x27;), (&#x27;78227&#x27;), (&#x27;78230&#x27;), (&#x27;78231&#x27;), (&#x27;78232&#x27;), (&#x27;78258&#x27;), (&#x27;78261&#x27;), (&#x27;78262&#x27;), (&#x27;78264&#x27;),
+    (&#x27;78265&#x27;), (&#x27;78266&#x27;), (&#x27;78267&#x27;), (&#x27;78268&#x27;), (&#x27;78278&#x27;), (&#x27;78282&#x27;), (&#x27;78290&#x27;), (&#x27;78291&#x27;), (&#x27;78299&#x27;), (&#x27;78300&#x27;),
+    (&#x27;78305&#x27;), (&#x27;78306&#x27;), (&#x27;78315&#x27;), (&#x27;78350&#x27;), (&#x27;78351&#x27;), (&#x27;78399&#x27;), (&#x27;78414&#x27;), (&#x27;78428&#x27;), (&#x27;78429&#x27;), (&#x27;78430&#x27;),
+    (&#x27;78431&#x27;), (&#x27;78432&#x27;), (&#x27;78433&#x27;), (&#x27;78434&#x27;), (&#x27;78445&#x27;), (&#x27;78451&#x27;), (&#x27;78452&#x27;), (&#x27;78453&#x27;), (&#x27;78454&#x27;), (&#x27;78456&#x27;),
+    (&#x27;78457&#x27;), (&#x27;78458&#x27;), (&#x27;78459&#x27;), (&#x27;78466&#x27;), (&#x27;78468&#x27;), (&#x27;78469&#x27;), (&#x27;78472&#x27;), (&#x27;78473&#x27;), (&#x27;78481&#x27;), (&#x27;78483&#x27;),
+    (&#x27;78491&#x27;), (&#x27;78492&#x27;), (&#x27;78494&#x27;), (&#x27;78496&#x27;), (&#x27;78499&#x27;), (&#x27;78579&#x27;), (&#x27;78580&#x27;), (&#x27;78582&#x27;), (&#x27;78597&#x27;), (&#x27;78598&#x27;),
+    (&#x27;78599&#x27;), (&#x27;78600&#x27;), (&#x27;78601&#x27;), (&#x27;78605&#x27;), (&#x27;78606&#x27;), (&#x27;78608&#x27;), (&#x27;78609&#x27;), (&#x27;78610&#x27;), (&#x27;78630&#x27;), (&#x27;78635&#x27;),
+    (&#x27;78645&#x27;), (&#x27;78650&#x27;), (&#x27;78660&#x27;), (&#x27;78699&#x27;), (&#x27;78700&#x27;), (&#x27;78701&#x27;), (&#x27;78707&#x27;), (&#x27;78708&#x27;), (&#x27;78709&#x27;), (&#x27;78725&#x27;),
+    (&#x27;78730&#x27;), (&#x27;78740&#x27;), (&#x27;78761&#x27;), (&#x27;78799&#x27;), (&#x27;78800&#x27;), (&#x27;78801&#x27;), (&#x27;78802&#x27;), (&#x27;78803&#x27;), (&#x27;78804&#x27;), (&#x27;78811&#x27;),
+    (&#x27;78812&#x27;), (&#x27;78813&#x27;), (&#x27;78814&#x27;), (&#x27;78815&#x27;), (&#x27;78816&#x27;), (&#x27;78830&#x27;), (&#x27;78831&#x27;), (&#x27;78832&#x27;), (&#x27;78835&#x27;), (&#x27;78999&#x27;),
+    (&#x27;C8900&#x27;), (&#x27;C8901&#x27;), (&#x27;C8902&#x27;), (&#x27;C8903&#x27;), (&#x27;C8905&#x27;), (&#x27;C8908&#x27;), (&#x27;C8909&#x27;), (&#x27;C8910&#x27;), (&#x27;C8911&#x27;), (&#x27;C8912&#x27;),
+    (&#x27;C8913&#x27;), (&#x27;C8914&#x27;), (&#x27;C8918&#x27;), (&#x27;C8919&#x27;), (&#x27;C8920&#x27;), (&#x27;C8931&#x27;), (&#x27;C8932&#x27;), (&#x27;C8933&#x27;), (&#x27;C8934&#x27;), (&#x27;C8935&#x27;),
+    (&#x27;C8936&#x27;)
+  ) AS t(code)
+)
+
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Modifier QQ is required for advanced diagnostic imaging services.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM ADV_DIAG_IMG_CODES)
+  AND (L1.modifiers IS NULL OR L1.modifiers NOT LIKE &#x27;%QQ%&#x27;)
+  AND C1.state IN (&#x27;PA&#x27;, &#x27;WV&#x27;, &#x27;DE&#x27;, &#x27;NY&#x27;)
+  AND (C1.claim_type_form = &#x27;UB&#x27; OR C1.claim_type_form = &#x27;1500&#x27;);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 95%</div>
+                            <div class="section-content justification">Policy explicitly states modifier QQ is required for these codes and claim types in specified markets.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">2</div>
+                        <div class="rule-name">G-Code Required With Modifiers ME, MF, MG</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">95%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">If modifier ME, MF, or MG is present on an advanced imaging claim line, a G1000-G1011 code must be present on a separate claim line for the same claim, indicating the CDSM consulted. G-codes are used only for reporting and must accompany these modifiers.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>WITH ADV_DIAG_IMG_CODES AS (
+  SELECT code FROM (VALUES
+    (&#x27;70336&#x27;), (&#x27;70540&#x27;), (&#x27;70542&#x27;), (&#x27;70543&#x27;), (&#x27;70544&#x27;), (&#x27;70545&#x27;), (&#x27;70546&#x27;), (&#x27;70547&#x27;), (&#x27;70548&#x27;), (&#x27;70549&#x27;),
+    (&#x27;70551&#x27;), (&#x27;70552&#x27;), (&#x27;70553&#x27;), (&#x27;70554&#x27;), (&#x27;70555&#x27;), (&#x27;71550&#x27;), (&#x27;71551&#x27;), (&#x27;71552&#x27;), (&#x27;71555&#x27;), (&#x27;72141&#x27;),
+    (&#x27;72142&#x27;), (&#x27;72146&#x27;), (&#x27;72147&#x27;), (&#x27;72148&#x27;), (&#x27;72149&#x27;), (&#x27;72156&#x27;), (&#x27;72157&#x27;), (&#x27;72158&#x27;), (&#x27;72159&#x27;), (&#x27;72195&#x27;),
+    (&#x27;72196&#x27;), (&#x27;72197&#x27;), (&#x27;72198&#x27;), (&#x27;73218&#x27;), (&#x27;73219&#x27;), (&#x27;73220&#x27;), (&#x27;73221&#x27;), (&#x27;73222&#x27;), (&#x27;73223&#x27;), (&#x27;73225&#x27;),
+    (&#x27;73718&#x27;), (&#x27;73719&#x27;), (&#x27;73720&#x27;), (&#x27;73721&#x27;), (&#x27;73722&#x27;), (&#x27;73723&#x27;), (&#x27;73725&#x27;), (&#x27;74181&#x27;), (&#x27;74182&#x27;), (&#x27;74183&#x27;),
+    (&#x27;74185&#x27;), (&#x27;75557&#x27;), (&#x27;75559&#x27;), (&#x27;75561&#x27;), (&#x27;75563&#x27;), (&#x27;75565&#x27;), (&#x27;76498&#x27;), (&#x27;77046&#x27;), (&#x27;77047&#x27;), (&#x27;77048&#x27;),
+    (&#x27;77049&#x27;), (&#x27;70450&#x27;), (&#x27;70460&#x27;), (&#x27;70470&#x27;), (&#x27;70480&#x27;), (&#x27;70481&#x27;), (&#x27;70482&#x27;), (&#x27;70486&#x27;), (&#x27;70487&#x27;), (&#x27;70488&#x27;),
+    (&#x27;70490&#x27;), (&#x27;70491&#x27;), (&#x27;70492&#x27;), (&#x27;70496&#x27;), (&#x27;70498&#x27;), (&#x27;71250&#x27;), (&#x27;71260&#x27;), (&#x27;71270&#x27;), (&#x27;71275&#x27;), (&#x27;72125&#x27;),
+    (&#x27;72126&#x27;), (&#x27;72127&#x27;), (&#x27;72128&#x27;), (&#x27;72129&#x27;), (&#x27;72130&#x27;), (&#x27;72131&#x27;), (&#x27;72132&#x27;), (&#x27;72133&#x27;), (&#x27;72191&#x27;), (&#x27;72192&#x27;),
+    (&#x27;72193&#x27;), (&#x27;72194&#x27;), (&#x27;73200&#x27;), (&#x27;73201&#x27;), (&#x27;73202&#x27;), (&#x27;73206&#x27;), (&#x27;73700&#x27;), (&#x27;73701&#x27;), (&#x27;73702&#x27;), (&#x27;73706&#x27;),
+    (&#x27;74150&#x27;), (&#x27;74160&#x27;), (&#x27;74170&#x27;), (&#x27;74174&#x27;), (&#x27;74175&#x27;), (&#x27;74176&#x27;), (&#x27;74177&#x27;), (&#x27;74178&#x27;), (&#x27;74261&#x27;), (&#x27;74262&#x27;),
+    (&#x27;74712&#x27;), (&#x27;74713&#x27;), (&#x27;75571&#x27;), (&#x27;75572&#x27;), (&#x27;75573&#x27;), (&#x27;75574&#x27;), (&#x27;75635&#x27;), (&#x27;76380&#x27;), (&#x27;76497&#x27;), (&#x27;76390&#x27;),
+    (&#x27;78012&#x27;), (&#x27;78013&#x27;), (&#x27;78014&#x27;), (&#x27;78015&#x27;), (&#x27;78016&#x27;), (&#x27;78018&#x27;), (&#x27;78020&#x27;), (&#x27;78070&#x27;), (&#x27;78071&#x27;), (&#x27;78072&#x27;),
+    (&#x27;78075&#x27;), (&#x27;78099&#x27;), (&#x27;78102&#x27;), (&#x27;78103&#x27;), (&#x27;78104&#x27;), (&#x27;78110&#x27;), (&#x27;78111&#x27;), (&#x27;78120&#x27;), (&#x27;78121&#x27;), (&#x27;78122&#x27;),
+    (&#x27;78130&#x27;), (&#x27;78135&#x27;), (&#x27;78140&#x27;), (&#x27;78185&#x27;), (&#x27;78191&#x27;), (&#x27;78195&#x27;), (&#x27;78199&#x27;), (&#x27;78201&#x27;), (&#x27;78202&#x27;), (&#x27;78215&#x27;),
+    (&#x27;78216&#x27;), (&#x27;78226&#x27;), (&#x27;78227&#x27;), (&#x27;78230&#x27;), (&#x27;78231&#x27;), (&#x27;78232&#x27;), (&#x27;78258&#x27;), (&#x27;78261&#x27;), (&#x27;78262&#x27;), (&#x27;78264&#x27;),
+    (&#x27;78265&#x27;), (&#x27;78266&#x27;), (&#x27;78267&#x27;), (&#x27;78268&#x27;), (&#x27;78278&#x27;), (&#x27;78282&#x27;), (&#x27;78290&#x27;), (&#x27;78291&#x27;), (&#x27;78299&#x27;), (&#x27;78300&#x27;),
+    (&#x27;78305&#x27;), (&#x27;78306&#x27;), (&#x27;78315&#x27;), (&#x27;78350&#x27;), (&#x27;78351&#x27;), (&#x27;78399&#x27;), (&#x27;78414&#x27;), (&#x27;78428&#x27;), (&#x27;78429&#x27;), (&#x27;78430&#x27;),
+    (&#x27;78431&#x27;), (&#x27;78432&#x27;), (&#x27;78433&#x27;), (&#x27;78434&#x27;), (&#x27;78445&#x27;), (&#x27;78451&#x27;), (&#x27;78452&#x27;), (&#x27;78453&#x27;), (&#x27;78454&#x27;), (&#x27;78456&#x27;),
+    (&#x27;78457&#x27;), (&#x27;78458&#x27;), (&#x27;78459&#x27;), (&#x27;78466&#x27;), (&#x27;78468&#x27;), (&#x27;78469&#x27;), (&#x27;78472&#x27;), (&#x27;78473&#x27;), (&#x27;78481&#x27;), (&#x27;78483&#x27;),
+    (&#x27;78491&#x27;), (&#x27;78492&#x27;), (&#x27;78494&#x27;), (&#x27;78496&#x27;), (&#x27;78499&#x27;), (&#x27;78579&#x27;), (&#x27;78580&#x27;), (&#x27;78582&#x27;), (&#x27;78597&#x27;), (&#x27;78598&#x27;),
+    (&#x27;78599&#x27;), (&#x27;78600&#x27;), (&#x27;78601&#x27;), (&#x27;78605&#x27;), (&#x27;78606&#x27;), (&#x27;78608&#x27;), (&#x27;78609&#x27;), (&#x27;78610&#x27;), (&#x27;78630&#x27;), (&#x27;78635&#x27;),
+    (&#x27;78645&#x27;), (&#x27;78650&#x27;), (&#x27;78660&#x27;), (&#x27;78699&#x27;), (&#x27;78700&#x27;), (&#x27;78701&#x27;), (&#x27;78707&#x27;), (&#x27;78708&#x27;), (&#x27;78709&#x27;), (&#x27;78725&#x27;),
+    (&#x27;78730&#x27;), (&#x27;78740&#x27;), (&#x27;78761&#x27;), (&#x27;78799&#x27;), (&#x27;78800&#x27;), (&#x27;78801&#x27;), (&#x27;78802&#x27;), (&#x27;78803&#x27;), (&#x27;78804&#x27;), (&#x27;78811&#x27;),
+    (&#x27;78812&#x27;), (&#x27;78813&#x27;), (&#x27;78814&#x27;), (&#x27;78815&#x27;), (&#x27;78816&#x27;), (&#x27;78830&#x27;), (&#x27;78831&#x27;), (&#x27;78832&#x27;), (&#x27;78835&#x27;), (&#x27;78999&#x27;),
+    (&#x27;C8900&#x27;), (&#x27;C8901&#x27;), (&#x27;C8902&#x27;), (&#x27;C8903&#x27;), (&#x27;C8905&#x27;), (&#x27;C8908&#x27;), (&#x27;C8909&#x27;), (&#x27;C8910&#x27;), (&#x27;C8911&#x27;), (&#x27;C8912&#x27;),
+    (&#x27;C8913&#x27;), (&#x27;C8914&#x27;), (&#x27;C8918&#x27;), (&#x27;C8919&#x27;), (&#x27;C8920&#x27;), (&#x27;C8931&#x27;), (&#x27;C8932&#x27;), (&#x27;C8933&#x27;), (&#x27;C8934&#x27;), (&#x27;C8935&#x27;),
+    (&#x27;C8936&#x27;)
+  ) AS t(code)
+),
+GCODE_LIST AS (
+  SELECT code FROM (VALUES
+    (&#x27;G1000&#x27;), (&#x27;G1001&#x27;), (&#x27;G1002&#x27;), (&#x27;G1003&#x27;), (&#x27;G1004&#x27;), (&#x27;G1005&#x27;), (&#x27;G1006&#x27;), (&#x27;G1007&#x27;), (&#x27;G1008&#x27;), (&#x27;G1009&#x27;),
+    (&#x27;G1010&#x27;), (&#x27;G1011&#x27;)
+  ) AS t(code)
+)
+
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;G-code indicating which CDSM was consulted is required with modifier ME, MF, or MG.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM ADV_DIAG_IMG_CODES)
+  AND (L1.modifiers LIKE &#x27;%ME%&#x27; OR L1.modifiers LIKE &#x27;%MF%&#x27; OR L1.modifiers LIKE &#x27;%MG%&#x27;)
+  AND NOT EXISTS (
+    SELECT 1
+    FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.procedure_code IN (SELECT code FROM GCODE_LIST)
+  );</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 95%</div>
+                            <div class="section-content justification">Policy specifically states G-codes must be reported on the same claim when modifiers ME, MF, or MG are used.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleRule(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+
+            content.classList.toggle('expanded');
+            icon.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>

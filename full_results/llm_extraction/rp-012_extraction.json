@@ -1,0 +1,43 @@
+{
+    "policy_name": "Rigid Immobilization",
+    "policy_number": "RP-012",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Rigid Immobilization Not Separately Payable After Fracture Care or Surgery",
+            "description": "Application of rigid immobilization (procedure codes 29000, 29010, 29015, 29035, 29040, 29044, 29046, 29049, 29055, 29058, 29065, 29075, 29085, 29105, 29125, 29126, 29305, 29325, 29345, 29355, 29358, 29365, 29405, 29425, 29435, 29445, 29505, 29515, 29700, 29705, 29710) is not separately reimbursable when applied in conjunction with fracture care or within the postoperative period following surgery.",
+            "sql_implementation": "WITH IMMOBILIZATION_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('29000'), ('29010'), ('29015'), ('29035'), ('29040'), ('29044'), ('29046'), ('29049'), ('29055'),\\n    ('29058'), ('29065'), ('29075'), ('29085'), ('29105'), ('29125'), ('29126'), ('29305'), ('29325'),\\n    ('29345'), ('29355'), ('29358'), ('29365'), ('29405'), ('29425'), ('29435'), ('29445'), ('29505'),\\n    ('29515'), ('29700'), ('29705'), ('29710')\\n  ) AS t(code)\\n),\\nFRACTURE_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('27750'), ('27752'), ('27756'), ('27758'), ('27759'), ('27760')\\n    -- Add all policy-specific fracture care and major surgery codes relevant to postoperative period\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Rigid immobilization not separately reimbursable when applied in conjunction with fracture care or surgery' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM IMMOBILIZATION_CODES)\\n  AND EXISTS (\\n    SELECT 1 \\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code IN (SELECT code FROM FRACTURE_CODES)\\n  );",
+            "logic_confidence": 85,
+            "confidence_justification": "Rule logic and code lists for immobilization are explicit, but fracture care/surgery codes may require supplemental reference for full code set.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Materials and Apparatus Not Separately Reimbursed",
+            "description": "Materials and apparatus used in rigid immobilization (plaster, gauze, splints, light cast, strapping) are included in the application code reimbursement and are not separately payable.",
+            "sql_implementation": "WITH MATERIALS_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('A4580'), ('A4590'), ('A4565'), ('A4570'), ('A4580'), ('A4590')\\n    -- Add additional materials codes if applicable\\n  ) AS t(code)\\n),\\nIMMOBILIZATION_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('29000'), ('29010'), ('29015'), ('29035'), ('29040'), ('29044'), ('29046'), ('29049'), ('29055'),\\n    ('29058'), ('29065'), ('29075'), ('29085'), ('29105'), ('29125'), ('29126'), ('29305'), ('29325'),\\n    ('29345'), ('29355'), ('29358'), ('29365'), ('29405'), ('29425'), ('29435'), ('29445'), ('29505'),\\n    ('29515'), ('29700'), ('29705'), ('29710')\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Materials and apparatus used in rigid immobilization are not separately reimbursed' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM MATERIALS_CODES)\\n  AND EXISTS (\\n    SELECT 1 \\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.procedure_code IN (SELECT code FROM IMMOBILIZATION_CODES)\\n      AND L2.dos_from = L1.dos_from\\n  );",
+            "logic_confidence": 80,
+            "confidence_justification": "Materials inclusion is clear, but specific HCPCS materials codes may require reference; core logic is direct.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Removal of Immobilization Only Payable by Different Doctor",
+            "description": "Removal of rigid immobilization (codes 29700, 29705, 29710) not payable if performed by the same doctor (or associate/partner) who originally applied it, unless not associated with fracture care or surgery.",
+            "sql_implementation": "WITH REMOVAL_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('29700'), ('29705'), ('29710')\\n  ) AS t(code)\\n),\\nIMMOB_APPLICATION_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('29000'), ('29010'), ('29015'), ('29035'), ('29040'), ('29044'), ('29046'), ('29049'), ('29055'),\\n    ('29058'), ('29065'), ('29075'), ('29085'), ('29105'), ('29125'), ('29126'), ('29305'), ('29325'),\\n    ('29345'), ('29355'), ('29358'), ('29365'), ('29405'), ('29425'), ('29435'), ('29445'), ('29505'),\\n    ('29515')\\n  ) AS t(code)\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Removal of rigid immobilization not separately reimbursed when performed by the same doctor who applied it' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM REMOVAL_CODES)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.procedure_code IN (SELECT code FROM IMMOB_APPLICATION_CODES)\\n      AND C2.patient_id = C1.patient_id\\n      AND C2.npi = C1.npi\\n  );",
+            "logic_confidence": 75,
+            "confidence_justification": "Rule is clear for same doctor/partner but does not allow explicit associate/partner identification in claims data. Logic matches intent for same NPI.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Localizer Jacket After Scoliosis Surgery Payable Separately",
+            "description": "Application of localizer jacket (29010\u201329015) following scoliosis surgery is eligible for separate reimbursement.",
+            "sql_implementation": "WITH LOCALIZER_JACKET_CODES AS (\\n  SELECT code FROM (VALUES ('29010'), ('29015')) AS t(code)\\n),\\nSCOLIOSIS_SURGERY_CODES AS (\\n  SELECT code FROM (VALUES ('22800'), ('22802'), ('22804')) AS t(code)\\n  -- Add policy-specific scoliosis surgery codes as appropriate\\n)\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'SKIP_POLICY' AS adjudication_action,\\n  'Localizer jacket application after scoliosis surgery should be considered for payment separately' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM LOCALIZER_JACKET_CODES)\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.procedure_code IN (SELECT code FROM SCOLIOSIS_SURGERY_CODES)\\n  );",
+            "logic_confidence": 80,
+            "confidence_justification": "Policy clearly allows exception for localizer jacket after scoliosis surgery, but specific scoliosis codes may require further review.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-012"
+}

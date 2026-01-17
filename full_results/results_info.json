@@ -1,0 +1,488 @@
+{
+    "rp-038": {
+        "base_name": "rp-038",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-038.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-038_extraction.json"
+    },
+    "rp-004": {
+        "base_name": "rp-004",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-004.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-004_extraction.json"
+    },
+    "rp-010": {
+        "base_name": "rp-010",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-010.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-010_extraction.json"
+    },
+    "rp-011": {
+        "base_name": "rp-011",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-011.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-011_extraction.json"
+    },
+    "rp-005": {
+        "base_name": "rp-005",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-005.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-005_extraction.json"
+    },
+    "rp-039": {
+        "base_name": "rp-039",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-039.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-039_extraction.json"
+    },
+    "rp-013": {
+        "base_name": "rp-013",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-013.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-013_extraction.json"
+    },
+    "rp-007": {
+        "base_name": "rp-007",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-007.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-007_extraction.json"
+    },
+    "rp-006": {
+        "base_name": "rp-006",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-006.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-006_extraction.json"
+    },
+    "rp-012": {
+        "base_name": "rp-012",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-012.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-012_extraction.json"
+    },
+    "rp-016": {
+        "base_name": "rp-016",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-016.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-016_extraction.json"
+    },
+    "rp-002": {
+        "base_name": "rp-002",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-002.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-002_extraction.json"
+    },
+    "rp-003": {
+        "base_name": "rp-003",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-003.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-003_extraction.json"
+    },
+    "rp-001": {
+        "base_name": "rp-001",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-001.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-001_extraction.json"
+    },
+    "rp-015": {
+        "base_name": "rp-015",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-015.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-015_extraction.json"
+    },
+    "rp-029": {
+        "base_name": "rp-029",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-029.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-029_extraction.json"
+    },
+    "rp-028": {
+        "base_name": "rp-028",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-028.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-028_extraction.json"
+    },
+    "rp-014": {
+        "base_name": "rp-014",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-014.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-014_extraction.json"
+    },
+    "rp-067": {
+        "base_name": "rp-067",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-067.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-067_extraction.json"
+    },
+    "rp-073": {
+        "base_name": "rp-073",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-073.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-073_extraction.json"
+    },
+    "rp-066": {
+        "base_name": "rp-066",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-066.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-066_extraction.json"
+    },
+    "rp-058": {
+        "base_name": "rp-058",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-058.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-058_extraction.json"
+    },
+    "rp-070": {
+        "base_name": "rp-070",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-070.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-070_extraction.json"
+    },
+    "rp-064": {
+        "base_name": "rp-064",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-064.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-064_extraction.json"
+    },
+    "RP-065": {
+        "base_name": "RP-065",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/RP-065.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/RP-065_extraction.json"
+    },
+    "rp-071": {
+        "base_name": "rp-071",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-071.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-071_extraction.json"
+    },
+    "rp-059": {
+        "base_name": "rp-059",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-059.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-059_extraction.json"
+    },
+    "rp-075": {
+        "base_name": "rp-075",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-075.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-075_extraction.json"
+    },
+    "rp-061": {
+        "base_name": "rp-061",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-061.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-061_extraction.json"
+    },
+    "rp-049": {
+        "base_name": "rp-049",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-049.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-049_extraction.json"
+    },
+    "rp-048": {
+        "base_name": "rp-048",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-048.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-048_extraction.json"
+    },
+    "rp-060": {
+        "base_name": "rp-060",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-060.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-060_extraction.json"
+    },
+    "rp-062": {
+        "base_name": "rp-062",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-062.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-062_extraction.json"
+    },
+    "rp-076": {
+        "base_name": "rp-076",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-076.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-076_extraction.json"
+    },
+    "rp-077": {
+        "base_name": "rp-077",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-077.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-077_extraction.json"
+    },
+    "rp-063": {
+        "base_name": "rp-063",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-063.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-063_extraction.json"
+    },
+    "mrp-003": {
+        "base_name": "mrp-003",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/mrp-003.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/mrp-003_extraction.json"
+    },
+    "rp-046": {
+        "base_name": "rp-046",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-046.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-046_extraction.json"
+    },
+    "rp-052": {
+        "base_name": "rp-052",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-052.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-052_extraction.json"
+    },
+    "rp-053": {
+        "base_name": "rp-053",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-053.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-053_extraction.json"
+    },
+    "rp-047": {
+        "base_name": "rp-047",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-047.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-047_extraction.json"
+    },
+    "mrp-002": {
+        "base_name": "mrp-002",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/mrp-002.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/mrp-002_extraction.json"
+    },
+    "rp-079": {
+        "base_name": "rp-079",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-079.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-079_extraction.json"
+    },
+    "rp-051": {
+        "base_name": "rp-051",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-051.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-051_extraction.json"
+    },
+    "rp-045": {
+        "base_name": "rp-045",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-045.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-045_extraction.json"
+    },
+    "rp-044": {
+        "base_name": "rp-044",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-044.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-044_extraction.json"
+    },
+    "mrp-001": {
+        "base_name": "mrp-001",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/mrp-001.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/mrp-001_extraction.json"
+    },
+    "rp-050": {
+        "base_name": "rp-050",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-050.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-050_extraction.json"
+    },
+    "rp-054": {
+        "base_name": "rp-054",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-054.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-054_extraction.json"
+    },
+    "rp-040": {
+        "base_name": "rp-040",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-040.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-040_extraction.json"
+    },
+    "rp-068": {
+        "base_name": "rp-068",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-068.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-068_extraction.json"
+    },
+    "rp-069": {
+        "base_name": "rp-069",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-069.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-069_extraction.json"
+    },
+    "rp-041": {
+        "base_name": "rp-041",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-041.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-041_extraction.json"
+    },
+    "rp-055": {
+        "base_name": "rp-055",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-055.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-055_extraction.json"
+    },
+    "rp-082": {
+        "base_name": "rp-082",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-082.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-082_extraction.json"
+    },
+    "rp-080": {
+        "base_name": "rp-080",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-080.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-080_extraction.json"
+    },
+    "rp-043": {
+        "base_name": "rp-043",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-043.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-043_extraction.json"
+    },
+    "rp-057": {
+        "base_name": "rp-057",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-057.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-057_extraction.json"
+    },
+    "rp-056": {
+        "base_name": "rp-056",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-056.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-056_extraction.json"
+    },
+    "rp-042": {
+        "base_name": "rp-042",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-042.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-042_extraction.json"
+    },
+    "mrp-007": {
+        "base_name": "mrp-007",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/mrp-007.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/mrp-007_extraction.json"
+    },
+    "rp-081": {
+        "base_name": "rp-081",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-081.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-081_extraction.json"
+    },
+    "rp-025": {
+        "base_name": "rp-025",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-025.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-025_extraction.json"
+    },
+    "rp-031": {
+        "base_name": "rp-031",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-031.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-031_extraction.json"
+    },
+    "rp-030": {
+        "base_name": "rp-030",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-030.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-030_extraction.json"
+    },
+    "rp-024": {
+        "base_name": "rp-024",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-024.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-024_extraction.json"
+    },
+    "rp-018": {
+        "base_name": "rp-018",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-018.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-018_extraction.json"
+    },
+    "rp-032": {
+        "base_name": "rp-032",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-032.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-032_extraction.json"
+    },
+    "rp-026": {
+        "base_name": "rp-026",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-026.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-026_extraction.json"
+    },
+    "rp-027": {
+        "base_name": "rp-027",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-027.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-027_extraction.json"
+    },
+    "rp-033": {
+        "base_name": "rp-033",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-033.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-033_extraction.json"
+    },
+    "rp-037": {
+        "base_name": "rp-037",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-037.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-037_extraction.json"
+    },
+    "rp-023": {
+        "base_name": "rp-023",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-023.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-023_extraction.json"
+    },
+    "rp-022": {
+        "base_name": "rp-022",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-022.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-022_extraction.json"
+    },
+    "rp-036": {
+        "base_name": "rp-036",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-036.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-036_extraction.json"
+    },
+    "rp-020": {
+        "base_name": "rp-020",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-020.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-020_extraction.json"
+    },
+    "rp-034": {
+        "base_name": "rp-034",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-034.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-034_extraction.json"
+    },
+    "rp-008": {
+        "base_name": "rp-008",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-008.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-008_extraction.json"
+    },
+    "rp-009": {
+        "base_name": "rp-009",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-009.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-009_extraction.json"
+    },
+    "rp-035": {
+        "base_name": "rp-035",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-035.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-035_extraction.json"
+    },
+    "rp-021": {
+        "base_name": "rp-021",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-021.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-021_extraction.json"
+    }
+}

@@ -1,0 +1,140 @@
+Highmark Reimbursement Policy Bulletin  
+Bulletin Number:  
+Subject:  
+Effective Date:  RP-00 9  
+Modifiers 25, 59, XE, XP, XS, XU, and FT 
+February 13, 2017 End Date: 
+Issue Date:  April 29, 202 4 Revised Date :    April 202 4 
+Date Reviewed:  April 202 4 
+Source:  Reimbursement Policy  
+PURPOSE:  
+This policy addresses coverage guidelines for services considered adjunctive to a basic service and system 
+logic that enforces code combinations when modifiers 25, 59, XE, XP, XS , XU or FT  are present on the 
+claim . These guidelines are  based on Centers for Medicare and Medicaid Services ( CMS ), the National 
+Council on Compensation Insurance  (NCCI ), and/or Plan direction.  
+REIMBURSEMENT GUIDELINES:  
+After Hours Codes  
+Coverage for special services is determined according to individual or group customer benefits. Special 
+services are those provided at times other than regularly scheduled hours. The following codes describe 
+the specific circumstance under which a basic service is performed and do not represent se parately 
+identifiable services:  
+• 99050  - Services provided in the office at times other than regularly scheduled office hours, or days when the office is
+normally closed (e.g., holidays, Saturday, or Sunday), in addition to basic service.
+• 99051  - Service(s) provided in the office during regularly scheduled evening, weekend, or holiday office hours, in
+addition to basic service.
+• 99053  - Service(s) provided between 10:00PM and 8:00AM at 24 -hour facility, in addition to basic service.
+• 99056  - Service(s) typically provided in the office, provided out of the office at request of patient, in addition to basic
+service.
+• 99058  - Service(s) provided on an emergency basis in the office, which disrupts other scheduled office services, in
+addition to basic service.Applicable Commercial Market      PA    WV   DE   NY 
+Applicable Medicare Advantage Market      PA    WV   DE   NY 
+Applicable Claim Type      UB  1500  
+  A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy.  
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 4 
+ 
+ • 99060  - Service(s) provided on an emergency basis, out of the office, which disrupts other scheduled office services, in 
+addition to basic service.  
+*Note : “After hours” is defined as any service(s) rendered outside of regularly scheduled office hours 
+(each practice must publish their hours and a patient must be seen outside of those standard times 
+as an exception to qualify as after hours).   The Health Plan does not designate a special status to 
+holidays.   If a holiday falls on a weekday when the office would already be open and seeing 
+patients, then the service would not qualify as outside of regularly scheduled office hours and be 
+eligible for after hours reimbursement.   If a holiday falls on a weekend, and the office does not 
+have weekend hours, the service would be eligible for after hours.  When eligible, the guidelines of 
+the provider’s plan contract will apply when reporting these charges.  
+When special services are reported with a basic service, the special service charges will be denied and 
+payment will be made only for the basic service.  
+In addition, when these special services codes are reported independently they are not eligible for 
+reimbursement as they do not represent separately identifiable services, but rather adjunctive services or 
+the circumstances during which a basic service wa s rendered.  
+The “After Hours” procedure codes will not be reimbursed, regardless of the presence of Modifier 25 on the 
+claim line.  Modifier 25 should not be appended to an Evaluation and Management (E/M) service when 
+billed with codes 99050, 99051, 99053, 99056, 9905 8 and 99060 as these codes do not describe 
+separately identifiable services. See more in formation below on modifier 25.  
+Modifiers 59, XE, XP, XS , XU and FT  
+CMS NCCI edits indicate when the presence of an override modifier is permitted to bypass code 
+combination logic, and to allow separate reimbursement for both the combination code and the component 
+code. When NCCI indicates code combinations that are never allowed separate reimbursement for both 
+procedures, our reimbursement will be limited to the allowance of the higher paying procedure of the code 
+combination.  In these instances, Modifiers 59, XE, XP, XS, XU and FT will not  be allowed to override the 
+code  combination.  This involves claims for the same patient, same date of service and the same provider 
+specialty.  
+Modifier FT  
+Modifier FT may be reported with medical care (e.g. critical care, E/M visits) to identify it as significant and 
+separately identifiable from the other service(s) provided on the same day or within the post -op period. 
+When modifier "FT" is reported, the pa tient’s medical records must clearly document that separately 
+identifiable medical care was rendered and reported at the appropriate level based on the complexity of 
+medical decision making.  
+Modifier 25 and FT  
+Physical Medicine & Manipulation Evaluations:  
+Manipulation includes a pre -manipulation assessment. Time -based physical medicine services also include 
+the time required to perform all aspects of the service, including pre -, intra -, and post -service work. 
+Therefore, a separate Evaluation and Management (E/M) service must be medically necessary and be Page 3 of 4 
+ 
+ reported at an appropriate coding level. A separate E/M service should not be routinely reported with 
+manipulation, therapy evaluation or time -based physical medicine services. This means that a separate 
+Evaluation and Management (E/M) service should only be considered for payment in the following 
+circumstances:  
+o Initial examination of  a new patient or condition; or 
+o Re-examination of a new patient within an episode of care to assess patient progress, current 
+clinical status, and determine the need for any further medically necessary therapeutic level care; 
+or  
+o Acute exacerbation of symptoms or a significant change in the patient's condition; or  
+o Distinctly different indications, which are separately identifiable and unrelated to the manipulation  
+For the circumstances described above, modifier 25 or FT may be reported with medical care (e.g. E/M 
+visits) to identify it as significant and separately identifiable from the other service(s) provided on the same 
+day. When modifier 25 or FT is reported, the patie nt’s medical records must clearly document that 
+separately identifiable medical care was rendered and  reported at the appropriate level based on the 
+complexity of medical decision making.  
+Modifier 25 and FT exception s 
+Per Medical Policy Y -9, manipulation and physical medicine services inherently include an assessment with 
+clinical criteria documented when a separate Evaluation and Management (E/M) service could be paid 
+under defined circumstances by reporting the 25 or FT modifier. Please note the following exceptions:   
+Moderate to high level of complexity evaluation & management codes 99214/99215 when reported with a 
+25 or FT modifier on the same day as chiropractic manipulative treatment (98940 -98943) for the same 
+patient, by the same provider, are not eligible for reim bursement. A participating or network provider cannot 
+bill the member.  
+Moderate to high level of complexity evaluation & management codes 99214/99215 when reported with a 
+25 or FT modifier on the  same day as physical therapy, occupational therapy, or athletic training evaluation 
+codes (97161 -97172) for the same patient, by the same provider, are not eligible for reimburse ment. A 
+participating or network provider cannot bill the member.  
+Note:  For purposes of a written appeal with medical records, medical decision making will be used as 
+one of the two criteria used to score the level of visit (99214/99215) reported.  
+DEFINITIONS:  
+Modifier  Definition  
+25 Significant, separately identifiable E&M service by the same physician or other qualified health care 
+professional on the same day.  
+59 Distinct procedural service.  
+FT Unrelated evaluation and management (E&M) visit during a postoperative period, or on the same day as a 
+procedure or another E&M visit. Report when an E&M visit is furnished within the global period but is 
+unrelated, or when one or more additional E&M visits furnished on the same d ay are unrelated . 
+XE Separate encounter, a service that is distinct because it occurred during a separate encounter.  Page 4 of 4 
+ 
+ XP Separate practitioner, a service that is distinct because it was performed by a different practitioner.  
+XS Separate structure, a service that is distinct because it was performed on a separate organ / structure.  
+XU Unusual non -overlapping service, the use of a service that is distinct because it does not overlap usual 
+components of the main service.  
+ 
+ 
+RELATED POLICIES:  
+ 
+Refer to the following Commercial Medical Policies for additional information : 
+• Y-1: Physical Medicine  
+• Y-2: Occupational Therapy (OT)  
+• Y-9: Manipulation Services  
+Refer to the following Reimbursement  Policies for additional information:  
+• RP-014: Multiple Surgical Procedures  
+• RP-035: Correct Coding Guidelines  
+ 
+POLICY UPDATE HISTORY INFORMATION : 
+2 / 2017  Implementation  
+9 / 2020  Note added for after -hours care  
+11 / 2021  Added NY region applicable to the policy  
+1 / 2022  Added modifier FT  
+4 / 2023  Administrative review, no changes in policy direction  
+4 / 2024  Administrative review, no changes in policy direction  
+ 
+ 
+ 

@@ -1,0 +1,25 @@
+{
+    "policy_name": "Assistant at Surgery Services",
+    "policy_number": "RP-001",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Modifier AS Required for Non-Physician Assistant at Surgery Billing",
+            "description": "When assistant at surgery services are performed by a physician assistant (PA), certified registered nurse practitioner (CRNP), nurse practitioner (NP), clinical nurse specialist (CNS), or certified nurse midwife (CNM), modifier AS must be appended to the claim line. Claims missing modifier AS for these providers are denied.",
+            "sql_implementation": "WITH NON_PHYSICIAN_ASSISTANT_NPIS AS (\n  SELECT npi FROM (VALUES \n    -- List of NPIs to be maintained externally or matched with provider type, not available in claims schema\n    ('NPI_SAMPLE')\n  ) AS t(npi)\n)\n\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Assistant surgery services by PA, CRNP, NP, CNS, or CNM must include modifier AS' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE (L1.procedure_code LIKE '80' OR L1.procedure_code LIKE '81' OR L1.procedure_code LIKE '82')\n  AND (L1.modifiers IS NULL OR L1.modifiers NOT LIKE '%AS%');",
+            "logic_confidence": 90,
+            "confidence_justification": "The policy explicitly states that modifier AS is required for assistant at surgery services performed by non-physician providers.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "NPI Requirement for PAs, NPs, and CNSs Billing Assistant at Surgery",
+            "description": "Physician assistants (PA), nurse practitioners (NP), or clinical nurse specialists (CNS) must report their assistant at surgery services using their assigned NPI. Lines missing NPI for these services are denied.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'PA, NP, or CNS assistant at surgery services must report valid NPI' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE (L1.procedure_code LIKE '80' OR L1.procedure_code LIKE '81' OR L1.procedure_code LIKE '82')\n  AND (C1.npi IS NULL OR C1.npi = '');",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy directly requires NPI on claimed lines for these providers and services.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-001"
+}

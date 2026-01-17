@@ -1,0 +1,157 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-007 
+Subject:  Multiple Procedure Payment Reduction for Certain Diagnostic Imaging Procedures  
+Effective Date:  January 1, 2017  End Date:   
+Issue Date:  July 1, 2025  Revised Date :        July 2025  
+Date Reviewed:  June 202 5  
+Source:  Reimbursement Policy  
+ 
+ 
+PURPOSE:   
+The Centers for Medicare and Medicaid Services (CMS) has established a reimbursement methodology for 
+certain multiple diagnostic imaging procedures performed for the same patient on the same day during the 
+same imaging session.  
+The Multiple Procedure Payment Reduction for the Technical Component of Certain Diagnostic Imaging 
+Procedures is defined as physicians, group practice and suppliers billing for diagnostic imaging supplies 
+and services. The technical component (TC) represen ts practice expense (PE) and includes clinical staff, 
+supplies, and equipment. The multiple procedure payment reduction (MPPR) is now expanded to also 
+apply to professional component (PC) services.  
+REIMBURSEMENT GUIDELINES:   
+Professional Component  
+When the professional component of certain diagnostic imaging services or procedures are performed for 
+the same patient during the same imaging session on the same date of service by the same physician or 
+physician/Group practice, payment will be made at 100% for the professional component of the imaging 
+procedure with the highest allowance. For the additional imaging services performed for the same patient 
+during the same imaging session on the same date of service, by the same physician or physician/Group 
+practice, payment for the professional component portion only will be reduced to 95% of the allowance for 
+the professional component.  This reduction applies to the professional component only and the 
+professional component of global services.  Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy . 
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 4 
+ 
+ Technical Component  
+When the technical component of certain diagnostic imaging services or procedures are performed for the 
+same patient during the same imaging session on the same date of service by the same physician or 
+physician/Group practice, payment will be made at 100% for the imaging procedure with the highest 
+allowance. For additional imaging services performed on contiguous anatomic areas during the same 
+imaging session for the same patient, on the same date of service by the same physician or 
+physician/Group practice, payment for the technical com ponent portion only will be reduced to 50% of the 
+allowance for the technical component. This reduction applies to technical component only and the 
+technical component of global services.  
+Global Services  
+When a provider bills globally for two or  more services subject to this policy , for the same patient during the 
+same imaging session on the same date of service by the same physician or physician/Group practice , the 
+charge for the Global Procedure Codes will be divided into the PC and TC (indicate d by modifiers 26 and 
+TC). The RVUs assigned to  each component (26 or TC) on the Medicare Physician Fee Schedule (MPFS) 
+will determine which code will be ranked as pr imary (paid at 100%) , and those t hat will be ran ked as 
+secondary or subsequent (paid with reductions applied in accordance with this policy ).  
+See Appendix A  for diagnostic imaging procedure codes that are applicable to the PC and TC reduction.  
+The Multiple Procedure Payment Reductions (MPPRs) on diagnostic cardiovascular and ophthalmology 
+procedures apply when multiple services are furnished to the same patient, on the same date of service by 
+the same physician or physician/Group practice. The M PPRs apply independently to cardiovascular and 
+ophthalmology services.  
+Cardiovascular Services  
+For cardiovascular services, full payment is made for the TC service with the highest payment under the 
+Medicare Physician Fee Schedule (MPFS). Payment is made at 75% for subsequent TC services furnished 
+by the same physician (or by multiple physicians in the same group practice, i.e., same Group National 
+Provider Identifier (NPI)) to the same patient on the same day.  This reduction applies to technical 
+component only and the technical component of global services.  
+Note:  The MPPRs do not apply to professional component (PC) services.  
+See Appendix B  for applicable cardiovascular imaging procedure codes.  
+Ophthalmology  Services  
+For ophthalmology services, full payment is made for the TC service with the highest payment under the 
+Medicare Physician Fee Schedule (MPFS). Payment is made at 80% for subsequent TC services furnished 
+by the same physician (or by multiple physicians in t he same group practice, i.e., same Group National 
+Provider Identifier (NPI)) to the same patient on the same day.  This reduction applies to technical 
+component only and the technical component of global services.  
+Note:  The MPPRs do not apply to professional component (PC) services.  Page 3 of 4 
+ 
+ See Appendix C  for applicable ophthalmology imaging procedure codes.  
+When multiple imaging services within the same family are performed on the same day for the same 
+patient, but at different imaging sessions, modifier -59 must be reported for the subsequent session(s).  
+ 
+APPENDIX A – Procedure Codes Applicable To Professional And Technical Component Reduction  
+70336  70336  70336  70336  70336  70336  70336  70336  70336  70336  
+70450  70542  71271  72141  72196  73701  74176  75572  76831  0689T  
+70460  70543  71275  72142  72197  73702  74177  75573  76856  0697T  
+70470  70544  71550  72146  72198  73706  74178  75574  76857  0721T  
+70480  70545  71551  72147  73200  73718  74181  75635  76870  0723T  
+70481  70546  71552  72148  73201  73719  74182  76016  76978  0807T  
+70482  70547  71555  72149  73202  73720  74183  76017  76981  0808T  
+70486  70548  72125  72156  73206  73721  74185  76018  76982  0865T  
+70487  70549  72126  72157  73218  73722  74261  76019  77046  0876T  
+70488  70551  72127  72158  73219  73723  74262  76391  77047  0898T  
+70490  70552  72128  72159  73220  73725  74712  76604  77048  0944T  
+70491  70553  72129  72191  73221  74150  75557  76700  77049  0946T  
+70492  70554  72130  72192  73222  74160  75559  76705  78306  0947T  
+70496  71250  72131  72193  73223  74170  75561  76770  78802  0972T  
+70498  71260  72132  72194  73225  74174  75563  76775  78803    
+ 
+APPENDIX B – Applicable Cardiovascular Procedure Codes  
+75600  75809  75889  78472  93225  93279  93304  93880  93971  0826T  
+75605  75820  75891  78473  93226  93280  93306  93882  93975  0897T  
+75625  75822  75893  78481  93229  93281  93307  93886  93976  0902T  
+75630  75825  78428  78483  93241  93282  93308  93888  93978  0903T  
+75705  75827  78445  78494  93242  93283  93312  93892  93979  0904T  
+75710  75831  78451  93000  93243  93284  93314  93893  93980  0926T  
+75716  75833  78452  93005  93245  93285  93318  93895  93981  0927T  
+75726  75840  78453  93015  93246  93286  93350  93922  93985  0938T  
+75731  75842  78454  93017  93247  93287  93351  93923  93986  0939T  
+75733  75860  78456  93024  93260  93288  93701  93924  93990  0962T  
+75736  75870  78457  93025  93261  93289  93702  93925  0683T    
+75741  75872  78458  93040  93268  93290  93724  93926  0684T    
+75743  75880  78466  93041  93270  93291  93784  93930  0685T    
+75746  75885  78468  93050  93271  93292  93786  93931  0716T    
+75756  75887  78469  93224  93278  93303  93788  93970  0804T    
+ 
+APPENDIX C – Applicable Ophthalmology Procedure Codes  
+76510  76514  92060  92132  92137  92235  92265  92274  92285  0507T  
+76511  76516  92081  92133  92145  92240  92270  92283  92286  0509T  Page 4 of 4 
+ 
+ 76512  76519  92082  92134  92228  92242  92273  92284  0506T    
+76513  92025  92083  92136  92229  92250          
+ 
+REFERENCES, ADDITIONAL BILLING INFORMATION AND GUIDELINES:  
+• Centers for Medicaid and Medicare Services; Medicare Claims Processing Manual. 
+https://www.cms.gov/Regulations -and-Guidance/Guidance/Manuals/Downloads/clm104c13.pdf  
+ 
+• Centers for Medicaid and Medicare Services; MLM Matters, MM7747/CR7747  
+https://www.cms.gov/Outreach -and-Education/Medicare -Learning -Network -
+MLN/MLNMattersArticles/downloads/MM7747.pdf  
+ 
+• Centers for Medicaid and Medicare Services; MLM Matters, SE0665.  https://www.cms.gov/Outreach -
+and-Education/Medicare -Learning -Network -MLN/MLNMattersArticles/downloads/SE0665.pdf  
+ 
+POLICY UPDATE HISTORY INFORMATION : 
+8 / 2017  Implementation  
+1 / 2018  Removed procedure code 75658  
+12 / 2018  Added 76391, 76978, 76981, 76982, 77046, 77047, 77048, 77049  0506T, 0507T, 0508T, 
+0509T, 92273  and 92274 . Removed 77058 , 77059  and 92275  
+5 / 2019  Updated reimbursement guidelines for global services  
+1 / 2021  Added 71271, 74712, 76978, 93050, 93241 -93247, 93260, 93261, 93702, 93895, 93985, 
+93986 and 92229. Removed 36901 -36906 and 93965.  
+7 / 2021  Removed code 0508T  
+10 / 2021  Added code 0648T  
+11 / 2021  Added NY region applicable to the policy  
+1 / 2022  Added Delaware Medicare Advantage applicable to the policy . Added 0683T, 0684T, 
+0685T, 0689T, 0697T  
+7 / 2022  Added 0716T, 0721T, 0723T , 0398T  
+7 / 2023  Added 0804T, 0807T, 0808T  
+10 / 2023  Removed G0297, added 78306, 78802, 78803  
+1 / 2024  Added 0826T and 0865T  
+7 / 2024  Added 0876T, 0897T and 0898T  
+1 / 2025  Added 76016 -76019, 0944T, 0946T, 0947T, 0902T -0904T, 0926T, 0927T, 0938T, 0939T, 
+and 92137. Removed 0398T and 93890  
+7 / 2025  Added 0962T and 0972T  
+ 

@@ -1,0 +1,83 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-026   
+Subject:  Portable Radiography and ECG Services  – Modifiers UN, UP, UQ, UR, US  
+Effective Date:  January 29, 2018  End Date:   
+Issue Date:  June 2, 2025  Revised Date:      June 2025   
+Date Reviewed:  May 2025   
+Source:  Reimbursement Policy  
+ 
+ 
+ 
+REIMBURSEMENT GUIDELINES:  
+ 
+Portable X -ray services are radiology services that may be safely performed using portable equipment, 
+(e.g., C -arm or swing arm). Portable Electrocardiogram ( ECG ) services are those services that may be 
+safely performed using portable equipment.  
+The Plan does not make a distinction  between a portable radiographic examination ( i.e., radiographic 
+examination performed with portable equipment) and conventional studies performed in a doctor's office 
+or a hospital radiology department.  
+The allowance established for a radiograph or for the interpretation of a radiograph applies whether the 
+examination is made by a portable machine , in an office,  or in a radiology department. Claims for portable 
+radiography are reimbursed under the appropriate procedure code for the specific radiographic procedure 
+performed.  
+The Plan  allows a single transportation payment for each trip the portable x -ray provider makes to a 
+particular location. When more than one patient is served at the same location, the allowable amount for 
+the transportation service will be reduced based on the tot al number of patients receiving the portable x -
+ray services during that trip, regardless of their insurance status.  
+ 
+Note : For billing purposes, use code R0070 (without a modifier) when a single patient receives portable 
+x-ray services. If multiple patients receive portable x -ray services during the same trip, report code 
+R0075, regardless of individual patient insurance statu s or payer.  Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy . 
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 2 
+ 
+ A transportation service code (R0070, R0075) may only be billed when the x -ray equipment used is actually  
+transported to the location where the x -ray was performed. If the x -ray equipment used is stored in the 
+location where the x -ray was done (e.g., a nur sing home) for use as needed and only the technicians travel 
+to the location, then an equipment transportation service (R0070, R0075) may not be billed.  
+When code R0075 is billed, the plan requires providers to append one of five (5) modifiers, UN, UP, UQ, 
+UR or US, on the claim line to indicate how many patients were served on that trip to the location. The  
+approved allowed amount will be prorated based on the modifier used , as shown below.  
+ 
+Modifier  Definition  Reimbursement Proration  
+UN Two patients served  Allowed amount divided by 2 (50%)  
+UP Three patients served  Allowed amount divided by 3 (33.3%)  
+UQ Four patients served  Allowed amount divided by 4 (25%)  
+UR Five patients served  Allowed amount divided by 5 (20%)  
+US Six patients or more served  Allowed amount divided by 6 (16.7%)  
+ 
+Note : The “units” field on a claim line for R0075 shall always be reported as one (1). The “units” field 
+must never be used to report the number of patients served during a single trip. Specifically, the 
+“units” field must reflect the number of services that the beneficiary received, not the number of 
+services received by other beneficiaries . 
+For Commercial only, except for codes R0070 and R0075, charges for transportation and set up of ECG 
+equipment and portable radiographic equipment and personnel to home or nursing home are not covered.  
+ 
+Applicable codes:  Q0092        R0076  
+ 
+ 
+RELATED POLICIES:  
+Refer to the following Reimbursement Policies for additional information:  
+• RP-009: Modifiers 25, 59, XE, XP, XS, XU, and FT  
+• RP-035: Correct Coding Guidelines  
+• RP-041: Services not Separately Reimbursed  
+ 
+POLICY UPDATE HISTORY INFORMATION:  
+1 / 2018  Implementation  
+11 / 2021  Added NY region applicable to the policy. Changed direction on code R0070 and R0075  
+5 / 2023  Added related policies  
+ 10 / 2023  Added Medicare Advantage and U modifier direction  
+5 / 2024  Added U modifier direction for Commercial  
+6 / 2025  Administrative policy review with grammatical updates. No changes in policy direction . 
+ 

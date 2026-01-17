@@ -1,0 +1,79 @@
+{
+    "policy_name": "Care Management",
+    "policy_number": "RP-043",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Frequency Restriction for Chronic Care Management Additional Code 99439",
+            "description": "CPT code 99439 may not be reported more than twice per calendar month.",
+            "sql_implementation": "WITH CCM_99439_LINES AS (\n  SELECT claim_number, COUNT(*) AS cnt\n  FROM claim_line\n  WHERE procedure_code = '99439'\n  GROUP BY claim_number, DATEPART(year, dos_from), DATEPART(month, dos_from)\n  HAVING COUNT(*) > 2\n)\nSELECT L1.claim_number, L1.line_number, 'DENY' AS adjudication_action,\n  '99439 billed more than twice per calendar month.' AS denial_reason\nFROM claim_line L1\nJOIN CCM_99439_LINES A ON L1.claim_number = A.claim_number\nWHERE L1.procedure_code = '99439';",
+            "logic_confidence": 98,
+            "confidence_justification": "Policy explicitly limits 99439 to twice per calendar month.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Chronic Care Management and Concurrent Services Not Allowed Same Month",
+            "description": "Codes 99439 and/or 99490 may not be billed in the same calendar month as certain overlapping care management or education codes.",
+            "sql_implementation": "WITH PROHIBITED_CODES AS (\n  SELECT code FROM (VALUES ('90951'),('90952'),('90953'),('90954'),('90955'),('90956'),('90957'),('90958'),('90959'),('90960'),('90961'),('90962'),('90963'),('90964'),('90965'),('90966'),('90967'),('90968'),('90969'),('90970'),('99339'),('99340'),('99374'),('99375'),('99377'),('99378'),('99379'),('99380'),('99424'),('99425'),('99426'),('99427'),('99437'),('99487'),('99489'),('99491'),('99605'),('99606'),('99607'),('93792'),('93793'),('98960'),('98961'),('98962'),('98966'),('98967'),('98968'),('98970'),('98971'),('98972'),('99071'),('99078'),('99080'),('99091'),('99358'),('99359'),('99366'),('99367'),('99368'),('99421'),('99422'),('99423'),('99441'),('99442'),('99443')) AS t(code)\n)\nSELECT L1.claim_number, L1.line_number, 'DENY' AS adjudication_action,\n  '99439 or 99490 billed in same month as a conflicting service code.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN ('99439','99490')\n  AND EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND DATEPART(year, L1.dos_from) = DATEPART(year, L2.dos_from)\n      AND DATEPART(month, L1.dos_from) = DATEPART(month, L2.dos_from)\n      AND L2.procedure_code IN (SELECT code FROM PROHIBITED_CODES)\n      AND L2.line_number != L1.line_number\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Explicit code lists and concurrent month exclusion clearly described.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Chronic Care Management (CCM) Services Not Reported for Insufficient Duration",
+            "description": "Codes 99490 and 99439 are only billable if total required service minutes threshold is met: 99490 for at least 20 minutes/month, 99439 for each additional 20 minutes (up to 2 uses/month).",
+            "sql_implementation": "-- Note: Duration enforcement is typically a documentation requirement and not fully verifiable in claim data. This edit ensures 99439 is denied if not accompanied by a 99490 in the same month and only up to allowed frequency.\nWITH CCM_99490_LINES AS (\n  SELECT claim_number, DATEPART(year, dos_from) AS yr, DATEPART(month, dos_from) AS mo\n  FROM claim_line\n  WHERE procedure_code = '99490'\n  GROUP BY claim_number, DATEPART(year, dos_from), DATEPART(month, dos_from)\n), CCM_99439_OVERFREQ AS (\n  SELECT claim_number, DATEPART(year, dos_from) AS yr, DATEPART(month, dos_from) AS mo, COUNT(*) AS cnt\n  FROM claim_line\n  WHERE procedure_code = '99439'\n  GROUP BY claim_number, DATEPART(year, dos_from), DATEPART(month, dos_from)\n  HAVING COUNT(*) > 2\n)\nSELECT L1.claim_number, L1.line_number, 'DENY' AS adjudication_action,\n '99439 billed without initial 99490 in same month or over allowed frequency.' AS denial_reason\nFROM claim_line L1\nLEFT JOIN CCM_99490_LINES B ON L1.claim_number = B.claim_number\n  AND DATEPART(year, L1.dos_from) = B.yr\n  AND DATEPART(month, L1.dos_from) = B.mo\nWHERE L1.procedure_code = '99439' AND B.claim_number IS NULL\nUNION\nSELECT L1.claim_number, L1.line_number, 'DENY',\n  '99439 exceeds monthly frequency limit.'\nFROM claim_line L1\nJOIN CCM_99439_OVERFREQ O ON L1.claim_number = O.claim_number\n  AND DATEPART(year, L1.dos_from) = O.yr\n  AND DATEPART(month, L1.dos_from) = O.mo\nWHERE L1.procedure_code = '99439';",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy gives clear timing and frequency requirements; duration itself is reliant on documentation, so only claim frequency is enforced here.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Principal Care Management and Overlapping Services Not Allowed Same Month",
+            "description": "Codes 99424, 99425, 99426, 99427 may not be reported in the same calendar month as a defined set of other care management/education services.",
+            "sql_implementation": "WITH PCM_PROHIBITED_CODES AS (\n  SELECT code FROM (VALUES ('90951'),('90952'),('90953'),('90954'),('90955'),('90956'),('90957'),('90958'),('90959'),('90960'),('90961'),('90962'),('90963'),('90964'),('90965'),('90966'),('90967'),('90968'),('90969'),('90970'),('99339'),('99340'),('99374'),('99375'),('99377'),('99378'),('99379'),('99380'),('99424'),('99425'),('99426'),('99427'),('99437'),('99439'),('99487'),('99489'),('99490'),('99491'),('99605'),('99606'),('99607'),('93792'),('93793'),('98960'),('98961'),('98962'),('98966'),('98967'),('98968'),('98970'),('98971'),('98972'),('99071'),('99078'),('99080'),('99091'),('99358'),('99359'),('99366'),('99367'),('99368'),('99421'),('99422'),('99423'),('99441'),('99442'),('99443')) AS t(code)\n)\nSELECT L1.claim_number, L1.line_number, 'DENY' AS adjudication_action,\n  'PCM codes (99424, 99425, 99426, 99427) billed in same month as a conflicting code.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN ('99424','99425','99426','99427')\n  AND EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND DATEPART(year, L1.dos_from) = DATEPART(year, L2.dos_from)\n      AND DATEPART(month, L1.dos_from) = DATEPART(month, L2.dos_from)\n      AND L2.procedure_code IN (SELECT code FROM PCM_PROHIBITED_CODES)\n      AND L2.line_number != L1.line_number\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Explicit code exclusion lists provided in policy with clear timing (calendar month) restrictions.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Advance Care Planning Not Covered with Certain E/M and Critical Care Services on Same DOS",
+            "description": "Codes 99497 and 99498 are NOT separately reimbursed when performed on the same day as Medicare Annual Well visits (G0438 or G0439), Preventive Medicine visits (99381-99397), or select high-level critical care/E/M services.",
+            "sql_implementation": "WITH ACP_EXCLUSION_CODES AS (\n  SELECT code FROM (VALUES ('G0438'),('G0439'),('99381'),('99382'),('99383'),('99384'),('99385'),('99386'),('99387'),('99391'),('99392'),('99393'),('99394'),('99395'),('99396'),('99397'),('99291'),('99292'),('99468'),('99469'),('99471'),('99472'),('99475'),('99476'),('99477'),('99478'),('99479'),('99480'),('99483')) AS t(code)\n)\nSELECT L1.claim_number, L1.line_number, 'DENY' AS adjudication_action,\n  'Advance Care Planning (99497/99498) not separately payable with wellness/critical care visits on same day.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN ('99497','99498')\n  AND EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.dos_from = L1.dos_from\n      AND L2.procedure_code IN (SELECT code FROM ACP_EXCLUSION_CODES)\n      AND L2.line_number != L1.line_number\n  );",
+            "logic_confidence": 99,
+            "confidence_justification": "Direct code list and concurrent DOS rule stated.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "Advance Care Planning Frequency Limit",
+            "description": "Codes 99497 and 99498 are only reimbursed once per calendar year.",
+            "sql_implementation": "WITH ACP_LINES_YEARLY AS (\n  SELECT claim_number, patient_id, DATEPART(year, dos_from) AS yr, COUNT(*) AS cnt\n  FROM claim_line L1\n  JOIN claim C1 ON L1.claim_number = C1.claim_number\n  WHERE L1.procedure_code IN ('99497','99498')\n  GROUP BY claim_number, patient_id, DATEPART(year, dos_from)\n  HAVING COUNT(*) > 1\n)\nSELECT L1.claim_number, L1.line_number, 'DENY' AS adjudication_action,\n  'Advance Care Planning codes (99497/99498) exceed annual frequency limit.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nJOIN ACP_LINES_YEARLY A ON L1.claim_number = A.claim_number\nWHERE L1.procedure_code IN ('99497','99498');",
+            "logic_confidence": 96,
+            "confidence_justification": "Annual frequency limit for codes is clearly defined in policy.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 7,
+            "rule_name": "Psychiatric Collaborative Care Management Not Billed Together",
+            "description": "Codes 99492, 99493, 99494 may not be billed with 99484 in the same calendar month.",
+            "sql_implementation": "SELECT L1.claim_number, L1.line_number, 'DENY' AS adjudication_action,\n  'Psychiatric care management codes and 99484 billed in same calendar month.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN ('99492', '99493', '99494')\n  AND EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.procedure_code = '99484'\n      AND DATEPART(year, L1.dos_from) = DATEPART(year, L2.dos_from)\n      AND DATEPART(month, L1.dos_from) = DATEPART(month, L2.dos_from)\n  )",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy specifically prohibits these services in the same calendar month.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 8,
+            "rule_name": "Behavioral Health Integration Service Time Restriction",
+            "description": "99484 may only be billed when at least 20 minutes of clinical staff time has been provided and only once per calendar month.",
+            "sql_implementation": "WITH BHI_99484_OVERFREQ AS (\n  SELECT claim_number, patient_id, DATEPART(year, dos_from) AS yr, DATEPART(month, dos_from) AS mo, COUNT(*) AS cnt\n  FROM claim_line L1\n  JOIN claim C1 ON L1.claim_number = C1.claim_number\n  WHERE L1.procedure_code = '99484'\n  GROUP BY claim_number, patient_id, DATEPART(year, dos_from), DATEPART(month, dos_from)\n  HAVING COUNT(*) > 1\n)\nSELECT L1.claim_number, L1.line_number, 'DENY' AS adjudication_action,\n  '99484 exceeds once per calendar month frequency limit.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nJOIN BHI_99484_OVERFREQ O ON L1.claim_number = O.claim_number\nWHERE L1.procedure_code = '99484';",
+            "logic_confidence": 92,
+            "confidence_justification": "Documentation required for minimum time. Frequency is claim-data enforceable and clearly stated in policy.",
+            "rule_classification": "Overutilization"
+        }
+    ],
+    "document name": "rp-043"
+}

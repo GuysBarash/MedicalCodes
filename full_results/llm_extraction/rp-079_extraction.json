@@ -1,0 +1,16 @@
+{
+    "policy_name": "Transabdominal and Transvaginal Ultrasounds",
+    "policy_number": "RP-079",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Transabdominal and Transvaginal Ultrasound Same-Day Mutual Exclusion",
+            "description": "Both a transvaginal (76830, 76817) and a transabdominal (76856, 76801) ultrasound may be billed for the same member on the same date of service. However, the transvaginal ultrasound is considered primary, and only one of the services is reimbursed at 100%; the secondary service is subject to reduced payment, but both codes can be reported together.",
+            "sql_implementation": "WITH TRANSVAGINAL_CODES AS (\\n  SELECT code FROM (VALUES ('76830'), ('76817')) AS t(code)\\n),\\nTRANSABDOMINAL_CODES AS (\\n  SELECT code FROM (VALUES ('76856'), ('76801')) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'PEND_FOR_REVIEW' AS adjudication_action,\\n  'Transabdominal and transvaginal ultrasounds billed same day for same patient, eligible for payment reduction on secondary procedure.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE (L1.procedure_code IN (SELECT code FROM TRANSVAGINAL_CODES)\\n  OR L1.procedure_code IN (SELECT code FROM TRANSABDOMINAL_CODES))\\n  AND EXISTS (\\n    SELECT 1 \\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND ((L1.procedure_code IN (SELECT code FROM TRANSVAGINAL_CODES) AND L2.procedure_code IN (SELECT code FROM TRANSABDOMINAL_CODES))\\n        OR (L1.procedure_code IN (SELECT code FROM TRANSABDOMINAL_CODES) AND L2.procedure_code IN (SELECT code FROM TRANSVAGINAL_CODES)))\\n  )\\n  AND C1.market_type IN ('Commercial','Medicare Advantage')\\n  AND C1.state IN ('PA','WV','DE','NY')\\n  AND C1.claim_type_form IN ('UB','1500');",
+            "logic_confidence": 94,
+            "confidence_justification": "The rule is outlined clearly with unambiguous CPT code lists and same-day requirements; only the payment adjustment requires outside systems, triggering pend for review.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-079"
+}

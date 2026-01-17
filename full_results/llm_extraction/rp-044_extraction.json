@@ -1,0 +1,52 @@
+{
+    "policy_name": "Medical Therapy Management Services",
+    "policy_number": "RP-044",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Eligible Procedure Codes for MTM Services",
+            "description": "MTM services are reimbursable only when billed with procedure codes 99605, 99606, or 99607.",
+            "sql_implementation": "WITH MTM_CODES AS (\\n  SELECT code FROM (VALUES\\n    ('99605'), ('99606'), ('99607')\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Procedure code ' || L1.procedure_code || ' is not covered for Medication Therapy Management Services' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code NOT IN (SELECT code FROM MTM_CODES);",
+            "logic_confidence": 98,
+            "confidence_justification": "Policy explicitly lists covered codes; reimbursement is based on these code requirements.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "MTM Codes Not Covered Outside Applicable Markets",
+            "description": "MTM services (codes 99605, 99606, 99607) are only reimbursable for claims in markets PA, WV, DE, NY and for Commercial or Medicare Advantage plans.",
+            "sql_implementation": "WITH MTM_CODES AS (\\n  SELECT code FROM (VALUES\\n    ('99605'), ('99606'), ('99607')\\n  ) AS t(code)\\n),\\nMARKET_LIST AS (\\n  SELECT market FROM (VALUES\\n    ('PA'), ('WV'), ('DE'), ('NY')\\n  ) AS t(market)\\n),\\nPLAN_LIST AS (\\n  SELECT plan FROM (VALUES\\n    ('Commercial'), ('Medicare Advantage')\\n  ) AS t(plan)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'MTM code ' || L1.procedure_code || ' not covered for market/state or plan' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM MTM_CODES)\\n  AND (C1.market_type NOT IN ('Commercial', 'Medicare Advantage') OR C1.state NOT IN (SELECT market FROM MARKET_LIST));",
+            "logic_confidence": 95,
+            "confidence_justification": "Markets and plan types are explicitly listed with checkboxes.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Proper Primary Codes for MTM Add-On Code 99607",
+            "description": "99607 (each additional 15 minutes) must be billed in addition to 99605 or 99606 on the same claim and same date of service.",
+            "sql_implementation": "WITH PRIMARY_MTM_CODES AS (\\n  SELECT code FROM (VALUES\\n    ('99605'), ('99606')\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Add-on code 99607 denied: must be billed with 99605 or 99606 on same date of service' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code = '99607'\\n  AND NOT EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code IN (SELECT code FROM PRIMARY_MTM_CODES)\\n  );",
+            "logic_confidence": 100,
+            "confidence_justification": "The list structure indicates 99607 is only payable as an add-on to a primary MTM code.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Unit Limits for Initial MTM Service",
+            "description": "Codes 99605 or 99606 may be billed only once per patient per date of service.",
+            "sql_implementation": "WITH INITIAL_MTM_CODES AS (\\n  SELECT code FROM (VALUES\\n    ('99605'), ('99606')\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'MTM initial code exceeds unit limit: Only 1 unit per initial service per patient per date.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM INITIAL_MTM_CODES)\\n  AND L1.units > 1;",
+            "logic_confidence": 98,
+            "confidence_justification": "Each initial MTM code (99605, 99606) is limited to a single unit according to levels.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Unit Limits for Add-On MTM Code 99607",
+            "description": "Code 99607 may be billed up to 4 units per patient and date of service; more than 4 units are not covered.",
+            "sql_implementation": "SELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'MTM add-on code 99607 exceeds unit maximum: More than 4 units not allowed in one day.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code = '99607'\\n  AND L1.units > 4;",
+            "logic_confidence": 96,
+            "confidence_justification": "Policy provides explicit maximum for code 99607 at Level 5.",
+            "rule_classification": "Overutilization"
+        }
+    ],
+    "document name": "rp-044"
+}

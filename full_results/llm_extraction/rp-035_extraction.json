@@ -1,0 +1,52 @@
+{
+    "policy_name": "Correct Coding Guidelines",
+    "policy_number": "RP-035",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Medically Unlikely Edits (MUE) - Unit Limits",
+            "description": "Claims are subject to Medically Unlikely Edits (MUE), which limit the number of units billed for specific procedure codes per day based on CMS or Plan-specified thresholds.",
+            "sql_implementation": "WITH MUE_LIMITS AS ( \n  SELECT code, max_units FROM (VALUES  \n    ('procedure_code1', 1),  \n    ('procedure_code2', 2) \n    -- Add additional procedure codes and unit limits as per Plan/ CMS MUE files \n  ) AS t(code, max_units) \n) \nSELECT  \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Units billed for ' || L1.procedure_code || ' exceed Medically Unlikely Edit (MUE) limit' AS denial_reason \nFROM claim_line L1 \nWHERE L1.procedure_code IN (SELECT code FROM MUE_LIMITS) \n  AND L1.units > (SELECT max_units FROM MUE_LIMITS WHERE code = L1.procedure_code);",
+            "logic_confidence": 90,
+            "confidence_justification": "Rule is explicit about application of MUEs. Specific code/unit tables must be maintained from CMS or Plan.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "NCCI Edits - Code Combination Restrictions",
+            "description": "Code combinations not permitted together on the same date of service per National Correct Coding Initiative (NCCI) edits will be denied.",
+            "sql_implementation": "WITH NCCI_PAIRS AS ( \n  SELECT code_1, code_2 FROM (VALUES \n    ('codeA', 'codeB') \n    -- Add additional NCCI edit pairs of procedure codes; codeA and codeB cannot be reported together \n  ) AS t(code_1, code_2) \n) \nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Code ' || L1.procedure_code || ' not payable with restricted partner code on same day per NCCI edits' AS denial_reason \nFROM claim_line L1 \nWHERE EXISTS ( \n  SELECT 1 FROM NCCI_PAIRS NP \n  INNER JOIN claim_line L2 \n    ON L2.claim_number = L1.claim_number \n    AND L2.line_number != L1.line_number \n    AND L2.dos_from = L1.dos_from \n    AND ( (L1.procedure_code = NP.code_1 AND L2.procedure_code = NP.code_2) OR (L1.procedure_code = NP.code_2 AND L2.procedure_code = NP.code_1) ) \n);",
+            "logic_confidence": 90,
+            "confidence_justification": "NCCI guidance for code pair restrictions is explicit and well-documented.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Add-On Code Without Primary Procedure",
+            "description": "Add-on procedure codes are not allowed without an appropriate primary procedure on the same claim and date of service. Add-on codes billed alone will be denied.",
+            "sql_implementation": "WITH ADD_ON_CODES AS ( \n  SELECT code, primary_code FROM (VALUES \n    ('add_on_code1', 'primary_code1'), \n    ('add_on_code2', 'primary_code2') \n    -- Populate with current add-on/primary code combinations per CPT/NCCI \n  ) AS t(code, primary_code) \n) \nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Add-on code ' || L1.procedure_code || ' denied: No primary procedure on same claim/date of service' AS denial_reason \nFROM claim_line L1 \nWHERE L1.procedure_code IN (SELECT code FROM ADD_ON_CODES) \n  AND NOT EXISTS ( \n    SELECT 1 FROM claim_line L2 \n    WHERE L2.claim_number = L1.claim_number \n      AND L2.line_number != L1.line_number \n      AND L2.dos_from = L1.dos_from \n      AND L2.procedure_code = (SELECT primary_code FROM ADD_ON_CODES WHERE code = L1.procedure_code) \n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Add-on code billing rules are direct and the relationship of primary to dependent code is supplied via standard references.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Similar Codes on Same Day Not Permitted (Professional Claims Only)",
+            "description": "Procedure codes defined as 'similar codes' (clinically duplicative or CPT parenthetic exclusions) may not be billed together on the same date of service for Professional claims. UB claims are exempt.",
+            "sql_implementation": "WITH SIMILAR_CODE_PAIRS AS ( \n  SELECT code_1, code_2 FROM (VALUES  \n    ('codeC', 'codeD')  \n    -- Populate with code pairs defined as 'similar' in Plan processing system  \n  ) AS t(code_1, code_2) \n) \nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Similar code ' || L1.procedure_code || ' not allowed on same date with partner code (Professional claims only)' AS denial_reason \nFROM claim_line L1 \nJOIN claim C1 ON L1.claim_number = C1.claim_number \nWHERE C1.claim_type_form = '1500' \n  AND EXISTS ( \n    SELECT 1 FROM SIMILAR_CODE_PAIRS SCP \n    INNER JOIN claim_line L2  \n      ON L2.claim_number = L1.claim_number  \n      AND L2.line_number != L1.line_number  \n      AND L2.dos_from = L1.dos_from  \n      AND ( (L1.procedure_code = SCP.code_1 AND L2.procedure_code = SCP.code_2) OR (L1.procedure_code = SCP.code_2 AND L2.procedure_code = SCP.code_1) ) \n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy is explicit for professional claims with a clear definition; specific code pairs maintained by Plan.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Procedure Code Combination Editing (Professional Claims Only)",
+            "description": "Component procedure codes may not be billed in addition to a combination ('total') procedure code on the same date of service for Professional claims.",
+            "sql_implementation": "WITH COMBO_CODES AS ( \n  SELECT combo_code, component_code FROM (VALUES  \n    ('total_code1', 'component_code1'), \n    ('total_code1', 'component_code2') \n    -- Add lines for each combo/component mapping per Plan definition \n  ) AS t(combo_code, component_code) \n) \nSELECT \n  L1.claim_number, \n  L1.line_number, \n  'DENY' AS adjudication_action, \n  'Component code ' || L1.procedure_code || ' not allowed with combo procedure on same date (Professional claims only)' AS denial_reason \nFROM claim_line L1 \nJOIN claim C1 ON L1.claim_number = C1.claim_number \nWHERE C1.claim_type_form = '1500' \n  AND EXISTS ( \n    SELECT 1 FROM COMBO_CODES CC \n    INNER JOIN claim_line L2  \n      ON L2.claim_number = L1.claim_number  \n      AND L2.line_number != L1.line_number  \n      AND L2.dos_from = L1.dos_from  \n      AND ( (L1.procedure_code = CC.component_code AND L2.procedure_code = CC.combo_code) OR (L1.procedure_code = CC.combo_code AND L2.procedure_code = CC.component_code) ) \n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy is clear for code overlap/combination; actual code lists maintained as Plan reference.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-035"
+}

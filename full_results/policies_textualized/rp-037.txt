@@ -1,0 +1,178 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-037 
+Subject:  Emergency Evaluation and  Management Coding Guidelines  
+Effective Date:  August 27, 2018  End Date:   
+Issue Date:  January  15, 202 4 Revised Date :    January  2024  
+Date Reviewed:  Octo ber 2023   
+Source:  Reimbursement Policy  
+ 
+ 
+PURPOSE:  
+Currently, t here is no national standard for hospital assignment of Evaluation and Management (E/M) code 
+levels for outpatient services in the Emergency Department (ED). This policy provides guidance for  how the 
+Plan reimburses UB claims billed with E/M for appropriate levels of service based on the complexity of 
+patient condition rendered in the  outpatient ED .  
+The Plan reviews these E/M claims for the app ropriate level of care on a prepayment basis and  adjusts any 
+claims that are overbilled . This policy is based on coding principles established by the Centers for Medicare 
+and Medicaid Services (CMS), and the CPT and HCPCS code descriptions.  This policy app lies to services 
+reported using the UB -04 claim form or its electronic equivalent or its successor form. It also  applies to 
+claims submitted on such forms by network and non -network facility emergency departments (including 
+hospital emergency departments) and free -standing emergency departments (UB Claims).  
+ 
+REIMBURSEMENT GUIDELINES:  
+ED visits should be coded based on hospital resource utilization, which is dictated by the patient’s clinical 
+condition and the treatment provided.  There are five visit levels that the ED can utilize when submitting a 
+claim.  Level one (1)  is the least resource -intensive while a level five (5)  is the most resource -intensive.  
+These visit levels are represented by the E&M procedure codes  shown in the table below.   
+ Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy.  
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes  direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 4 
+ 
+ Codes  Explanation and Purpose  ED Level  
+99281 
+G0380  Used for very simple and limited services. The presenting problem is minor.  Level 1  
+99282 
+G0381  Typically assigned for an acute episodic illness and/or minor injury evaluation. The presenting 
+problem is of low to moderate severity.  Level 2  
+99283 
+G0382  Generally, requires additional facility resources such as x -ray, laboratory tests, or additional 
+nursing time. The presenting problem is of moderate complexity.  Level 3  
+99284 
+G0383  For encounters associated with acute illness or injury that requires prolonged evaluation and 
+typically diagnostic studies, repeat nursing evaluations, or other therapeutic interventions. 
+The presenting problem is high severity requiring urgent evaluation.  Level 4  
+99285 
+G0384  For encounters that are associated with serious presenting symptoms, often a life -threatening 
+disease or injury, requiring treatment that is complex and/or resource intensive. The 
+presenting problem is of high severity and/or poses an immediate significant  threat to life of 
+physiological function.  Level 5  
+ 
+CMS requires each hospital to establish its own facility billing guidelines. The CMS Outpatient Prospective 
+Payment System (OPPS) lists eleven criteria that must be met for facility coding guidelines. The guidelines 
+should reasonably relate the intensity of hospital resources to the different levels of effort represented by 
+the code. CMS offers the following broad parameters for a hospital to develop facility billing guidelines:  
+1. Follow the i ntent of the associated CPT® code descriptor in that the guidelines should be designed 
+to reasonably relate the intensity of hospital resources to the different levels of effort represented 
+by the code.  
+2. Be based on hospital facility resources versus physic ian resources.  
+3. Be clear to facilitate accurate payments and be usable for compliance purposes and audits.  
+4. Meet HIPAA requirements.  
+5. Only require documentation that is clinically necessary for patient care.  
+6. Not facilitate upcoding or gaming.  
+7. Be in writing, o r recorded, well -documented and provide the basis for selection of a specific code.  
+8. Be applied consistently across patients in the clinic or emergency department  to which they apply.  
+9. Not change with great frequency.  
+10. Be readily available for fiscal intermed iary review.  
+11. Result in coding decisions that could be verified by other hospital staff, as well as outside sources.  
+UB-04 claims for services rendered in an ED should be complete and include all diagnostic 
+services and diagnosis codes relevant to the ED visit and be billed at the appropriate E/M level.  
+Consistent with other insurers, the Plan is aware that the lack of uniform standards, unpoliced by CMS, has 
+resulted in abuse of ER services  coding inconsistent with the stated CMS guideline that a hospital’ s own 
+guidelines should “not facilitate upcoding or gaming”. High level E/M codes include level three (3) codes 
+(99293/G0382), level four (4) codes (99284/G0383) and level five (5) codes (99285/G0384). Appropriate 
+billing is dependent on the interventions performed by a facility’s registered nurses and ancillary staff. 
+Placing a high-level code on an ED facility claims signifies that considerable resources were utilized during 
+the member’s time in the ED. High level codes are expected to be used for final d iagnoses that signify a 
+serious threat to the member’s well -being.  
+  Page 3 of 4 
+ 
+ The Plan will analyze outpatient ED claims  using the OPTUM Analyzer  to determine the appropriate E/M 
+level to be reimbursed for certain facility claims. An algorithm is applied that takes three factors into account 
+(see below) in order to determine a Calculated Visi t Level for the ED E/M services rendered. The three 
+factors used in the calculation are as follows:  
+ 
+o Presenting problems – as defined by the ICD -10 reason for visit (RFV) diagnosis.  
+o Diagnostic services performed – based on intensity of the diagnostic workup as measured by the 
+diagnostic CPT codes submitted on the claim ( i.e., lab, x -ray, EKG /RT/other diagnostic, 
+CT/MRI/ultrasound); and , 
+o Patient complexity and co -morbidity – based on complicating conditions or circumstances as 
+defined by the ICD -10 principal, secondary, and external cause of injury diagnosis codes.  
+ 
+Applicable codes:    
+ 
+9928 1 99282  99283  99284  99285  
+G0380  G0381  G0382  G0383  G0384  
+ 
+Facilities may experience a downgrade d payment  from the higher -level E/M code to the appropriate lower -
+level E/M code .  
+ 
+Criteria that may exclude Facility claims from being subject to an adjustment or denial include:  
+ 
+o The patient is admitted to inpatient  or observation  
+o Critical care patients (99291, 99292)  
+o The patient is less than 2 years old  
+o Claims with certain diagnoses that when treated in the ED most often necessitate greater than 
+average resource usage, such as significant nursing time  
+o Patients who have expired in the emergency department  
+ 
+Note :  Providers will receive notification of any downgraded claims and have an opportunity to appeal.  
+ 
+DOCUMENTATION  GUIDELINES:  
+Providers are responsible for submission of accurate documentation of services performed.   Providers are 
+expected to submit claims f or services rendered using valid code combinations from Health Insurance 
+Portability and Accountability Act (“HIPAA”) approved code sets. Claims should be coded appropriately 
+according to industry standard coding guidelines including, but not limited to: U niform Billing (“UB”) Editor, 
+American Medical Association (“AMA”), Current Procedural Terminology (“CPT®”), CPT® Assistant, 
+Healthcare Common Procedure Coding System (“HCPCS”), ICD ‐10 CM and PCS, National Drug Codes 
+(“NDC ”), Diagnosis Related Group (“DRG” ) guidelines, Centers for Medicare and Medicaid Services 
+(“CMS”) National Correct Coding Initiative (“NCCI”) Policy Manual, CCI table edits and other CMS 
+guidelines.   Claims are subject to the code edit protocols for services/procedures billed. Claim submi ssions 
+are subject to claim review including but not limited to, any terms of benefit coverage, provider contract 
+language, medical policies, clinical payment,  and coding policies as well as coding software logic.  
+ 
+ 
+ 
+Page 4 of 4 
+ 
+ RELATE D POLICIES:  
+Refer to the following Reimbursement  Policies for additional information:  
+• RP-035: Correct Coding Guidelines  
+ 
+REFERENCE S: 
+• CMS -1392 -FC Medicare Program: Changes to the Hospital Outpatient Prospective Payment 
+System and CY 2008 Payment Rates, the Ambulatory Surgical Center Payment System and CY 
+2008 Payment Rates, the Hospital Inpatient Prospective Payment System and FY 2008 Payment 
+Rates ; and Payments for Graduate Medical Education for Affiliated Teaching Hospitals in Certain 
+Emergency Situations Medicare and Medicaid Programs: Hospital Conditions of Participation; 
+Necessary Provider Designations of Critical Access Hospitals  
+ 
+• Federal Regi ster / Vol. 72, No. 227 / Tuesday, November 27, 2007 / Rules and Regulations  
+ 
+• American Medical Association, Current Procedural Terminology (CPT®) and associated 
+publications and services.  
+ 
+• Centers for Medicare and Medicaid Services, Healthcare Common Proce dure Coding System, 
+HCPCS Release and Code Sets  
+ 
+• Centers for Medicare and Medicaid Services, National Correct Coding Initiative (NCCI) Policy 
+Publications  
+ 
+• American Academy of Pediatrics; AAP Publications, AAP News: Emergency department E/M 
+codes revised for 2023  
+ 
+• Optum: EDC Analyzer - Optum, Inc  
+ 
+ 
+ 
+POLICY UPDATE HISTORY INFORMATION:  
+8 / 2018  Implementation  
+11 / 2021  Added NY region applicable to the policy  
+1 / 2022  Added Delaware Medicare Advantage applicable to the policy  
+5 / 2023  Updated policy with  direction  on the analyzing of code levels  
+9 / 2023  Updated policy with more detailed direction on the analyzing of code levels  
+1 / 2024  Removed outpatient as an exclusion criteria  
+ 
+ 
+ 
+ 

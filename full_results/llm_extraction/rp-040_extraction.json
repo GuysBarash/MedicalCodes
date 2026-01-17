@@ -1,0 +1,52 @@
+{
+    "policy_name": "Facility Routine Supplies and Services",
+    "policy_number": "RP-040",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Routine Supplies and Services Not Separately Reimbursable",
+            "description": "Any supplies, items, and services that are routine or integral to the provision of a service or to treatment in a facility setting are not separately reimbursable in both inpatient and outpatient environments. Charges for routine supplies should be denied on UB or 1500 claims in PA, WV, DE, or NY commercial and Medicare Advantage markets.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Routine supplies and services are not separately reimbursable per RP-040 policy.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE ((C1.market_type IN ('Commercial', 'Medicare Advantage'))\n  AND C1.state IN ('PA','WV','DE','NY')\n  AND C1.claim_type_form IN ('UB','1500'))\n  AND (\n      L1.procedure_code IN ('99070','A4550','A4649','A9270','A0382','A0384','A0398')\n      OR L1.procedure_code LIKE 'A9%'\n      OR L1.procedure_code LIKE 'A4%'\n      OR L1.procedure_code LIKE '9907%'\n  )\n;",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy explicitly states routine items (such as 99070, A4550, A4649, A9270 and similar supplies) are not eligible for separate reimbursement. Market, state, and claim type limitations are clearly defined.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Robotic Surgery S2900 Not Separately Reimbursable",
+            "description": "Procedure code S2900 (use of robotic surgical system) is considered part of the primary procedure and is not separately reimbursable in facility claims for all impacted markets.",
+            "sql_implementation": "WITH S2900_CODE AS (\n  SELECT code FROM (VALUES ('S2900')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Procedure code S2900 (robotic surgery) is not separately reimbursable; bundled with primary procedure.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM S2900_CODE)\n  AND C1.state IN ('PA','WV','DE','NY')\n  AND C1.claim_type_form IN ('UB','1500')\n  AND C1.market_type IN ('Commercial', 'Medicare Advantage')\n;",
+            "logic_confidence": 100,
+            "confidence_justification": "Policy explicitly identifies S2900 as not separately reimbursable with direct procedure code reference.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Charges for Telemetry Services Not Reimbursable",
+            "description": "Telemetry service charges in any telemetry unit are included in the room or service charge and are not separately reimbursable. This applies to ER, ICU, CCU, NICU, progressive care, step-down, and similar care environments.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Telemetry services are not separately reimbursable; included in room or service charge.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE (\n  L1.procedure_code IN ('93228','93268','93270','93271','93272')\n  OR L1.procedure_code LIKE '9304%'\n  OR L1.procedure_code LIKE '9322%'\n) \nAND C1.state IN ('PA','WV','DE','NY')\nAND C1.claim_type_form IN ('UB','1500')\nAND C1.market_type IN ('Commercial', 'Medicare Advantage')\n;",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy clearly states telemetry services are never separately reimbursable; applicable codes listed and settings named.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "IV Sedation and Local Anesthesia by Facility Personnel Not Separately Reimbursable",
+            "description": "Charges for IV sedation and local anesthesia administered by a provider performing a procedure or by nursing staff are included in the procedure charge and are not separately reimbursable.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'IV sedation and local anesthesia by facility personnel is not separately reimbursable.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE (\n  L1.procedure_code IN ('96372','96374','96375','96376')\n  OR L1.procedure_code LIKE '964%' \n  OR L1.procedure_code LIKE '991%' \n)\nAND C1.state IN ('PA','WV','DE','NY')\nAND C1.claim_type_form IN ('UB','1500')\nAND C1.market_type IN ('Commercial', 'Medicare Advantage')\n;",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy unambiguously identifies IV sedation and local anesthesia by facility staff as bundled, with common code patterns included.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Capital Equipment Not Separately Reimbursable",
+            "description": "Charges for capital equipment use, such as anesthesia machines, beds, monitors, pumps, and similar fixed assets, are included in the accommodation or facility fee and are not separately reimbursable.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Capital equipment charges are not separately reimbursable; included in accommodation or facility fee.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN ('E0202','E0203','E0205','E0745','E0754','E0756','E0780','A9900','A9270')\nAND C1.state IN ('PA','WV','DE','NY')\nAND C1.claim_type_form IN ('UB','1500')\nAND C1.market_type IN ('Commercial', 'Medicare Advantage')\n;",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy explicitly lists capital equipment as not eligible for separate reimbursement; common equipment codes matched.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-040"
+}

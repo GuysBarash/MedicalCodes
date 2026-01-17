@@ -1,0 +1,16 @@
+{
+    "policy_name": "Sleep Study Supplies and Services",
+    "policy_number": "RP-066",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Bundled Supplies Not Separately Reimbursed With Polysomnography/Sleep Study Codes",
+            "description": "Supply and service procedure codes commonly used in polysomnography or sleep studies are not separately reimbursed when billed with a sleep study code on the same claim for the same date of service.",
+            "sql_implementation": "WITH SLEEP_STUDY_CODES AS ( \n  SELECT code FROM (VALUES \n    ('94772'),('95782'),('95783'),('95800'),('95801'),('95805'),('95806'),('95807'),('95808'),('95810'),('95811'),('G0398'),('G0399'),('G0400')\n  ) AS t(code)\n),\nBUNDLED_SUPPLY_CODES AS ( \n  SELECT code FROM (VALUES \n    ('A4556'),('94760'),('94761'),('94762'),('A4604'),('A7002'),('A7010'),('A7013'),('A7014'),('A7037'),('A7038'),('A7039'),\n    ('A4627'),('A7015'),('A7027'),('A7028'),('A7029'),('A7030'),('A7031'),('A7032'),('A7033'),('A7034'),('A7035'),('A7036'),('A7044'),('A7045'),\n    ('E0561'),('E0562'),('94660'),\n    ('A4557'),('A4558'),('A7003'),('A7004'),('A7005'),('A7046'),('A7047'),('A9270'),('E0470'),('E0471'),('E0482'),('E0485'),('E0570'),('E0600'),('E0601'),('E1399'),('S8186')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Bundled supply code ' || L1.procedure_code || ' not separately reimbursed when billed with a polysomnography or sleep study code on the same date of service.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM BUNDLED_SUPPLY_CODES)\n  AND EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.dos_from = L1.dos_from\n      AND L2.procedure_code IN (SELECT code FROM SLEEP_STUDY_CODES)\n  );",
+            "logic_confidence": 98,
+            "confidence_justification": "Policy provides clear bundled supply and sleep study code lists and explicit direction; logic is direct and follows policy language.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-066"
+}

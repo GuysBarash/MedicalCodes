@@ -1,0 +1,48 @@
+{
+    "rp-011": {
+        "base_name": "rp-011",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-011.txt",
+        "status": "skipped"
+    },
+    "rp-016": {
+        "base_name": "rp-016",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-016.txt",
+        "status": "skipped"
+    },
+    "rp-001": {
+        "base_name": "rp-001",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-001.txt",
+        "status": "skipped"
+    },
+    "rp-029": {
+        "base_name": "rp-029",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-029.txt",
+        "status": "skipped"
+    },
+    "mrp-001": {
+        "base_name": "mrp-001",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/mrp-001.txt",
+        "status": "skipped"
+    },
+    "mrp-007": {
+        "base_name": "mrp-007",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/mrp-007.txt",
+        "status": "skipped"
+    },
+    "rp-022": {
+        "base_name": "rp-022",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-022.txt",
+        "status": "skipped"
+    },
+    "rp-009": {
+        "base_name": "rp-009",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-009.txt",
+        "status": "skipped"
+    },
+    "rp-021": {
+        "base_name": "rp-021",
+        "policy_path": "/Users/guysb/bluespine/output/policies_textualized/rp-021.txt",
+        "status": "completed",
+        "output_path": "/Users/guysb/bluespine/output/llm_extraction/rp-021_extraction.json"
+    }
+}

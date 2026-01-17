@@ -1,0 +1,61 @@
+{
+    "policy_name": "Physician Laboratory and Pathology Services",
+    "policy_number": "RP-016",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Deny Professional Component Only Claims for Clinical Pathology Studies",
+            "description": "Claims reporting only the professional component (modifier 26) of clinical pathology studies should be denied in all places of service.",
+            "sql_implementation": "WITH CLINICAL_PATHOLOGY_CODES AS ( \n  SELECT code FROM (VALUES \n    ('83020'), ('84165'), ('84166'), ('84181'), ('84182'), ('85060'), \n    ('85097'), ('85390'), ('85576'), ('86153'), ('86255'), ('86256'), \n    ('86320'), ('86325'), ('86334'), ('86335'), ('87164'), ('87207'), \n    ('88371'), ('88372'), ('88375'), ('89060'), ('86077'), ('86078'), \n    ('86079'), ('G0452')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Professional component (modifier 26) only for clinical pathology codes is not covered in any place of service.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM CLINICAL_PATHOLOGY_CODES)\n  AND L1.modifiers LIKE '%26%';",
+            "logic_confidence": 95,
+            "confidence_justification": "Directly stated in policy with explicit code list and no ambiguity.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Deny Total Clinical Pathology Studies Rendered in Facility",
+            "description": "Claims reporting clinical pathology studies (total charge, i.e., without modifier 26 or TC) rendered in a hospital (inpatient, outpatient) or skilled nursing facility should be denied.",
+            "sql_implementation": "WITH CLINICAL_PATHOLOGY_CODES AS ( \n  SELECT code FROM (VALUES \n    ('83020'), ('84165'), ('84166'), ('84181'), ('84182'), ('85060'), \n    ('85097'), ('85390'), ('85576'), ('86153'), ('86255'), ('86256'), \n    ('86320'), ('86325'), ('86334'), ('86335'), ('87164'), ('87207'), \n    ('88371'), ('88372'), ('88375'), ('89060'), ('86077'), ('86078'), \n    ('86079'), ('G0452')\n  ) AS t(code)\n), FACILITY_POS AS (\n  SELECT code FROM (VALUES ('21'), ('22'), ('31')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Total clinical pathology code billed in hospital or SNF setting is not covered.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM CLINICAL_PATHOLOGY_CODES)\n  AND (L1.modifiers IS NULL OR (L1.modifiers NOT LIKE '%26%' AND L1.modifiers NOT LIKE '%TC%'))\n  AND L1.pos IN (SELECT code FROM FACILITY_POS);",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy specifies denial for total charges in these settings with applicable code list.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "One Unit Per Specimen Rule for 88341, 88342, and 88344",
+            "description": "Only one unit of each of these codes (88341, 88342, and 88344) can be billed per separately identifiable antibody per specimen.",
+            "sql_implementation": "WITH SPECIMEN_CODES AS ( \n  SELECT code FROM (VALUES \n    ('88341'), ('88342'), ('88344')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'More than one unit billed per code (88341, 88342, 88344) per specimen is not allowed.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM SPECIMEN_CODES)\n  AND L1.units > 1;",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy clearly restricts to one unit per code per specimen; specimen identifier not in schema, but claim line is best proxy.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Code 88341 Must Be Reported Only With 88342",
+            "description": "Code 88341 (single antibody stain procedure) is out of sequence and can only be reported in conjunction with code 88342 on the same claim.",
+            "sql_implementation": "WITH SP_CODES AS ( \n  SELECT code FROM (VALUES ('88341'), ('88342')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Code 88341 can only be reported with code 88342 on the same claim.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code = '88341'\n  AND NOT EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.procedure_code = '88342'\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy explicitly states 88341 can only be on claims that also include 88342.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Technical Component and Total Not Allowed for Professional-Only Codes",
+            "description": "Codes that represent only professional services (85060, 85097, 86077, 86078, 86079, 88141, 88321, 88325, 88329) are not eligible for technical or total component billing; modifier TC or no modifier is not covered.",
+            "sql_implementation": "WITH PROF_ONLY_CODES AS ( \n  SELECT code FROM (VALUES \n    ('85060'), ('85097'), ('86077'), ('86078'), ('86079'), ('88141'), ('88321'), ('88325'), ('88329')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Technical component or total not allowed for professional-only code.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM PROF_ONLY_CODES)\n  AND (L1.modifiers IS NULL OR L1.modifiers LIKE '%TC%');",
+            "logic_confidence": 95,
+            "confidence_justification": "These codes are explicitly professional-only and cannot have TC or total charge billed, per policy.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "Consultation Codes 80503-80506 Are Not Subject to Component Splitting",
+            "description": "Component (TC/PC/total) concepts do not apply to consultation service codes 80503, 80504, 80505, 80506; claims with these codes must not include TC or 26 modifiers.",
+            "sql_implementation": "WITH CONSULT_CODES AS ( \n  SELECT code FROM (VALUES ('80503'), ('80504'), ('80505'), ('80506')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'TC/PC/total does not apply to consultation codes 80503-80506. Modifier TC/26 not allowed.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM CONSULT_CODES)\n  AND (L1.modifiers LIKE '%TC%' OR L1.modifiers LIKE '%26%');",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy specifically states those modifiers are not allowed for these consultation codes.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-016"
+}

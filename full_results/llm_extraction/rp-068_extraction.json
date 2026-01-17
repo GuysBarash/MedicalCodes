@@ -1,0 +1,43 @@
+{
+    "policy_name": "Mid-Level Practitioners and Advanced Practice Providers",
+    "policy_number": "RP-068",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Mid-level Practitioner Rendering Provider NPI Requirement",
+            "description": "Claims for services performed by a mid-level practitioner must list the mid-level practitioner's NPI as the rendering provider. Claims missing the enumerated mid-level NPI will be rejected.",
+            "sql_implementation": "SELECT \n  C1.claim_number,\n  NULL AS line_number,\n  'DENY' AS adjudication_action,\n  'Mid-level practitioner rendering provider NPI is missing or not enumerated in Plan system' AS denial_reason\nFROM claim C1\nWHERE C1.npi IS NULL OR C1.npi = ''\n  AND EXISTS (\n    SELECT 1 \n    FROM claim_line L1 \n    WHERE L1.claim_number = C1.claim_number\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Explicitly stated in policy that claims will be rejected if the mid-level provider is not properly enumerated and listed as rendering NPI.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Associate Marriage and Family Therapists Must Work Under Supervision - PA",
+            "description": "Pennsylvania licensed associate marriage and family therapists (LAMFT) must work under the supervision of a licensed marriage and family therapist or a related licensed professional as approved by the board. Services provided in a private setting without such supervision are not covered.",
+            "sql_implementation": "SELECT \n  C1.claim_number,\n  NULL AS line_number,\n  'DENY' AS adjudication_action,\n  'LAMFT - Must be under board-approved supervision in PA; not covered for unsupervised/practice in private setting' AS denial_reason\nFROM claim C1\nWHERE C1.state = 'PA'\n  AND (\n    C1.npi IN (\n      SELECT provider_npi FROM PROVIDER_TABLE WHERE specialty_code = 'LAMFT' AND (supervision_status IS NULL OR supervision_status = 'UNSUPERVISED')\n    )\n  );",
+            "logic_confidence": 80,
+            "confidence_justification": "Supervision requirement is explicit but enforcement depends on outside provider metadata; captured basic SQL stub.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Associate Professional Counselors Must Work Under Supervision - PA",
+            "description": "Pennsylvania licensed associate professional counselors (LAPC) must work under the supervision of a licensed professional counselor or related licensed professional as approved by the board. Services provided in a private setting without such supervision are not covered.",
+            "sql_implementation": "SELECT \n  C1.claim_number,\n  NULL AS line_number,\n  'DENY' AS adjudication_action,\n  'LAPC - Must be under board-approved supervision in PA; not covered for unsupervised/practice in private setting' AS denial_reason\nFROM claim C1\nWHERE C1.state = 'PA'\n  AND (\n    C1.npi IN (\n      SELECT provider_npi FROM PROVIDER_TABLE WHERE specialty_code = 'LAPC' AND (supervision_status IS NULL OR supervision_status = 'UNSUPERVISED')\n    )\n  );",
+            "logic_confidence": 80,
+            "confidence_justification": "Supervision requirement is explicit but presumes availability of specialty and supervision status; SQL is basic per instructions.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Service Not Covered for Certified Registered Nurse Anesthetists (CRNA)",
+            "description": "This policy does not apply to CRNA services; claims from CRNAs must follow separate reimbursement rules and are not covered under RP-068.",
+            "sql_implementation": "SELECT \n  C1.claim_number,\n  NULL AS line_number,\n  'SKIP_POLICY' AS adjudication_action,\n  'Policy RP-068 not applicable to CRNA services; refer to CRNA-specific policies' AS denial_reason\nFROM claim C1\nWHERE C1.npi IN (\n  SELECT provider_npi FROM PROVIDER_TABLE WHERE specialty_code = 'CRNA'\n);",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy explicitly states CRNA services are out of scope for this policy; SQL defers processing.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-068"
+}

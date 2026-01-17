@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modifier Reduction Glossary - Report</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.2em;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .rules-container {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .rules-header {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #60a5fa;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+
+        .rule {
+            background: rgba(51, 65, 85, 0.8);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .rule:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .rule-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .rule-header:hover {
+            background: rgba(71, 85, 105, 0.5);
+        }
+
+        .rule-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .rule-number {
+            background: #3b82f6;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .rule-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .rule-badges {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .classification-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .confidence-badge {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            color: #60a5fa;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.expanded {
+            transform: rotate(180deg);
+        }
+
+        .rule-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .rule-content.expanded {
+            max-height: 3000px;
+        }
+
+        .rule-body {
+            padding: 25px;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1em;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .section-content {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 15px;
+            border-radius: 6px;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .sql-code {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .sql-code pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .justification {
+            font-style: italic;
+            color: #94a3b8;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #3b82f6;
+            padding: 10px 20px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #60a5fa;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .header-info {
+                grid-template-columns: 1fr;
+            }
+
+            .rule-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .rule-badges {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Modifier Reduction Glossary</h1>
+            <div class="header-info">
+                <div class="info-card">
+                    <div class="info-label">Policy Number</div>
+                    <div class="info-value">RP-065</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Document Name</div>
+                    <div class="info-value">RP-065</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Total Rules</div>
+                    <div class="info-value">11</div>
+                </div>
+                <div class="info-card">
+                    <div class="info-label">Avg Confidence</div>
+                    <div class="info-value">85.9%</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="rules-container">
+            <h2 class="rules-header">Policy Rules (11)</h2>
+
+            <div class="stats-bar">
+
+                <div class="stat-item">
+                    <div class="stat-label">Mutual Exclusion</div>
+                    <div class="stat-value">8</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-label">Overutilization</div>
+                    <div class="stat-value">1</div>
+                </div>
+
+                <div class="stat-item">
+                    <div class="stat-label">Service Not Covered</div>
+                    <div class="stat-value">2</div>
+                </div>
+
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">1</div>
+                        <div class="rule-name">Modifier 24 - E&amp;M During Post-Op Period Must Be Unrelated</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">80%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Claims reporting Modifier 24 must use the modifier only with E&amp;M services provided during the post-operative period when the E&amp;M service is unrelated to the original procedure.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;PEND_FOR_REVIEW&#x27; AS adjudication_action,
+  &#x27;Modifier 24 requires E&amp;M service during postoperative period to be unrelated to the original procedure.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.modifiers LIKE &#x27;%24%&#x27;;</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 80%</div>
+                            <div class="section-content justification">Rule for Modifier 24 use is clear, but claim line data may not explicitly indicate &#x27;unrelated&#x27;, thus requires some interpretation.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">2</div>
+                        <div class="rule-name">Modifier 25 - E&amp;M on Same Day as Procedure Must Be Significant, Separate</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">80%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Modifier 25 may only be appended to E&amp;M services on the same DOS as another procedure or service when it is significant and separately identifiable.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;PEND_FOR_REVIEW&#x27; AS adjudication_action,
+  &#x27;Modifier 25 requires significant, separately identifiable E&amp;M service on same day as another procedure.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.modifiers LIKE &#x27;%25%&#x27;;</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 80%</div>
+                            <div class="section-content justification">Requires pend for review as claim data alone cannot confirm significant/separate nature; guideline itself is explicit.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">3</div>
+                        <div class="rule-name">Modifier 51 - Multiple Procedures Not for E&amp;M/Physical Medicine/Rehab/Supplies</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">80%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Modifier 51 should be appended to multiple procedures performed at same session, except those involving E&amp;M, Physical Medicine &amp; Rehabilitation, or provision of supplies.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;PEND_FOR_REVIEW&#x27; AS adjudication_action,
+  &#x27;Modifier 51 used for multiple distinct procedures, not for E&amp;M, physical medicine, rehabilitation, or supply codes.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.modifiers LIKE &#x27;%51%&#x27;;</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 80%</div>
+                            <div class="section-content justification">Rule is clear but application to supply codes or rehab/E&amp;M requires review of associated procedure codes, which are not provided in this policy.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">4</div>
+                        <div class="rule-name">Modifier 76/77 - Repeat Procedure (Same/Different Provider) Not for E&amp;M</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">80%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Modifiers 76 and 77 should only be used for repeat procedures (other than E&amp;M) by the same or different provider.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;PEND_FOR_REVIEW&#x27; AS adjudication_action,
+  &#x27;Modifier 76 or 77 used on repeat procedure by same or different provider, but not allowed for E&amp;M.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE (L1.modifiers LIKE &#x27;%76%&#x27; OR L1.modifiers LIKE &#x27;%77%&#x27;);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 80%</div>
+                            <div class="section-content justification">Policy excludes E&amp;M; further review needed to identify if procedure code is E&amp;M.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">5</div>
+                        <div class="rule-name">Modifiers UN, UP, UQ, UR, US - Multiple Patients Served on One Trip</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #f59e0b; color: #fff;">
+                            Overutilization
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Modifiers UN, UP, UQ, UR, and US must be used only to report number of patients served (2, 3, 4, 5, 6+) per trip/location.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;PEND_FOR_REVIEW&#x27; AS adjudication_action,
+  &#x27;Modifier UN, UP, UQ, UR, or US should indicate number of patients served on that trip.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE (L1.modifiers LIKE &#x27;%UN%&#x27; OR L1.modifiers LIKE &#x27;%UP%&#x27; OR L1.modifiers LIKE &#x27;%UQ%&#x27; OR L1.modifiers LIKE &#x27;%UR%&#x27; OR L1.modifiers LIKE &#x27;%US%&#x27;);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Modifier intent and requirement are explicit for these codes.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">6</div>
+                        <div class="rule-name">Modifiers FX and FY - X-ray Technology Indicator</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">85%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Modifier FX (film) and FY (computed radiography cassette) indicate the technology used to perform X-rays and should only be used with appropriate radiology procedure codes.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;PEND_FOR_REVIEW&#x27; AS adjudication_action,
+  &#x27;Modifiers FX or FY indicate X-ray technology; assure correct usage only with radiology codes.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE (L1.modifiers LIKE &#x27;%FX%&#x27; OR L1.modifiers LIKE &#x27;%FY%&#x27;);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 85%</div>
+                            <div class="section-content justification">Usage should be restricted to radiology codes; requires some review if only modifiers present without code checks.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">7</div>
+                        <div class="rule-name">Modifier 80 - Assistant Surgery</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Modifier 80 must be used only to indicate provider actively assisted as surgeon in charge of case.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;PEND_FOR_REVIEW&#x27; AS adjudication_action,
+  &#x27;Modifier 80 used; must confirm provider was assistant surgeon as per policy.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.modifiers LIKE &#x27;%80%&#x27;;</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Rule is explicit, but assistant status may require additional review.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">8</div>
+                        <div class="rule-name">Modifier 90 - Reference Laboratory</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Modifier 90 must only be used to indicate laboratory services performed by party other than reporting physician.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;PEND_FOR_REVIEW&#x27; AS adjudication_action,
+  &#x27;Modifier 90 indicates reference laboratory; verify service performed by external lab.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.modifiers LIKE &#x27;%90%&#x27;;</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Policy states clear intent for Modifier 90; claim alone may not prove external party status.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">9</div>
+                        <div class="rule-name">Modifier 95/93/FQ - Audio/Video Telemedicine Service</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Modifiers 95 (video), 93 and FQ (audio only) must be used only when the service was rendered via synchronous telemedicine using appropriate technology.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;PEND_FOR_REVIEW&#x27; AS adjudication_action,
+  &#x27;Modifier 95, 93, or FQ requires documentation of synchronous telemedicine service as per policy.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE (L1.modifiers LIKE &#x27;%95%&#x27; OR L1.modifiers LIKE &#x27;%93%&#x27; OR L1.modifiers LIKE &#x27;%FQ%&#x27;);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Modifier intent is explicit and directly stated.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">10</div>
+                        <div class="rule-name">CO/CQ - Therapy Assistant Services</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                            Service Not Covered
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">CO and CQ modifiers must be used only when occupational or physical therapy services are furnished in whole or part by an assistant.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;PEND_FOR_REVIEW&#x27; AS adjudication_action,
+  &#x27;Modifier CO or CQ should be used when services performed by therapy assistant.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE (L1.modifiers LIKE &#x27;%CO%&#x27; OR L1.modifiers LIKE &#x27;%CQ%&#x27;);</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Rule is explicit, pending confirmation of therapist/assistant involvement.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rule">
+                <div class="rule-header" onclick="toggleRule(this)">
+                    <div class="rule-title">
+                        <div class="rule-number">11</div>
+                        <div class="rule-name">Modifier FS - Split/Shared E&amp;M Service</div>
+                    </div>
+                    <div class="rule-badges">
+                        <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                            Mutual Exclusion
+                        </span>
+                        <span class="confidence-badge">90%</span>
+                        <span class="toggle-icon">▼</span>
+                    </div>
+                </div>
+                <div class="rule-content">
+                    <div class="rule-body">
+                        <div class="section">
+                            <div class="section-title">Description</div>
+                            <div class="section-content">Modifier FS should be used to report a split/shared evaluation and management visit by a physician and mid-level provider.</div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">SQL Implementation</div>
+                            <div class="sql-code">
+                                <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;PEND_FOR_REVIEW&#x27; AS adjudication_action,
+  &#x27;Modifier FS requires split/shared E&amp;M visit between physician and mid-level provider.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.modifiers LIKE &#x27;%FS%&#x27;;</pre>
+                            </div>
+                        </div>
+
+                        <div class="section">
+                            <div class="section-title">Logic Confidence: 90%</div>
+                            <div class="section-content justification">Modifier purpose and use is explicitly defined.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function toggleRule(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+
+            content.classList.toggle('expanded');
+            icon.classList.toggle('expanded');
+        }
+    </script>
+</body>
+</html>

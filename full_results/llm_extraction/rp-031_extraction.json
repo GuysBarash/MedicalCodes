@@ -1,0 +1,25 @@
+{
+    "policy_name": "Fractures and Dislocations",
+    "policy_number": "RP-031",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Closed Reductions and Dislocations in Same Area On Same Date",
+            "description": "When both a closed reduction of a fracture and a closed reduction of a dislocation in the same area are performed on the same date of service, and a combination code does not exist, itemized charges should be combined and only the appropriate code for the closed reduction of the fracture is reimbursed.",
+            "sql_implementation": "WITH FRACTURE_CODES AS (\n  SELECT code FROM (VALUES\n    ('23605'), ('23615'), ('23620'), ('23625'), ('23650'), ('23655'), ('23660'), ('23665'), ('23670'),\n    ('23675'), ('23680'), ('26700'), ('26742'), ('27222'), ('27250'), ('27252'), ('27510'), ('27532'),\n    ('27550'), ('27552'), ('27762'), ('27788'), ('27810'), ('27818'), ('27840'), ('27842'), ('28455'),\n    ('28456'), ('28495'), ('28496'), ('28515'), ('28545'), ('28660'), ('28665')\n  ) AS t(code)\n)\n\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Closed reduction fracture or dislocation code denied because separate reimbursement not allowed for both in same area on same date when no combination code exists.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM FRACTURE_CODES)\n  AND EXISTS (\n    SELECT 1 \n    FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.dos_from = L1.dos_from\n      AND L2.procedure_code IN (SELECT code FROM FRACTURE_CODES)\n  );",
+            "logic_confidence": 85,
+            "confidence_justification": "Logic is explicit but requires minor interpretation to link code list to 'same area'. Policy states only fracture code is reimbursed.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Costochondral Separations Not Processed as Dislocations",
+            "description": "Claims reporting costochondral separation should not be processed as dislocation; instead, these are treated as medical care and not reimbursed under joint dislocation procedure codes.",
+            "sql_implementation": "WITH DISLOCATION_CODES AS (\n  SELECT code FROM (VALUES\n    ('23605'), ('23615'), ('23620'), ('23625'), ('23650'), ('23655'), ('23660'), ('23665'), ('23670'),\n    ('23675'), ('23680'), ('26700'), ('26742'), ('27222'), ('27250'), ('27252'), ('27510'), ('27532'),\n    ('27550'), ('27552'), ('27762'), ('27788'), ('27810'), ('27818'), ('27840'), ('27842'), ('28455'),\n    ('28456'), ('28495'), ('28496'), ('28515'), ('28545'), ('28660'), ('28665')\n  ) AS t(code)\n)\n\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Costochondral separation diagnosis is not reimbursed as a dislocation; processed as medical care, not a joint dislocation procedure.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM DISLOCATION_CODES)\n  AND L1.diagnosis_codes LIKE '%S23.41%';",
+            "logic_confidence": 80,
+            "confidence_justification": "Requires using diagnosis code S23.41 (costochondral separation), which is standard. Policy clearly states non-reimbursement as a dislocation.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-031"
+}

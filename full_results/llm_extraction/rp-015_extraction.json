@@ -1,0 +1,43 @@
+{
+    "policy_name": "Professional and Technical Components for Applicable Services",
+    "policy_number": "RP-015",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Total Procedure Billing Restrictions in Facility/Institutional Settings",
+            "description": "When both professional (modifier 26) and technical (modifier TC) components of a procedure are performed by the same professional provider in a facility setting (inpatient hospital, outpatient hospital, skilled nursing facility, or ambulatory surgical center), only the professional component (modifier 26) may be reimbursed. Technical charges (modifier TC) are not reimbursed to the professional provider in these settings.",
+            "sql_implementation": "WITH FACILITY_POS AS (\\n  SELECT code FROM (VALUES\\n    ('21'), ('22'), ('23'), ('24')\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Technical component (modifier TC) is not reimbursed to the professional provider when billed in facility setting POS: ' || L1.pos AS denial_reason\\nFROM claim_line L1\\nWHERE L1.modifiers LIKE '%TC%'\\n  AND L1.pos IN (SELECT code FROM FACILITY_POS);",
+            "logic_confidence": 95,
+            "confidence_justification": "Explicitly stated in the policy with clear setting and modifier criteria.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Total Procedure Billing Restriction for Same Provider in Non-Facility Settings",
+            "description": "When both technical (modifier TC) and professional (modifier 26) components of a procedure are performed by the same provider in a non-facility setting, a single total procedure should be reported; separate billing for both TC and 26 modifiers by the same provider on the same date is not allowed.",
+            "sql_implementation": "SELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Professional and technical components cannot be billed separately by the same provider for the same procedure and DOS in non-facility settings' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE (L1.modifiers LIKE '%TC%' OR L1.modifiers LIKE '%26%')\\n  AND L1.pos NOT IN ('21','22','23','24')\\n  AND EXISTS (\\n    SELECT 1 \\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.procedure_code = L1.procedure_code\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.npi = L1.npi\\n      AND ((L1.modifiers LIKE '%TC%' AND L2.modifiers LIKE '%26%') OR (L1.modifiers LIKE '%26%' AND L2.modifiers LIKE '%TC%'))\\n  );",
+            "logic_confidence": 92,
+            "confidence_justification": "Direct from policy wording; logic for the same provider, DOS, and code with both modifiers is clear.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Professional Component Billing Must Match Professional DOS",
+            "description": "When reporting the professional component (modifier 26), the date of service must reflect when the interpretation/service occurred, not the date of the technical component.",
+            "sql_implementation": "SELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'PEND_FOR_REVIEW' AS adjudication_action,\\n  'Professional component (modifier 26) must use DOS reflecting the professional service, not the technical component date' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.modifiers LIKE '%26%';",
+            "logic_confidence": 85,
+            "confidence_justification": "Policy specifies requirement; enforcement is limited by available data on claim, thus flagged for review.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Technical Component Not Payable to Professional Provider for Hospital or SNF Patients (Medicare Advantage)",
+            "description": "For Medicare Advantage claims, payment for the technical component of diagnostic services is not allowed if the member is a patient of a hospital or skilled nursing facility.",
+            "sql_implementation": "WITH MA_STATES AS (\\n  SELECT code FROM (VALUES ('PA'), ('WV'), ('DE'), ('NY')) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Technical component (modifier TC) not payable for Medicare Advantage members who are hospital or SNF patients' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.modifiers LIKE '%TC%'\\n  AND C1.market_type = 'Medicare Advantage'\\n  AND L1.pos IN ('21','31');",
+            "logic_confidence": 95,
+            "confidence_justification": "Guidance and applicable markets are explicitly defined in the policy.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-015"
+}

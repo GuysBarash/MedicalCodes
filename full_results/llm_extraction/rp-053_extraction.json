@@ -1,0 +1,52 @@
+{
+    "policy_name": "Advanced Gene and Cellular Therapies",
+    "policy_number": "RP-053",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Fractionated Payment Modifier LU Denied on CAR-T Services",
+            "description": "Claims for CAR-T therapy services billed with modifier LU (fractionated payment) will be denied. The Plan does not reimburse fractionate amounts for CAR-T services.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Fractionated payment modifier LU is not reimbursable for CAR-T services.' AS denial_reason\nFROM claim_line L1\nWHERE L1.modifiers LIKE '%LU%';",
+            "logic_confidence": 95,
+            "confidence_justification": "The policy explicitly states that modifier LU is not reimbursed for CAR-T therapy services.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "CAR-T Processing Steps Not Separately Payable in Outpatient",
+            "description": "CPT codes 0537T, 0538T, and 0539T for CAR-T collection, preparation, and receipt/handling are not separately reimbursable under OPPS if billed on outpatient claims.",
+            "sql_implementation": "WITH PROCESSING_CODES AS (\n  SELECT code FROM (VALUES ('0537T'), ('0538T'), ('0539T')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'CAR-T collection, preparation, or handling step code ' || L1.procedure_code || ' not separately reimbursable under OPPS; charges will be denied.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM PROCESSING_CODES)\n  AND C1.claim_type_form = 'UB';",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy explicitly lists the CPT codes and states they are not paid separately in outpatient claims.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Denied Use of CAR-T Drug Codes Without Administration in Outpatient Setting",
+            "description": "On outpatient claims, Q-codes for CAR-T drugs (Q2041, Q2042, Q2053, Q2054, Q2055, Q2056) must only be billed when cells are administered. Charges without administration will be denied.",
+            "sql_implementation": "WITH CAR_T_QCODES AS (\n  SELECT code FROM (VALUES ('Q2041'), ('Q2042'), ('Q2053'), ('Q2054'), ('Q2055'), ('Q2056')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'CAR-T drug code ' || L1.procedure_code || ' reimbursable only when viable T-cells are administered in HOPD setting.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM CAR_T_QCODES)\n  AND C1.claim_type_form = 'UB'\n  AND NOT EXISTS (\n    SELECT 1 FROM claim_line L2 \n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.procedure_code = '0540T'\n      AND L2.dos_from = L1.dos_from\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Rule directly maps to policy scenario limiting CAR-T Q-codes to settings with administration.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Revenue Code Requirement for CAR-T Drug and Services",
+            "description": "Claims for CAR-T and gene therapy must include appropriate NUBC revenue codes: 0874/0875 for infusion/injection, 0891 for the drug, and 0892 for FDA Approved Gene Therapy. Missing required revenue codes will be denied.",
+            "sql_implementation": "WITH REQUIRED_REVENUE_CODES AS (\n  SELECT code FROM (VALUES ('0874'), ('0875'), ('0891'), ('0892')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' as adjudication_action,\n  'Required NUBC revenue code for CAR-T/gene therapy services missing.' AS denial_reason\nFROM claim_line L1\nWHERE EXISTS (\n    SELECT 1\n    FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number = L1.line_number\n      AND (\n        (L2.procedure_code IN (SELECT code FROM (VALUES ('Q2041'),('Q2042'),('Q2053'),('Q2054'),('Q2055'),('Q2056'),('J3398'),('J3399'),('J1411'),('J1412'),('J1413'),('J3393'),('J3394'),('J9029'),('J3401'),('J9325'),('J2326')) AS pc(code))\n         OR L2.procedure_code_system = 'HCPCS')\n      )\n)\nAND NOT EXISTS (\n  SELECT 1 FROM claim_line L3\n  WHERE L3.claim_number = L1.claim_number\n    AND L3.line_number = L1.line_number\n    AND (\n      L3.pos IN (SELECT code FROM REQUIRED_REVENUE_CODES)\n    )\n);",
+            "logic_confidence": 88,
+            "confidence_justification": "Rule is clear that specific revenue codes are required for services and products; minor assumption on claim data mapping.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Not Otherwise Classified (NOC) Codes Remain in Scope When Updated",
+            "description": "When NOC/temporary codes (e.g., J3590, C9399) are replaced by specific HCPCS codes, claims must use the updated code for the same therapy. Use of NOC codes when a specific code is available will result in denial.",
+            "sql_implementation": "WITH NOC_CODES AS (\n  SELECT code FROM (VALUES ('J3590'), ('C9399')) AS t(code)\n),\nSPECIFIC_CODES AS (\n  SELECT code FROM (VALUES ('Q2041'), ('Q2042'), ('Q2053'), ('Q2054'), ('Q2055'), ('Q2056'), ('J3393'), ('J3394')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Use of NOC/temporary code ' || L1.procedure_code || ' denied; a specific code for this therapy is available.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM NOC_CODES)\n  AND EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.procedure_code IN (SELECT code FROM SPECIFIC_CODES)\n      AND L2.dos_from = L1.dos_from\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy explicitly instructs to use updated specific code rather than NOC once assigned.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-053"
+}

@@ -1,0 +1,67 @@
+ 
+ 
+ 
+Highmark Reimbursement Policy Bulletin  
+ 
+ 
+ 
+ 
+Bulletin Number:  RP-062 
+Subject:  Durable Medical Equipment MUE Value  
+Effective Date:  October 1, 2020  End Date:   
+Issue Date:  June 12, 2023  Revised Date :        June 2023   
+Date Reviewed:  May 2023   
+Source:  Reimbursement Policy  
+ 
+ 
+PURPOSE:  
+ 
+CMS has estab lished units of service edits referred to as Medically Unlikely Edits  (MUEs). An MUE for a 
+HCPCS/CPT code is the maximum number of units of service (UOS) under most circumstances allowable 
+by the same p rovider for the same patient  on the same date of servi ce.  
+ 
+ 
+REIMBURSEMENT GUIDELINES:  
+ 
+The Plan  has established MUE  values  that generally align with CMS MUEs , which are the highest number 
+of units eligible for reimbursement of services on a single date of service. This guideline applies whether a 
+physician o r other health care professional submits one CPT or HCPCS code with multiple units on a single 
+claim line or multiple claim lines with one or more unit(s) on each line , under the same claim or different 
+claim numbers.  It is common coding practice for some  CPT and HCPCS codes to be  submitted with 
+multiple units.  MUE Service Cap logic is only applicable to procedure codes that are designated as eligible 
+more than once per date of service. DME MUE values will be applied to ancillary providers, and the 
+Practi tioner values will be applied to physician claims.  
+ 
+Note : MUE values are  evaluated and/or updated quarterly to reflect new, changed, and deleted codes.  
+Any mid quarter CMS updates will be considered on a case -by-case basis for the implementation 
+effective date.  
+ 
+ Applicable Commercial Market      PA     WV    DE    NY  
+Applicable Medicare Advantage Market      PA     WV    DE    NY  
+Applicable Claim Type      UB   1500       
+        A checked box indicates the policy is applicable to that market either entirely, or partially, as indicated within the policy.  
+Reimbursement Policy designation of Professional or Facility application is based on how the provider is contracted with the Plan. 
+This Policy supersedes direction provided in Bulletins prior to the effective date of this policy.  
+HISTORY VERSIONPage 2 of 2 
+ 
+ RELATED POLICIES:  
+ 
+Refer to the following Reimbursement Policies for additional information:  
+• RP-035: Correct Coding Guideli nes  
+ 
+REFERENCES : 
+• Centers for Medicare & Medicaid Services; (2008) Medicare Publishes Billing Edits to Reduce 
+Payment Errors.  
+https://www.cms.gov/newsroom/press -releases/medicare -publishes -billing -edits -reduce -payment -errors  
+ 
+• Centers f or Medicare & Medicaid Services; (2020) CMS National Correct Coding Initiative Program 
+(NCCI) Medicare & Medicaid Program.  https://www.cms.gov/Medicare/Coding/NationalCorrectCod InitEd/MUE  
+ 
+POLICY UPDATE HISTORY INFORMATION : 
+10 / 2020  Implementation  
+11 / 2021  Added NY region applicable to the policy  
+1 / 2022  Added Delaware Medicare Advantage applicable to the policy  
+6 / 2023  Administrative policy review with no changes in policy direction  
+ 
+ 
+ 

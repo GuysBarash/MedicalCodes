@@ -1,0 +1,52 @@
+{
+    "policy_name": "Bilateral and Multiple Surgical Procedures",
+    "policy_number": "RP-014",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Modifier 51-Exempt and Add-on Procedures Exclusion",
+            "description": "Procedures that are Modifier 51-exempt or designated as add-on procedures (see AMA CPT Appendix D/E), or reported with Modifier 78 or 55, are excluded from multiple procedure reduction rules.",
+            "sql_implementation": "WITH MODIFIER_51_EXEMPT AS (\n  SELECT code FROM (VALUES ('MODIFIER_51_EXEMPT_PLACEHOLDER')) AS t(code)\n),\nADD_ON_PROCEDURES AS (\n  SELECT code FROM (VALUES ('ADD_ON_PROCEDURE_PLACEHOLDER')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'SKIP_POLICY' AS adjudication_action,\n  'Procedure is Modifier 51-exempt, add-on, or reported with Modifier 78 or 55; multiple surgery reductions do not apply' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM MODIFIER_51_EXEMPT)\n  OR L1.procedure_code IN (SELECT code FROM ADD_ON_PROCEDURES)\n  OR L1.modifiers LIKE '%78%'\n  OR L1.modifiers LIKE '%55%';",
+            "logic_confidence": 90,
+            "confidence_justification": "Rule is explicit in the policy; exact code lists must be externally referenced.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Add-on Procedures Without Primary Procedure Denial",
+            "description": "Add-on procedures reported without the appropriate primary procedure will be denied as non-billable.",
+            "sql_implementation": "WITH ADD_ON_PROCEDURES AS (\n  SELECT code FROM (VALUES ('ADD_ON_PROCEDURE_PLACEHOLDER')) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Add-on procedure ' || L1.procedure_code || ' reported without required primary procedure' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM ADD_ON_PROCEDURES)\n  AND NOT EXISTS (\n    SELECT 1 FROM claim_line L2 \n    WHERE L2.claim_number = L1.claim_number \n      AND L2.line_number != L1.line_number \n      AND L2.dos_from = L1.dos_from\n      AND L2.procedure_code NOT IN (SELECT code FROM ADD_ON_PROCEDURES)\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy is clear that add-on codes require a primary code on same claim and DOS.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Multiple Procedures (Modifier 51) - More Than 5 Procedures Require Manual Review",
+            "description": "For professional claims, more than five surgical procedures (Modifier 51) on the same day by the same provider require manual review; subsequent procedures are paid on a by-report basis.",
+            "sql_implementation": "WITH MULTIPLE_SURGICAL_CODES AS (\n  SELECT DISTINCT procedure_code FROM claim_line WHERE modifiers LIKE '%51%'\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'More than five surgical procedures (modifier 51) billed by same provider on same day; subsequent procedures require manual review' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT procedure_code FROM MULTIPLE_SURGICAL_CODES)\n  AND (\n    SELECT COUNT(*) FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.dos_from = L1.dos_from\n      AND L2.npi = L1.npi\n      AND L2.patient_id = C1.patient_id\n      AND L2.modifiers LIKE '%51%'\n  ) > 5;",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy gives explicit count threshold and handling for >5 procedures.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Trauma-Related Modifier ST Rules (Commercial, Excludes NY)",
+            "description": "For commercial claims (except NY), when multiple surgical procedures are performed due to trauma (modifier ST), the second highest paying procedure is paid at 75% and all additional procedures at 50%.",
+            "sql_implementation": "SELECT \n  L1.claim_number,\n  L1.line_number,\n  'PEND_FOR_REVIEW' AS adjudication_action,\n  'Multiple trauma-related surgical procedures (modifier ST); adjust payment rates as per policy' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.modifiers LIKE '%ST%'\n  AND C1.market_type = 'Commercial'\n  AND C1.state IN ('PA','WV','DE')\n  AND (\n    SELECT COUNT(*) FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.dos_from = L1.dos_from\n      AND L2.npi = L1.npi\n      AND L2.patient_id = C1.patient_id\n      AND L2.modifiers LIKE '%ST%'\n  ) > 1;",
+            "logic_confidence": 90,
+            "confidence_justification": "Payment differentials are clearly defined for trauma and explicit market/state exception.",
+            "rule_classification": "Overutilization"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Bilateral Procedure Modifier 50 Not Allowed for Certain Codes (Bilateral Indicator 0 or 9)",
+            "description": "Codes with a CMS bilateral indicator of 0 or 9 are not eligible for modifier 50. If billed with -50 or RT/LT or units=2, lines should be denied.",
+            "sql_implementation": "WITH BILATERAL_0_OR_9 AS (\n  SELECT code FROM (VALUES ('BILATERAL_0_CODE'), ('BILATERAL_9_CODE')) AS t(code)\n)\nSELECT\n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Bilateral modifier or units not allowed for code ' || L1.procedure_code || ' (Bilateral indicator 0 or 9)' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM BILATERAL_0_OR_9)\n  AND (\n    L1.modifiers LIKE '%50%' OR\n    (L1.modifiers LIKE '%RT%' AND L1.modifiers LIKE '%LT%') OR\n    L1.units = 2\n  );",
+            "logic_confidence": 92,
+            "confidence_justification": "CMS bilateral indicator rules are explicit; actual bilat. code lists are externally maintained.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-014"
+}
