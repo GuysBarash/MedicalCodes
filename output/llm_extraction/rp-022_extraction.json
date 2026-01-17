@@ -1,0 +1,34 @@
+{
+    "policy_name": "Repeat Surgical Procedures",
+    "policy_number": "RP-022",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "Add-On Codes Must Be Reported With Primary Procedure Codes (Commercial & Medicare Advantage)",
+            "description": "CPT codes 33530, 35390, or 35700, representing repeat surgical reoperation, must not be reported independently. These codes are only reimbursable if reported on the same claim with a designated primary surgical procedure code. If 33530, 35390, or 35700 are billed without an appropriate primary procedure code, the add-on code is denied.",
+            "sql_implementation": "WITH ADD_ON_CODES AS ( \n  SELECT code FROM (VALUES \n    ('33530'), ('35390'), ('35700') \n  ) AS t(code)\n),\nPRIMARY_CODES AS (\n  SELECT code FROM (VALUES \n    ('33390'), ('33391'), ('33404'), ('33405'), ('33406'), ('33410'),\n    ('33411'), ('33412'), ('33413'), ('33414'), ('33415'), ('33416'),\n    ('33417'), ('33418'), ('33419'), ('33420'), ('33422'), ('33425'),\n    ('33426'), ('33427'), ('33430'), ('33440'), ('33460'), ('33463'),\n    ('33464'), ('33465'), ('33468'), ('33474'), ('33475'), ('33476'),\n    ('33477'), ('33478'), ('33496'), ('33510'), ('33511'), ('33512'),\n    ('33513'), ('33514'), ('33516'), ('33517'), ('33518'), ('33519'),\n    ('33521'), ('33522'), ('33523'), ('33533'), ('33534'), ('33535'),\n    ('33536'), ('33863'), ('35301'), ('35556'), ('35566'), ('35571'),\n    ('35583'), ('35585'), ('35587'), ('35656'), ('35666'), ('35671')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Add-on code ' || L1.procedure_code || ' must be reported with a designated primary surgical procedure code on the same claim.' AS denial_reason\nFROM claim_line L1\nWHERE L1.procedure_code IN (SELECT code FROM ADD_ON_CODES)\n  AND NOT EXISTS (\n    SELECT 1 FROM claim_line L2\n    WHERE L2.claim_number = L1.claim_number\n      AND L2.line_number != L1.line_number\n      AND L2.dos_from = L1.dos_from\n      AND L2.procedure_code IN (SELECT code FROM PRIMARY_CODES)\n  );",
+            "logic_confidence": 98,
+            "confidence_justification": "The policy provides explicit add-on and primary code lists and clearly states reimbursement requirements. No interpretation is needed.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "Denial of Add-On Codes Billed Without Appropriate Modifiers During Postoperative Period (Medicare Advantage Only)",
+            "description": "For Medicare Advantage claims, repeat surgery codes 33530, 35390, or 35700 are separately reimbursed if reported in addition to their respective primary procedure codes. If the repeat procedure is performed during the postoperative period, the claim line for the repeat code must include modifier 58 or 79 to be separately reimbursed. If neither modifier is present, the add-on code is denied.",
+            "sql_implementation": "WITH ADD_ON_CODES AS (\n  SELECT code FROM (VALUES \n    ('33530'), ('35390'), ('35700')\n  ) AS t(code)\n),\nPRIMARY_CODES AS (\n  SELECT code FROM (VALUES \n    ('33390'), ('33391'), ('33404'), ('33405'), ('33406'), ('33410'),\n    ('33411'), ('33412'), ('33413'), ('33414'), ('33415'), ('33416'),\n    ('33417'), ('33418'), ('33419'), ('33420'), ('33422'), ('33425'),\n    ('33426'), ('33427'), ('33430'), ('33440'), ('33460'), ('33463'),\n    ('33464'), ('33465'), ('33468'), ('33474'), ('33475'), ('33476'),\n    ('33477'), ('33478'), ('33496'), ('33510'), ('33511'), ('33512'),\n    ('33513'), ('33514'), ('33516'), ('33517'), ('33518'), ('33519'),\n    ('33521'), ('33522'), ('33523'), ('33533'), ('33534'), ('33535'),\n    ('33536'), ('33863'), ('35301'), ('35556'), ('35566'), ('35571'),\n    ('35583'), ('35585'), ('35587'), ('35656'), ('35666'), ('35671')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Repeat surgical add-on code ' || L1.procedure_code || ' requires modifier 58 or 79 during postoperative period.' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM ADD_ON_CODES)\n  AND C1.market_type = 'Medicare Advantage'\n  AND NOT (L1.modifiers LIKE '%58%' OR L1.modifiers LIKE '%79%');",
+            "logic_confidence": 90,
+            "confidence_justification": "Modifier requirements and code applicability are explicitly stated for Medicare Advantage; logic is directly supported by policy text.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Add-On Codes Denied If Not in Applicable Markets or Claim Types",
+            "description": "Codes 33530, 35390, or 35700 are only considered for reimbursement in markets PA, WV, DE, and NY and for claim types UB and 1500. Reporting these codes outside of these markets or claim types will result in denial.",
+            "sql_implementation": "WITH ADD_ON_CODES AS (\n  SELECT code FROM (VALUES \n    ('33530'), ('35390'), ('35700')\n  ) AS t(code)\n)\nSELECT \n  L1.claim_number,\n  L1.line_number,\n  'DENY' AS adjudication_action,\n  'Add-on code ' || L1.procedure_code || ' not covered outside specified markets (PA, WV, DE, NY) or claim types (UB, 1500).' AS denial_reason\nFROM claim_line L1\nJOIN claim C1 ON L1.claim_number = C1.claim_number\nWHERE L1.procedure_code IN (SELECT code FROM ADD_ON_CODES)\n  AND (C1.state NOT IN ('PA','WV','DE','NY') OR C1.claim_type_form NOT IN ('UB','1500'));",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy directly lists market and claim type applicability; logic requires no interpretation.",
+            "rule_classification": "Service Not Covered"
+        }
+    ],
+    "document name": "rp-022"
+}

@@ -1,0 +1,3115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Policy Reports - Complete Index</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Navigation */
+        .nav {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 20px;
+            z-index: 100;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-button {
+            background: rgba(59, 130, 246, 0.3);
+            border: 2px solid #3b82f6;
+            color: #e2e8f0;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            font-weight: 600;
+        }
+
+        .nav-button:hover {
+            background: #3b82f6;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .nav-button.active {
+            background: #3b82f6;
+            color: #fff;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            color: #cbd5e1;
+            margin-bottom: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #60a5fa;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Search */
+        .search-container {
+            margin-bottom: 30px;
+            background: rgba(30, 41, 59, 0.6);
+            padding: 20px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1em;
+            border: 2px solid #3b82f6;
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.8);
+            color: #e2e8f0;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-box:focus {
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+        }
+
+        .search-box::placeholder {
+            color: #64748b;
+        }
+
+        /* Policy Cards Grid */
+        .policies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .policy-card {
+            background: rgba(51, 65, 85, 0.8);
+            border-radius: 12px;
+            padding: 25px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .policy-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+            transform: translateY(-5px);
+            background: rgba(59, 65, 95, 0.9);
+        }
+
+        .policy-number {
+            display: inline-block;
+            background: #3b82f6;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.85em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .policy-name {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .policy-stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .policy-stat {
+            flex: 1;
+        }
+
+        .policy-stat-value {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #60a5fa;
+        }
+
+        .policy-stat-label {
+            font-size: 0.8em;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Individual Policy View */
+        .policy-detail {
+            display: none;
+        }
+
+        .policy-detail.active {
+            display: block;
+        }
+
+        .policy-detail-header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .policy-detail-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 15px;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-label {
+            font-size: 0.85em;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .info-value {
+            font-size: 1.2em;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Rules */
+        .rules-container {
+            background: rgba(30, 41, 59, 0.6);
+            border-radius: 12px;
+            padding: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .rules-header {
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            color: #60a5fa;
+            border-bottom: 2px solid #3b82f6;
+            padding-bottom: 10px;
+        }
+
+        .rule {
+            background: rgba(51, 65, 85, 0.8);
+            border-radius: 8px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .rule:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.2);
+        }
+
+        .rule-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            transition: background 0.3s ease;
+        }
+
+        .rule-header:hover {
+            background: rgba(71, 85, 105, 0.5);
+        }
+
+        .rule-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .rule-number {
+            background: #3b82f6;
+            color: #fff;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .rule-name {
+            font-size: 1.2em;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .rule-badges {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .classification-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .confidence-badge {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid #22c55e;
+            color: #86efac;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .toggle-icon {
+            font-size: 1.5em;
+            color: #60a5fa;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-icon.expanded {
+            transform: rotate(180deg);
+        }
+
+        .rule-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+
+        .rule-content.expanded {
+            max-height: 3000px;
+        }
+
+        .rule-body {
+            padding: 25px;
+            border-top: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 1em;
+            color: #60a5fa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .section-content {
+            background: rgba(15, 23, 42, 0.6);
+            padding: 15px;
+            border-radius: 6px;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        .sql-code {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 6px;
+            padding: 15px;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+            line-height: 1.5;
+            color: #e2e8f0;
+        }
+
+        .sql-code pre {
+            margin: 0;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .justification {
+            font-style: italic;
+            color: #94a3b8;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid #3b82f6;
+            padding: 10px 20px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            color: #94a3b8;
+            font-size: 1.2em;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #64748b;
+            font-size: 0.9em;
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .nav {
+                display: none;
+            }
+
+            .search-container {
+                display: none;
+            }
+
+            .rule-content {
+                max-height: none !important;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .policies-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .rule-title {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .rule-badges {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="nav">
+            <div class="nav-buttons">
+                <button class="nav-button active" onclick="showIndex()">📋 All Policies</button>
+                <button class="nav-button" onclick="window.print()">🖨️ Print Report</button>
+            </div>
+        </div>
+
+        <!-- Index View -->
+        <div id="indexView" class="view active">
+            <div class="header">
+                <h1>Healthcare Reimbursement Policies</h1>
+                <p class="subtitle">Comprehensive Policy Rules & SQL Implementation</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value">9</div>
+                        <div class="stat-label">Total Policies</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">35</div>
+                        <div class="stat-label">Total Rules</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">91.8%</div>
+                        <div class="stat-label">Avg Confidence</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="search-container">
+                <input 
+                    type="text" 
+                    class="search-box" 
+                    id="searchBox" 
+                    placeholder="Search policies by name or number..."
+                    onkeyup="filterPolicies()"
+                >
+            </div>
+
+            <div class="policies-grid" id="policiesGrid">
+
+                <div class="policy-card" onclick="showPolicy(0)" data-policy-name="microsurgery" data-policy-number="mrp-001">
+                    <div class="policy-number">MRP-001</div>
+                    <div class="policy-name">Microsurgery</div>
+                    <div class="policy-stats">
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">1</div>
+                            <div class="policy-stat-label">Rules</div>
+                        </div>
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">98%</div>
+                            <div class="policy-stat-label">Confidence</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="policy-card" onclick="showPolicy(1)" data-policy-name="modifiers co and cq reimbursement policy" data-policy-number="mrp-007">
+                    <div class="policy-number">MRP-007</div>
+                    <div class="policy-name">Modifiers CO and CQ Reimbursement Policy</div>
+                    <div class="policy-stats">
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">3</div>
+                            <div class="policy-stat-label">Rules</div>
+                        </div>
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">93%</div>
+                            <div class="policy-stat-label">Confidence</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="policy-card" onclick="showPolicy(2)" data-policy-name="assistant at surgery services" data-policy-number="rp-001">
+                    <div class="policy-number">RP-001</div>
+                    <div class="policy-name">Assistant at Surgery Services</div>
+                    <div class="policy-stats">
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">2</div>
+                            <div class="policy-stat-label">Rules</div>
+                        </div>
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">68%</div>
+                            <div class="policy-stat-label">Confidence</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="policy-card" onclick="showPolicy(3)" data-policy-name="modifiers 25, 59, xe, xp, xs, xu, and ft" data-policy-number="rp-009">
+                    <div class="policy-number">RP-009</div>
+                    <div class="policy-name">Modifiers 25, 59, XE, XP, XS, XU, and FT</div>
+                    <div class="policy-stats">
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">6</div>
+                            <div class="policy-stat-label">Rules</div>
+                        </div>
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">90%</div>
+                            <div class="policy-stat-label">Confidence</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="policy-card" onclick="showPolicy(4)" data-policy-name="procedure codes not applicable to commercial products" data-policy-number="rp-011">
+                    <div class="policy-number">RP-011</div>
+                    <div class="policy-name">Procedure Codes Not Applicable to Commercial Products</div>
+                    <div class="policy-stats">
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">2</div>
+                            <div class="policy-stat-label">Rules</div>
+                        </div>
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">100%</div>
+                            <div class="policy-stat-label">Confidence</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="policy-card" onclick="showPolicy(5)" data-policy-name="physician laboratory and pathology services" data-policy-number="rp-016">
+                    <div class="policy-number">RP-016</div>
+                    <div class="policy-name">Physician Laboratory and Pathology Services</div>
+                    <div class="policy-stats">
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">8</div>
+                            <div class="policy-stat-label">Rules</div>
+                        </div>
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">90%</div>
+                            <div class="policy-stat-label">Confidence</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="policy-card" onclick="showPolicy(6)" data-policy-name="annual gynecological and rectal exams" data-policy-number="rp-021">
+                    <div class="policy-number">RP-021</div>
+                    <div class="policy-name">Annual Gynecological and Rectal Exams</div>
+                    <div class="policy-stats">
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">5</div>
+                            <div class="policy-stat-label">Rules</div>
+                        </div>
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">96%</div>
+                            <div class="policy-stat-label">Confidence</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="policy-card" onclick="showPolicy(7)" data-policy-name="repeat surgical procedures" data-policy-number="rp-022">
+                    <div class="policy-number">RP-022</div>
+                    <div class="policy-name">Repeat Surgical Procedures</div>
+                    <div class="policy-stats">
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">3</div>
+                            <div class="policy-stat-label">Rules</div>
+                        </div>
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">94%</div>
+                            <div class="policy-stat-label">Confidence</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="policy-card" onclick="showPolicy(8)" data-policy-name="surgical techniques, procedures and related services" data-policy-number="rp-029">
+                    <div class="policy-number">RP-029</div>
+                    <div class="policy-name">Surgical Techniques, Procedures and Related Services</div>
+                    <div class="policy-stats">
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">5</div>
+                            <div class="policy-stat-label">Rules</div>
+                        </div>
+                        <div class="policy-stat">
+                            <div class="policy-stat-value">97%</div>
+                            <div class="policy-stat-label">Confidence</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="no-results" id="noResults" style="display: none;">
+                No policies found matching your search.
+            </div>
+        </div>
+
+        <!-- Individual Policy Views -->
+
+        <div id="policy0" class="view policy-detail">
+            <div class="policy-detail-header">
+                <h1>Microsurgery</h1>
+                <div class="header-info">
+                    <div class="info-card">
+                        <div class="info-label">Policy Number</div>
+                        <div class="info-value">MRP-001</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Document Name</div>
+                        <div class="info-value">mrp-001</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Total Rules</div>
+                        <div class="info-value">1</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Avg Confidence</div>
+                        <div class="info-value">98.0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rules-container">
+                <h2 class="rules-header">Policy Rules (1)</h2>
+
+                <div class="stats-bar">
+
+                    <div class="stat-item">
+                        <div class="stat-label">Mutual Exclusion</div>
+                        <div class="stat-value">1</div>
+                    </div>
+
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">1</div>
+                            <div class="rule-name">Procedure Code 69990 Only Payable with Approved Primary Procedures</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">98%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Add-on procedure code 69990 (Microsurgical Techniques, requiring use of operating microscope) will be reimbursed separately ONLY when billed with one of an explicit list of primary procedure codes on the same claim. If billed with a primary procedure not on the approved list, code 69990 will be denied.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH PRIMARY_CODES AS ( 
+  SELECT code FROM (VALUES  
+    (&#x27;61304&#x27;),(&#x27;61305&#x27;),(&#x27;61312&#x27;),(&#x27;61313&#x27;),(&#x27;61314&#x27;),(&#x27;61315&#x27;),(&#x27;61316&#x27;),(&#x27;61320&#x27;),(&#x27;61321&#x27;),(&#x27;61322&#x27;),(&#x27;61323&#x27;),(&#x27;61330&#x27;),(&#x27;61333&#x27;),(&#x27;61340&#x27;),(&#x27;61343&#x27;),(&#x27;61345&#x27;),(&#x27;61450&#x27;),(&#x27;61458&#x27;),(&#x27;61460&#x27;),(&#x27;61500&#x27;),(&#x27;61501&#x27;),(&#x27;61510&#x27;),(&#x27;61512&#x27;),(&#x27;61514&#x27;),(&#x27;61516&#x27;),(&#x27;61517&#x27;),(&#x27;61518&#x27;),(&#x27;61519&#x27;),(&#x27;61520&#x27;),(&#x27;61521&#x27;),(&#x27;61522&#x27;),(&#x27;61524&#x27;),(&#x27;61526&#x27;),(&#x27;61530&#x27;),(&#x27;61531&#x27;),(&#x27;61533&#x27;),(&#x27;61534&#x27;),(&#x27;61535&#x27;),(&#x27;61536&#x27;),(&#x27;61537&#x27;),(&#x27;61538&#x27;),(&#x27;61539&#x27;),(&#x27;61540&#x27;),(&#x27;61541&#x27;),(&#x27;61543&#x27;),(&#x27;61544&#x27;),(&#x27;61545&#x27;),(&#x27;61546&#x27;),(&#x27;61550&#x27;),(&#x27;61552&#x27;),(&#x27;61556&#x27;),(&#x27;61557&#x27;),(&#x27;61558&#x27;),(&#x27;61559&#x27;),(&#x27;61563&#x27;),(&#x27;61564&#x27;),(&#x27;61566&#x27;),(&#x27;61567&#x27;),(&#x27;61570&#x27;),(&#x27;61571&#x27;),(&#x27;61575&#x27;),(&#x27;61576&#x27;),(&#x27;61580&#x27;),(&#x27;61581&#x27;),(&#x27;61582&#x27;),(&#x27;61583&#x27;),(&#x27;61584&#x27;),(&#x27;61585&#x27;),(&#x27;61586&#x27;),(&#x27;61590&#x27;),(&#x27;61591&#x27;),(&#x27;61592&#x27;),(&#x27;61595&#x27;),(&#x27;61596&#x27;),(&#x27;61597&#x27;),(&#x27;61598&#x27;),(&#x27;61600&#x27;),(&#x27;61601&#x27;),(&#x27;61605&#x27;),(&#x27;61606&#x27;),(&#x27;61607&#x27;),(&#x27;61608&#x27;),(&#x27;61611&#x27;),(&#x27;61613&#x27;),(&#x27;61615&#x27;),(&#x27;61616&#x27;),(&#x27;61618&#x27;),(&#x27;61619&#x27;),(&#x27;61623&#x27;),(&#x27;61624&#x27;),(&#x27;61626&#x27;),(&#x27;61630&#x27;),(&#x27;61635&#x27;),(&#x27;61640&#x27;),(&#x27;61641&#x27;),(&#x27;61642&#x27;),(&#x27;61645&#x27;),(&#x27;61650&#x27;),(&#x27;61651&#x27;),(&#x27;61680&#x27;),(&#x27;61682&#x27;),(&#x27;61684&#x27;),(&#x27;61686&#x27;),(&#x27;61690&#x27;),(&#x27;61692&#x27;),(&#x27;61697&#x27;),(&#x27;61698&#x27;),(&#x27;61700&#x27;),(&#x27;61702&#x27;),(&#x27;61703&#x27;),(&#x27;61705&#x27;),(&#x27;61708&#x27;),(&#x27;61710&#x27;),(&#x27;61711&#x27;),(&#x27;62010&#x27;),(&#x27;62100&#x27;),(&#x27;63081&#x27;),(&#x27;63082&#x27;),(&#x27;63085&#x27;),(&#x27;63086&#x27;),(&#x27;63087&#x27;),(&#x27;63088&#x27;),(&#x27;63090&#x27;),(&#x27;63101&#x27;),(&#x27;63102&#x27;),(&#x27;63103&#x27;),(&#x27;63170&#x27;),(&#x27;63172&#x27;),(&#x27;63173&#x27;),(&#x27;63185&#x27;),(&#x27;63190&#x27;),(&#x27;63191&#x27;),(&#x27;63194&#x27;),(&#x27;63195&#x27;),(&#x27;63196&#x27;),(&#x27;63197&#x27;),(&#x27;63198&#x27;),(&#x27;63200&#x27;),(&#x27;63250&#x27;),(&#x27;63251&#x27;),(&#x27;63252&#x27;),(&#x27;63265&#x27;),(&#x27;63267&#x27;),(&#x27;63268&#x27;),(&#x27;63270&#x27;),(&#x27;63271&#x27;),(&#x27;63272&#x27;),(&#x27;63273&#x27;),(&#x27;63275&#x27;),(&#x27;63276&#x27;),(&#x27;63277&#x27;),(&#x27;63278&#x27;),(&#x27;63280&#x27;),(&#x27;63281&#x27;),(&#x27;63282&#x27;),(&#x27;63283&#x27;),(&#x27;63285&#x27;),(&#x27;63286&#x27;),(&#x27;63287&#x27;),(&#x27;63290&#x27;),(&#x27;63295&#x27;),(&#x27;63300&#x27;),(&#x27;63301&#x27;),(&#x27;63302&#x27;),(&#x27;63303&#x27;),(&#x27;63304&#x27;),(&#x27;63305&#x27;),(&#x27;63306&#x27;),(&#x27;63307&#x27;),(&#x27;63308&#x27;),(&#x27;63704&#x27;),(&#x27;63706&#x27;),(&#x27;63707&#x27;),(&#x27;63709&#x27;),(&#x27;63710&#x27;),(&#x27;64831&#x27;),(&#x27;64834&#x27;),(&#x27;64835&#x27;),(&#x27;64836&#x27;),(&#x27;64840&#x27;),(&#x27;64856&#x27;),(&#x27;64857&#x27;),(&#x27;64858&#x27;),(&#x27;64861&#x27;),(&#x27;64862&#x27;),(&#x27;64864&#x27;),(&#x27;64865&#x27;),(&#x27;64866&#x27;),(&#x27;64868&#x27;),(&#x27;64885&#x27;),(&#x27;64886&#x27;),(&#x27;64890&#x27;),(&#x27;64891&#x27;),(&#x27;64905&#x27;),(&#x27;64907&#x27;),(&#x27;93091&#x27;)
+  ) AS t(code)
+)
+
+SELECT 
+  L1.claim_number, 
+  L1.line_number, 
+  &#x27;DENY&#x27; AS adjudication_action, 
+  &#x27;Procedure code 69990 is only reimbursed when billed with an allowed primary procedure code on the same claim and date of service&#x27; AS denial_reason 
+FROM claim_line L1 
+WHERE L1.procedure_code = &#x27;69990&#x27;
+  AND NOT EXISTS ( 
+    SELECT 1 
+    FROM claim_line L2 
+    WHERE L2.claim_number = L1.claim_number 
+      AND L2.line_number != L1.line_number 
+      AND L2.dos_from = L1.dos_from 
+      AND L2.procedure_code IN (SELECT code FROM PRIMARY_CODES) 
+  );</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 98%</div>
+                                <div class="section-content justification">The policy provides an explicit list of allowed primary procedure codes for code 69990. The exclusion is clear and requires no outside interpretation.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="policy1" class="view policy-detail">
+            <div class="policy-detail-header">
+                <h1>Modifiers CO and CQ Reimbursement Policy</h1>
+                <div class="header-info">
+                    <div class="info-card">
+                        <div class="info-label">Policy Number</div>
+                        <div class="info-value">MRP-007</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Document Name</div>
+                        <div class="info-value">mrp-007</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Total Rules</div>
+                        <div class="info-value">3</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Avg Confidence</div>
+                        <div class="info-value">93.3%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rules-container">
+                <h2 class="rules-header">Policy Rules (3)</h2>
+
+                <div class="stats-bar">
+
+                    <div class="stat-item">
+                        <div class="stat-label">Mutual Exclusion</div>
+                        <div class="stat-value">2</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-label">Service Not Covered</div>
+                        <div class="stat-value">1</div>
+                    </div>
+
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">1</div>
+                            <div class="rule-name">CO Modifier for Occupational Therapy Services by OTA</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">95%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Outpatient occupational therapy services provided in whole or in part by an occupational therapy assistant must be billed with modifier CO in addition to therapy modifiers (GO/GP). Modifier CO is required for these claims except in critical access hospitals.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;CO modifier required for occupational therapy services provided by an OTA.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE (
+  (L1.modifiers LIKE &#x27;%GO%&#x27; OR L1.modifiers LIKE &#x27;%GP%&#x27;)
+  AND C1.market_type IN (&#x27;Commercial&#x27;, &#x27;Medicare Advantage&#x27;)
+  AND C1.state IN (&#x27;PA&#x27;, &#x27;WV&#x27;, &#x27;DE&#x27;, &#x27;NY&#x27;)
+  AND C1.claim_type_form IN (&#x27;UB&#x27;, &#x27;1500&#x27;)
+  AND L1.modifiers NOT LIKE &#x27;%CO%&#x27;
+);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 95%</div>
+                                <div class="section-content justification">Policy explicitly requires modifier CO for OT assistant services, with all plan/state/claim type applicability clearly stated.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">2</div>
+                            <div class="rule-name">CQ Modifier for Physical Therapy Services by PTA</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">95%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Outpatient physical therapy services provided in whole or in part by a physical therapist assistant must be billed with modifier CQ in addition to therapy modifiers (GO/GP). Modifier CQ is required for these claims except in critical access hospitals.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;CQ modifier required for physical therapy services provided by a PTA.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE (
+  (L1.modifiers LIKE &#x27;%GP%&#x27; OR L1.modifiers LIKE &#x27;%GO%&#x27;)
+  AND C1.market_type IN (&#x27;Commercial&#x27;, &#x27;Medicare Advantage&#x27;)
+  AND C1.state IN (&#x27;PA&#x27;, &#x27;WV&#x27;, &#x27;DE&#x27;, &#x27;NY&#x27;)
+  AND C1.claim_type_form IN (&#x27;UB&#x27;, &#x27;1500&#x27;)
+  AND L1.modifiers NOT LIKE &#x27;%CQ%&#x27;
+);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 95%</div>
+                                <div class="section-content justification">Policy explicitly requires modifier CQ for PT assistant services, with all plan/state/claim type applicability clearly stated.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">3</div>
+                            <div class="rule-name">Modifiers CO and CQ Not Covered in Critical Access Hospitals</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                                Service Not Covered
+                            </span>
+                            <span class="confidence-badge">90%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Modifiers CO and CQ are not applicable to outpatient therapy services furnished in critical access hospitals. Claims from these providers should not include these modifiers.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;CO and CQ modifiers are not applicable for outpatient therapy in critical access hospitals.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE (
+  (L1.modifiers LIKE &#x27;%CO%&#x27; OR L1.modifiers LIKE &#x27;%CQ%&#x27;)
+  AND C1.market_type IN (&#x27;Commercial&#x27;, &#x27;Medicare Advantage&#x27;)
+  AND C1.state IN (&#x27;PA&#x27;, &#x27;WV&#x27;, &#x27;DE&#x27;, &#x27;NY&#x27;)
+  AND C1.claim_type_form IN (&#x27;UB&#x27;, &#x27;1500&#x27;)
+  AND C1.claim_type_form = &#x27;CriticalAccessHospital&#x27;
+);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 90%</div>
+                                <div class="section-content justification">Policy is explicit that CO/CQ modifiers are not allowed for outpatient therapy in critical access hospitals, though claim_type_form value for such hospitals may require additional confirmation.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="policy2" class="view policy-detail">
+            <div class="policy-detail-header">
+                <h1>Assistant at Surgery Services</h1>
+                <div class="header-info">
+                    <div class="info-card">
+                        <div class="info-label">Policy Number</div>
+                        <div class="info-value">RP-001</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Document Name</div>
+                        <div class="info-value">rp-001</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Total Rules</div>
+                        <div class="info-value">2</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Avg Confidence</div>
+                        <div class="info-value">67.5%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rules-container">
+                <h2 class="rules-header">Policy Rules (2)</h2>
+
+                <div class="stats-bar">
+
+                    <div class="stat-item">
+                        <div class="stat-label">Mutual Exclusion</div>
+                        <div class="stat-value">1</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-label">Service Not Covered</div>
+                        <div class="stat-value">1</div>
+                    </div>
+
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">1</div>
+                            <div class="rule-name">Modifier AS Requirement for Non-Physician Providers</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">75%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">For assistant at surgery services performed by employed physician assistants (PA), certified registered nurse practitioners (CRNP), nurse practitioners (NP), clinical nurse specialists (CNS), or certified nurse midwives (CNM), the AS modifier must be reported on claim lines. Failure to append modifier AS for these providers when billing assistant at surgery services will result in denial.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH AS_MODIFIER_PROVIDERS AS ( 
+  SELECT code FROM (VALUES 
+    (&#x27;PA&#x27;), (&#x27;CRNP&#x27;), (&#x27;NP&#x27;), (&#x27;CNS&#x27;), (&#x27;CNM&#x27;)
+  ) AS t(code)
+)
+
+SELECT 
+  L1.claim_number, 
+  L1.line_number, 
+  &#x27;DENY&#x27; AS adjudication_action, 
+  &#x27;Assistant at surgery services by PA, CRNP, NP, CNS, or CNM require modifier AS.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE (
+  -- NPI belongs to a provider type in the AS_MODIFIER_PROVIDERS reference (assumed in context, or flagged elsewhere)
+  L1.modifiers IS NULL OR L1.modifiers NOT LIKE &#x27;%AS%&#x27;
+);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 75%</div>
+                                <div class="section-content justification">The policy makes clear that modifier AS must be used when reporting assistant surgery for PA, CRNP, NP, CNS, and CNM. However, reliable provider type identification requires external data or assumptions about mapping NPI/TIN to provider type, which is not available in the schema.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">2</div>
+                            <div class="rule-name">Provider Must Report Assistant at Surgery Services Using Assigned NPI</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                                Service Not Covered
+                            </span>
+                            <span class="confidence-badge">60%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">PAs, NPs, and CNSs must report their assistant at surgery services using their own assigned NPI. Claims where the NPI used does not match the rendering PA, NP, or CNS would not be reimbursed.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>SELECT 
+  L1.claim_number, 
+  L1.line_number, 
+  &#x27;DENY&#x27; AS adjudication_action, 
+  &#x27;PA, NP, and CNS assistant at surgery services must be billed using the provider\&#x27;s assigned NPI.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE (
+  -- NPI on claim does not correspond to PA, NP, or CNS assistant at surgery service provider
+  -- (Assumption needed: NPI matches rendering provider, which is outside the schema)
+  1=0 -- not verifiable in current schema
+);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 60%</div>
+                                <div class="section-content justification">Policy explicitly requires correct NPI reporting, but the claim schema lacks provider type detail to enforce this. Rule included for completeness but cannot be fully enforced with existing database fields.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="policy3" class="view policy-detail">
+            <div class="policy-detail-header">
+                <h1>Modifiers 25, 59, XE, XP, XS, XU, and FT</h1>
+                <div class="header-info">
+                    <div class="info-card">
+                        <div class="info-label">Policy Number</div>
+                        <div class="info-value">RP-009</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Document Name</div>
+                        <div class="info-value">rp-009</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Total Rules</div>
+                        <div class="info-value">6</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Avg Confidence</div>
+                        <div class="info-value">89.5%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rules-container">
+                <h2 class="rules-header">Policy Rules (6)</h2>
+
+                <div class="stats-bar">
+
+                    <div class="stat-item">
+                        <div class="stat-label">Mutual Exclusion</div>
+                        <div class="stat-value">5</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-label">Service Not Covered</div>
+                        <div class="stat-value">1</div>
+                    </div>
+
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">1</div>
+                            <div class="rule-name">After Hours Codes Not Reimbursable When Billed With Basic Service</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">95%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">After hours service codes (99050, 99051, 99053, 99056, 99058, 99060) are not separately reimbursable when billed with a basic service on the same claim. These codes describe circumstances under which a basic service is performed, not separately identifiable services. Only the basic service will be paid; the after hours code charges will be denied.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH AFTER_HOURS_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;99050&#x27;), (&#x27;99051&#x27;), (&#x27;99053&#x27;), 
+    (&#x27;99056&#x27;), (&#x27;99058&#x27;), (&#x27;99060&#x27;)
+  ) AS t(code)
+)
+
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;After hours code &#x27; || L1.procedure_code || &#x27; not separately reimbursable when billed with basic service&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM AFTER_HOURS_CODES)
+  AND EXISTS (
+    SELECT 1 
+    FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.dos_from = L1.dos_from
+      AND L2.procedure_code NOT IN (SELECT code FROM AFTER_HOURS_CODES)
+  );</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 95%</div>
+                                <div class="section-content justification">Policy explicitly states these codes will be denied when reported with a basic service, with complete code list provided.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">2</div>
+                            <div class="rule-name">After Hours Codes Not Covered When Reported Independently</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                                Service Not Covered
+                            </span>
+                            <span class="confidence-badge">95%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">After hours service codes (99050, 99051, 99053, 99056, 99058, 99060) are not eligible for reimbursement when reported independently, as they do not represent separately identifiable services.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH AFTER_HOURS_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;99050&#x27;), (&#x27;99051&#x27;), (&#x27;99053&#x27;), 
+    (&#x27;99056&#x27;), (&#x27;99058&#x27;), (&#x27;99060&#x27;)
+  ) AS t(code)
+)
+
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;After hours code &#x27; || L1.procedure_code || &#x27; is not covered when billed without a basic service.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM AFTER_HOURS_CODES)
+  AND NOT EXISTS (
+    SELECT 1
+    FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.dos_from = L1.dos_from
+      AND L2.procedure_code NOT IN (SELECT code FROM AFTER_HOURS_CODES)
+  );</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 95%</div>
+                                <div class="section-content justification">The policy clearly states that these codes are adjunctive, never reimbursed when reported alone, and provides a complete procedure code list.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">3</div>
+                            <div class="rule-name">Modifier 25 Not Allowed on Evaluation and Management Codes When Reported With After Hours Codes</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">92%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Modifier 25 should not be appended to an Evaluation and Management (E/M) service when billed with after hours codes (99050, 99051, 99053, 99056, 99058, 99060), as these do not represent separately identifiable services.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH AFTER_HOURS_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;99050&#x27;), (&#x27;99051&#x27;), (&#x27;99053&#x27;), 
+    (&#x27;99056&#x27;), (&#x27;99058&#x27;), (&#x27;99060&#x27;)
+  ) AS t(code)
+),
+EM_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;99201&#x27;),(&#x27;99202&#x27;),(&#x27;99203&#x27;),(&#x27;99204&#x27;),(&#x27;99205&#x27;),
+    (&#x27;99211&#x27;),(&#x27;99212&#x27;),(&#x27;99213&#x27;),(&#x27;99214&#x27;),(&#x27;99215&#x27;)
+  ) AS t(code)
+)
+
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;E/M service code &#x27; || L1.procedure_code || &#x27; with modifier 25 not reimbursable when billed with after hours codes on same day.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM EM_CODES)
+  AND L1.modifiers LIKE &#x27;%25%&#x27;
+  AND EXISTS (
+    SELECT 1
+    FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.dos_from = L1.dos_from
+      AND L2.procedure_code IN (SELECT code FROM AFTER_HOURS_CODES)
+  );</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 92%</div>
+                                <div class="section-content justification">The policy directly indicates modifier 25 is not appropriate with E/M when after hours codes are also present; only minor interpretation needed for E/M code list.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">4</div>
+                            <div class="rule-name">Modifier 25 or FT Not Allowed on High-Level E/M With Manipulation Codes</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">90%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Moderate/high level E/M codes 99214/99215 with modifier 25 or FT, when billed on the same day as chiropractic manipulative treatment (98940-98943) by the same provider for the same patient, are not eligible for reimbursement.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH CMT_CODES AS (
+  SELECT code FROM (VALUES (&#x27;98940&#x27;),(&#x27;98941&#x27;),(&#x27;98942&#x27;),(&#x27;98943&#x27;)) AS t(code)
+),
+HIGH_EM AS (
+  SELECT code FROM (VALUES (&#x27;99214&#x27;),(&#x27;99215&#x27;)) AS t(code)
+)
+
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;E/M codes 99214/99215 with modifier 25 or FT are not allowed on same day as manipulation codes 98940-98943.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM HIGH_EM)
+  AND (L1.modifiers LIKE &#x27;%25%&#x27; OR L1.modifiers LIKE &#x27;%FT%&#x27;)
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.dos_from = L1.dos_from
+      AND L2.procedure_code IN (SELECT code FROM CMT_CODES)
+  );</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 90%</div>
+                                <div class="section-content justification">Policy states exactly which E/M and manipulation codes and which modifiers are included. Logic and code lists are explicit.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">5</div>
+                            <div class="rule-name">Modifier 25 or FT Not Allowed on High-Level E/M With Therapy Evaluations</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">90%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Moderate/high level E/M codes 99214/99215 with modifier 25 or FT, when billed on the same day as therapy evaluation codes (97161-97172) by the same provider for the same patient, are not eligible for reimbursement.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH THERAPY_EVAL_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;97161&#x27;),(&#x27;97162&#x27;),(&#x27;97163&#x27;),(&#x27;97164&#x27;),
+    (&#x27;97165&#x27;),(&#x27;97166&#x27;),(&#x27;97167&#x27;),(&#x27;97168&#x27;),
+    (&#x27;97169&#x27;),(&#x27;97170&#x27;),(&#x27;97171&#x27;),(&#x27;97172&#x27;)
+  ) AS t(code)
+),
+HIGH_EM AS (
+  SELECT code FROM (VALUES (&#x27;99214&#x27;),(&#x27;99215&#x27;)) AS t(code)
+)
+
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;E/M codes 99214/99215 with modifier 25 or FT are not allowed on the same day as therapy evaluation codes 97161-97172.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM HIGH_EM)
+  AND (L1.modifiers LIKE &#x27;%25%&#x27; OR L1.modifiers LIKE &#x27;%FT%&#x27;)
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.dos_from = L1.dos_from
+      AND L2.procedure_code IN (SELECT code FROM THERAPY_EVAL_CODES)
+  );</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 90%</div>
+                                <div class="section-content justification">Policy directly lists both E/M and therapy evaluation codes as well as modifier requirements. No ambiguity.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">6</div>
+                            <div class="rule-name">Override Modifiers 59, XE, XP, XS, XU, FT Not Allowed on Code Combinations Never Allowed by NCCI</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">75%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">When NCCI designates a code pair as &#x27;never allowed,&#x27; modifiers 59, XE, XP, XS, XU, and FT do not permit separate reimbursement. Only the higher value code is reimbursed on the same claim for the same patient, same date, same provider specialty.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>-- Substitute CODE_PAIR_DENY with actual policy-maintained or NCCI denied code pairs for implementation.
+WITH CODE_PAIR_DENY AS (
+  SELECT code1, code2 FROM (VALUES 
+    (&#x27;codeA&#x27;,&#x27;codeB&#x27;)
+    /* Add all NCCI &#x27;never pair&#x27; code combinations here */
+  ) AS t(code1,code2)
+)
+
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Modifier 59, XE, XP, XS, XU, or FT does not override payment edit for code pair &#x27; || L1.procedure_code || &#x27;/&#x27; || L2.procedure_code || &#x27;.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE (L1.modifiers LIKE &#x27;%59%&#x27; OR L1.modifiers LIKE &#x27;%XE%&#x27; OR L1.modifiers LIKE &#x27;%XP%&#x27; OR L1.modifiers LIKE &#x27;%XS%&#x27; OR L1.modifiers LIKE &#x27;%XU%&#x27; OR L1.modifiers LIKE &#x27;%FT%&#x27;)
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2
+    JOIN claim C2 ON L2.claim_number = C2.claim_number
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.dos_from = L1.dos_from
+      AND C2.npi = C1.npi
+      AND C2.tin = C1.tin
+      AND ( (L1.procedure_code, L2.procedure_code) IN (SELECT code1, code2 FROM CODE_PAIR_DENY)
+            OR (L2.procedure_code, L1.procedure_code) IN (SELECT code1, code2 FROM CODE_PAIR_DENY) )
+  );</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 75%</div>
+                                <div class="section-content justification">Policy states the logic clearly, but code combinations are external (from NCCI) and require maintenance in the reference table.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="policy4" class="view policy-detail">
+            <div class="policy-detail-header">
+                <h1>Procedure Codes Not Applicable to Commercial Products</h1>
+                <div class="header-info">
+                    <div class="info-card">
+                        <div class="info-label">Policy Number</div>
+                        <div class="info-value">RP-011</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Document Name</div>
+                        <div class="info-value">rp-011</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Total Rules</div>
+                        <div class="info-value">2</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Avg Confidence</div>
+                        <div class="info-value">100.0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rules-container">
+                <h2 class="rules-header">Policy Rules (2)</h2>
+
+                <div class="stats-bar">
+
+                    <div class="stat-item">
+                        <div class="stat-label">Service Not Covered</div>
+                        <div class="stat-value">2</div>
+                    </div>
+
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">1</div>
+                            <div class="rule-name">Denial of Medicare-Specific G and Q Codes for Commercial Products</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                                Service Not Covered
+                            </span>
+                            <span class="confidence-badge">100%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Procedure codes listed in Appendix A (primarily G-codes and Q2052, Q4082) are not covered by the plan under Commercial products and will be denied if reported. These codes are mainly developed for the Medicare Program and are considered not applicable to commercial lines of business.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH NON_COVERED_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;G0071&#x27;), (&#x27;G0076&#x27;), (&#x27;G0077&#x27;), (&#x27;G0080&#x27;), (&#x27;G0081&#x27;), (&#x27;G0082&#x27;), (&#x27;G0083&#x27;), (&#x27;G0084&#x27;), (&#x27;G0085&#x27;), (&#x27;G0086&#x27;), (&#x27;G0087&#x27;),
+    (&#x27;G0137&#x27;), (&#x27;G0293&#x27;), (&#x27;G0294&#x27;), (&#x27;G0299&#x27;), (&#x27;G0300&#x27;), (&#x27;G0323&#x27;), (&#x27;G0402&#x27;), (&#x27;G0471&#x27;), (&#x27;G0490&#x27;), (&#x27;G0498&#x27;), (&#x27;G0506&#x27;), 
+    (&#x27;G0513&#x27;), (&#x27;G0514&#x27;), (&#x27;G0519&#x27;), (&#x27;G0520&#x27;), (&#x27;G0521&#x27;), (&#x27;G0522&#x27;), (&#x27;G0523&#x27;), (&#x27;G0524&#x27;), (&#x27;G0525&#x27;), (&#x27;G0526&#x27;), (&#x27;G0527&#x27;),
+    (&#x27;G0528&#x27;), (&#x27;G0529&#x27;), (&#x27;G0530&#x27;), (&#x27;G0531&#x27;), (&#x27;G0532&#x27;), (&#x27;G0533&#x27;), (&#x27;G0534&#x27;), (&#x27;G0535&#x27;), (&#x27;G0536&#x27;),
+    (&#x27;G1001&#x27;), (&#x27;G1002&#x27;), (&#x27;G1003&#x27;), (&#x27;G1004&#x27;), (&#x27;G1007&#x27;), (&#x27;G1008&#x27;), (&#x27;G1010&#x27;), (&#x27;G1011&#x27;), (&#x27;G1028&#x27;),
+    (&#x27;G2000&#x27;), (&#x27;G2001&#x27;), (&#x27;G2002&#x27;), (&#x27;G2003&#x27;), (&#x27;G2004&#x27;), (&#x27;G2005&#x27;), (&#x27;G2006&#x27;), (&#x27;G2007&#x27;), (&#x27;G2008&#x27;), (&#x27;G2009&#x27;),
+    (&#x27;G2013&#x27;), (&#x27;G2014&#x27;), (&#x27;G2015&#x27;), (&#x27;G2020&#x27;), (&#x27;G2067&#x27;), (&#x27;G2068&#x27;), (&#x27;G2069&#x27;), (&#x27;G2073&#x27;), (&#x27;G2074&#x27;), (&#x27;G2075&#x27;), (&#x27;G2076&#x27;), (&#x27;G2077&#x27;), (&#x27;G2078&#x27;), (&#x27;G2079&#x27;), (&#x27;G2080&#x27;),
+    (&#x27;G2172&#x27;), (&#x27;G2215&#x27;), (&#x27;G2216&#x27;),
+    (&#x27;G9013&#x27;), (&#x27;G9014&#x27;), (&#x27;G9016&#x27;),
+    (&#x27;G9050&#x27;), (&#x27;G9051&#x27;), (&#x27;G9052&#x27;), (&#x27;G9053&#x27;), (&#x27;G9054&#x27;), (&#x27;G9055&#x27;), (&#x27;G9056&#x27;), (&#x27;G9057&#x27;), (&#x27;G9058&#x27;), (&#x27;G9059&#x27;), (&#x27;G9060&#x27;), (&#x27;G9061&#x27;), (&#x27;G9062&#x27;), (&#x27;G9063&#x27;), (&#x27;G9064&#x27;), (&#x27;G9065&#x27;), (&#x27;G9066&#x27;), (&#x27;G9067&#x27;), (&#x27;G9068&#x27;), (&#x27;G9069&#x27;), (&#x27;G9070&#x27;), (&#x27;G9071&#x27;), (&#x27;G9072&#x27;), (&#x27;G9073&#x27;), (&#x27;G9074&#x27;), (&#x27;G9075&#x27;), (&#x27;G9077&#x27;), (&#x27;G9078&#x27;), (&#x27;G9079&#x27;),
+    (&#x27;G9080&#x27;), (&#x27;G9083&#x27;), (&#x27;G9084&#x27;), (&#x27;G9085&#x27;), (&#x27;G9086&#x27;), (&#x27;G9087&#x27;), (&#x27;G9088&#x27;), (&#x27;G9089&#x27;),
+    (&#x27;G9090&#x27;), (&#x27;G9091&#x27;), (&#x27;G9092&#x27;), (&#x27;G9093&#x27;), (&#x27;G9094&#x27;), (&#x27;G9095&#x27;), (&#x27;G9096&#x27;), (&#x27;G9097&#x27;), (&#x27;G9098&#x27;), (&#x27;G9099&#x27;),
+    (&#x27;G9100&#x27;), (&#x27;G9101&#x27;), (&#x27;G9102&#x27;), (&#x27;G9103&#x27;), (&#x27;G9104&#x27;), (&#x27;G9105&#x27;), (&#x27;G9106&#x27;), (&#x27;G9107&#x27;), (&#x27;G9108&#x27;), (&#x27;G9109&#x27;), (&#x27;G9110&#x27;), (&#x27;G9111&#x27;), (&#x27;G9112&#x27;), (&#x27;G9113&#x27;), (&#x27;G9114&#x27;), (&#x27;G9115&#x27;), (&#x27;G9116&#x27;), (&#x27;G9117&#x27;),
+    (&#x27;G9123&#x27;), (&#x27;G9124&#x27;), (&#x27;G9125&#x27;), (&#x27;G9126&#x27;), (&#x27;G9128&#x27;), (&#x27;G9129&#x27;), (&#x27;G9130&#x27;), (&#x27;G9131&#x27;), (&#x27;G9132&#x27;), (&#x27;G9133&#x27;), (&#x27;G9134&#x27;), (&#x27;G9135&#x27;), (&#x27;G9136&#x27;), (&#x27;G9137&#x27;), (&#x27;G9138&#x27;), (&#x27;G9139&#x27;), (&#x27;G9140&#x27;), (&#x27;G9148&#x27;), (&#x27;G9149&#x27;), (&#x27;G9150&#x27;), (&#x27;G9151&#x27;), (&#x27;G9152&#x27;), (&#x27;G9153&#x27;), (&#x27;G9156&#x27;),
+    (&#x27;G9187&#x27;), (&#x27;G9473&#x27;), (&#x27;G9474&#x27;), (&#x27;G9475&#x27;), (&#x27;G9476&#x27;), (&#x27;G9477&#x27;), (&#x27;G9478&#x27;), (&#x27;G9479&#x27;), (&#x27;G9480&#x27;), (&#x27;G9481&#x27;), (&#x27;G9482&#x27;), (&#x27;G9483&#x27;), (&#x27;G9484&#x27;), (&#x27;G9485&#x27;), (&#x27;G9486&#x27;), (&#x27;G9487&#x27;), (&#x27;G9488&#x27;), (&#x27;G9489&#x27;), (&#x27;G9490&#x27;),
+    (&#x27;G9679&#x27;), (&#x27;G9680&#x27;), (&#x27;G9681&#x27;), (&#x27;G9682&#x27;), (&#x27;G9683&#x27;), (&#x27;G9684&#x27;), (&#x27;G9685&#x27;),
+    (&#x27;G9868&#x27;), (&#x27;G9869&#x27;), (&#x27;G9870&#x27;), (&#x27;G9873&#x27;), (&#x27;G9874&#x27;), (&#x27;G9875&#x27;), (&#x27;G9876&#x27;), (&#x27;G9877&#x27;), (&#x27;G9878&#x27;), (&#x27;G9879&#x27;), (&#x27;G9880&#x27;), (&#x27;G9881&#x27;), (&#x27;G9882&#x27;), (&#x27;G9883&#x27;), (&#x27;G9884&#x27;), (&#x27;G9885&#x27;),
+    (&#x27;G9978&#x27;), (&#x27;G9979&#x27;), (&#x27;G9980&#x27;), (&#x27;G9981&#x27;), (&#x27;G9982&#x27;), (&#x27;G9983&#x27;), (&#x27;G9984&#x27;), (&#x27;G9985&#x27;), (&#x27;G9986&#x27;), (&#x27;G9987&#x27;),
+    (&#x27;Q2052&#x27;), (&#x27;Q4082&#x27;)
+  ) AS t(code)
+)
+
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Procedure code &#x27; || L1.procedure_code || &#x27; is not covered for commercial products&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM NON_COVERED_CODES)
+  AND C1.market_type = &#x27;Commercial&#x27;;</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 100%</div>
+                                <div class="section-content justification">The policy clearly lists all applicable codes in Appendix A and states that these are not covered for commercial products; no interpretation is required.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">2</div>
+                            <div class="rule-name">Denial of Medicaid-Specific Codes for Commercial Products</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                                Service Not Covered
+                            </span>
+                            <span class="confidence-badge">100%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Procedure codes listed in Appendix B (A0021, G0310, G0311, G0312, G0313, G0314, G0315, T1040, T1041) are Medicaid-specific and not applicable to commercial products. These codes will be denied when reported for commercial plan lines of business.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH MEDICAID_SPECIFIC_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;A0021&#x27;), (&#x27;G0310&#x27;), (&#x27;G0311&#x27;), (&#x27;G0312&#x27;), (&#x27;G0313&#x27;), (&#x27;G0314&#x27;), (&#x27;G0315&#x27;), (&#x27;T1040&#x27;), (&#x27;T1041&#x27;)
+  ) AS t(code)
+)
+
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Procedure code &#x27; || L1.procedure_code || &#x27; (Medicaid specific) is not covered for commercial products&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM MEDICAID_SPECIFIC_CODES)
+  AND C1.market_type = &#x27;Commercial&#x27;;</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 100%</div>
+                                <div class="section-content justification">The policy distinctly lists the Medicaid-specific non-covered codes for commercial lines in Appendix B.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="policy5" class="view policy-detail">
+            <div class="policy-detail-header">
+                <h1>Physician Laboratory and Pathology Services</h1>
+                <div class="header-info">
+                    <div class="info-card">
+                        <div class="info-label">Policy Number</div>
+                        <div class="info-value">RP-016</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Document Name</div>
+                        <div class="info-value">rp-016</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Total Rules</div>
+                        <div class="info-value">8</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Avg Confidence</div>
+                        <div class="info-value">90.4%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rules-container">
+                <h2 class="rules-header">Policy Rules (8)</h2>
+
+                <div class="stats-bar">
+
+                    <div class="stat-item">
+                        <div class="stat-label">Service Not Covered</div>
+                        <div class="stat-value">7</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-label">Mutual Exclusion</div>
+                        <div class="stat-value">1</div>
+                    </div>
+
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">1</div>
+                            <div class="rule-name">Professional Component of Clinical Pathology Not Covered</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                                Service Not Covered
+                            </span>
+                            <span class="confidence-badge">90%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Claims reporting only the professional component (modifier 26) of clinical pathology studies should be denied in all places of service, unless specifically addressed as covered in this policy.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH CLINICAL_PATHOLOGY_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;83020&#x27;), (&#x27;84165&#x27;), (&#x27;84166&#x27;), (&#x27;84181&#x27;), (&#x27;84182&#x27;), (&#x27;85060&#x27;), (&#x27;85097&#x27;), (&#x27;85390&#x27;),
+    (&#x27;85576&#x27;), (&#x27;86153&#x27;), (&#x27;86255&#x27;), (&#x27;86256&#x27;), (&#x27;86320&#x27;), (&#x27;86325&#x27;), (&#x27;86334&#x27;), (&#x27;86335&#x27;),
+    (&#x27;87164&#x27;), (&#x27;87207&#x27;), (&#x27;88371&#x27;), (&#x27;88372&#x27;), (&#x27;88375&#x27;), (&#x27;89060&#x27;), (&#x27;86077&#x27;), (&#x27;86078&#x27;),
+    (&#x27;86079&#x27;), (&#x27;G0452&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Professional component (modifier 26) of clinical pathology studies not covered, except those specifically listed as eligible.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.modifiers LIKE &#x27;%26%&#x27;
+  AND L1.procedure_code NOT IN (SELECT code FROM CLINICAL_PATHOLOGY_CODES);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 90%</div>
+                                <div class="section-content justification">Policy clearly states that clinical pathology professional component billing is not covered except for codes specifically listed.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">2</div>
+                            <div class="rule-name">Total or Technical Component of Clinical Pathology in Institutional Settings Not Covered</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                                Service Not Covered
+                            </span>
+                            <span class="confidence-badge">85%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Claims reporting clinical pathology studies (total charge or modifier TC) rendered in a hospital (inpatient or outpatient) or skilled nursing facility should be denied.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH CLINICAL_PATHOLOGY_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;83020&#x27;), (&#x27;84165&#x27;), (&#x27;84166&#x27;), (&#x27;84181&#x27;), (&#x27;84182&#x27;), (&#x27;85060&#x27;), (&#x27;85097&#x27;), (&#x27;85390&#x27;),
+    (&#x27;85576&#x27;), (&#x27;86153&#x27;), (&#x27;86255&#x27;), (&#x27;86256&#x27;), (&#x27;86320&#x27;), (&#x27;86325&#x27;), (&#x27;86334&#x27;), (&#x27;86335&#x27;),
+    (&#x27;87164&#x27;), (&#x27;87207&#x27;), (&#x27;88371&#x27;), (&#x27;88372&#x27;), (&#x27;88375&#x27;), (&#x27;89060&#x27;), (&#x27;86077&#x27;), (&#x27;86078&#x27;),
+    (&#x27;86079&#x27;), (&#x27;G0452&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Clinical pathology studies (total or TC modifier) in hospital or skilled nursing facility settings not covered.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE (L1.modifiers LIKE &#x27;%TC%&#x27; OR L1.modifiers IS NULL OR L1.modifiers = &#x27;&#x27;)
+  AND L1.procedure_code IN (SELECT code FROM CLINICAL_PATHOLOGY_CODES)
+  AND (L1.pos IN (&#x27;19&#x27;, &#x27;21&#x27;, &#x27;22&#x27;, &#x27;23&#x27;, &#x27;31&#x27;) OR C1.claim_type_form = &#x27;UB&#x27;);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 85%</div>
+                                <div class="section-content justification">Policy explicitly denies total or technical clinical pathology in institutions. Modifiers and POS are clearly outlined.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">3</div>
+                            <div class="rule-name">Anatomic Pathology Total Service Limitation by Place of Service</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                                Service Not Covered
+                            </span>
+                            <span class="confidence-badge">90%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Anatomic pathology claims (see specified codes) performed in a physician office or independent laboratory should be reimbursed as a total service (without 26/TC). When performed in a hospital or skilled nursing facility, only the professional component should be reimbursed.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH ANATOMIC_PATHOLOGY_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;85097&#x27;), (&#x27;85396&#x27;), (&#x27;88000&#x27;), (&#x27;88005&#x27;), (&#x27;88007&#x27;), (&#x27;88012&#x27;), (&#x27;88014&#x27;), (&#x27;88016&#x27;),
+    (&#x27;88020&#x27;), (&#x27;88025&#x27;), (&#x27;88027&#x27;), (&#x27;88028&#x27;), (&#x27;88029&#x27;), (&#x27;88036&#x27;), (&#x27;88037&#x27;), (&#x27;88040&#x27;),
+    (&#x27;88045&#x27;), (&#x27;88099&#x27;), (&#x27;88104&#x27;), (&#x27;88106&#x27;), (&#x27;88108&#x27;), (&#x27;88112&#x27;), (&#x27;88120&#x27;), (&#x27;88121&#x27;),
+    (&#x27;88125&#x27;), (&#x27;88130&#x27;), (&#x27;88140&#x27;), (&#x27;88141&#x27;), (&#x27;88142&#x27;), (&#x27;88143&#x27;), (&#x27;88147&#x27;), (&#x27;88148&#x27;),
+    (&#x27;88150&#x27;), (&#x27;88152&#x27;), (&#x27;88153&#x27;), (&#x27;88155&#x27;), (&#x27;88160&#x27;), (&#x27;88161&#x27;), (&#x27;88162&#x27;), (&#x27;88164&#x27;),
+    (&#x27;88165&#x27;), (&#x27;88166&#x27;), (&#x27;88167&#x27;), (&#x27;88172&#x27;), (&#x27;88173&#x27;), (&#x27;88174&#x27;), (&#x27;88175&#x27;), (&#x27;88177&#x27;),
+    (&#x27;88182&#x27;), (&#x27;88184&#x27;), (&#x27;88185&#x27;), (&#x27;88187&#x27;), (&#x27;88188&#x27;), (&#x27;88189&#x27;), (&#x27;88230&#x27;), (&#x27;88233&#x27;),
+    (&#x27;88235&#x27;), (&#x27;88237&#x27;), (&#x27;88239&#x27;), (&#x27;88240&#x27;), (&#x27;88241&#x27;), (&#x27;88245&#x27;), (&#x27;88248&#x27;), (&#x27;88249&#x27;),
+    (&#x27;88261&#x27;), (&#x27;88262&#x27;), (&#x27;88263&#x27;), (&#x27;88264&#x27;), (&#x27;88267&#x27;), (&#x27;88269&#x27;), (&#x27;88271&#x27;), (&#x27;88272&#x27;),
+    (&#x27;88273&#x27;), (&#x27;88274&#x27;), (&#x27;88275&#x27;), (&#x27;88280&#x27;), (&#x27;88283&#x27;), (&#x27;88285&#x27;), (&#x27;88289&#x27;), (&#x27;88291&#x27;),
+    (&#x27;88299&#x27;), (&#x27;88300&#x27;), (&#x27;88302&#x27;), (&#x27;88304&#x27;), (&#x27;88305&#x27;), (&#x27;88307&#x27;), (&#x27;88309&#x27;), (&#x27;88311&#x27;),
+    (&#x27;88312&#x27;), (&#x27;88313&#x27;), (&#x27;88314&#x27;), (&#x27;88319&#x27;), (&#x27;88321&#x27;), (&#x27;88323&#x27;), (&#x27;88325&#x27;), (&#x27;88329&#x27;),
+    (&#x27;88331&#x27;), (&#x27;88332&#x27;), (&#x27;88333&#x27;), (&#x27;88334&#x27;), (&#x27;88341&#x27;), (&#x27;88342&#x27;), (&#x27;88344&#x27;), (&#x27;88346&#x27;),
+    (&#x27;88348&#x27;), (&#x27;88350&#x27;), (&#x27;88355&#x27;), (&#x27;88356&#x27;), (&#x27;88358&#x27;), (&#x27;88360&#x27;), (&#x27;88361&#x27;), (&#x27;88362&#x27;),
+    (&#x27;88363&#x27;), (&#x27;88364&#x27;), (&#x27;88365&#x27;), (&#x27;88366&#x27;), (&#x27;88367&#x27;), (&#x27;88368&#x27;), (&#x27;88369&#x27;), (&#x27;88371&#x27;),
+    (&#x27;88372&#x27;), (&#x27;88373&#x27;), (&#x27;88374&#x27;), (&#x27;88375&#x27;), (&#x27;88377&#x27;), (&#x27;88380&#x27;), (&#x27;88381&#x27;), (&#x27;88387&#x27;),
+    (&#x27;89220&#x27;), (&#x27;89250&#x27;), (&#x27;89251&#x27;), (&#x27;89253&#x27;), (&#x27;89254&#x27;), (&#x27;89255&#x27;), (&#x27;89257&#x27;), (&#x27;89260&#x27;),
+    (&#x27;89261&#x27;), (&#x27;89268&#x27;), (&#x27;89272&#x27;), (&#x27;89280&#x27;), (&#x27;89281&#x27;), (&#x27;89300&#x27;), (&#x27;89310&#x27;), (&#x27;89320&#x27;),
+    (&#x27;89321&#x27;), (&#x27;89322&#x27;), (&#x27;89325&#x27;), (&#x27;89335&#x27;), (&#x27;89342&#x27;), (&#x27;89343&#x27;), (&#x27;89344&#x27;), (&#x27;89346&#x27;),
+    (&#x27;89352&#x27;), (&#x27;89353&#x27;), (&#x27;89354&#x27;), (&#x27;89356&#x27;), (&#x27;G0416&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Anatomic pathology total service code billed in facility setting; only professional component allowed.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM ANATOMIC_PATHOLOGY_CODES)
+  AND (L1.pos IN (&#x27;19&#x27;,&#x27;21&#x27;,&#x27;22&#x27;,&#x27;23&#x27;,&#x27;31&#x27;) OR C1.claim_type_form = &#x27;UB&#x27;)
+  AND (L1.modifiers IS NULL OR L1.modifiers = &#x27;&#x27; OR L1.modifiers NOT LIKE &#x27;%26%&#x27; AND L1.modifiers NOT LIKE &#x27;%TC%&#x27;);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 90%</div>
+                                <div class="section-content justification">Policy provides explicit instruction on total service reimbursement by setting with a comprehensive code list.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">4</div>
+                            <div class="rule-name">Surgical Pathology Billing Restrictions on Antibody Stain Codes</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">88%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Code 88341 may only be reported in conjunction with code 88342. Only one unit of each code 88341, 88342, and 88344 may be reported per separately identifiable antibody per specimen.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH AB_STAIN_CODES AS (
+  SELECT code FROM (VALUES (&#x27;88341&#x27;), (&#x27;88342&#x27;), (&#x27;88344&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Antibody stain code (88341) not billed with 88342, or more than one unit billed for 88341, 88342, or 88344 on the same specimen.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code = &#x27;88341&#x27;
+  AND NOT EXISTS (
+    SELECT 1 FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.procedure_code = &#x27;88342&#x27;
+      AND L2.dos_from = L1.dos_from
+  )
+UNION
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;More than one unit of 88341, 88342, or 88344 billed per service.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM AB_STAIN_CODES)
+  AND L1.units &gt; 1;</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 88%</div>
+                                <div class="section-content justification">Direct code usage and billing frequency spelled out in policy, though same-specimen logic may require specimen-level linking.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">5</div>
+                            <div class="rule-name">Non-Coverage of Total/TC Component for Professional-Only Codes</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                                Service Not Covered
+                            </span>
+                            <span class="confidence-badge">95%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">For specific codes representing physician-only services (85060, 85097, 86077, 86078, 86079, 88141, 88321, 88325, 88329), the technical component (modifier TC) and total component are not covered.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH PROF_ONLY_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;85060&#x27;), (&#x27;85097&#x27;), (&#x27;86077&#x27;), (&#x27;86078&#x27;), (&#x27;86079&#x27;), (&#x27;88141&#x27;), (&#x27;88321&#x27;), (&#x27;88325&#x27;), (&#x27;88329&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Technical or total component of professional-only code not covered.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM PROF_ONLY_CODES)
+  AND (L1.modifiers LIKE &#x27;%TC%&#x27; OR L1.modifiers IS NULL OR L1.modifiers = &#x27;&#x27;);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 95%</div>
+                                <div class="section-content justification">List of professional-only services and non-coverage for total/TC components is explicit and unambiguous.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">6</div>
+                            <div class="rule-name">Non-Coverage of Professional Component For Non-Policy Codes</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                                Service Not Covered
+                            </span>
+                            <span class="confidence-badge">92%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Claims reporting only the professional component (modifier 26) for laboratory and pathology services not addressed in this policy are not covered.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH ALLOWED_PC_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;83020&#x27;), (&#x27;84181&#x27;), (&#x27;85390&#x27;), (&#x27;86255&#x27;), (&#x27;86325&#x27;), (&#x27;87164&#x27;), (&#x27;88372&#x27;), (&#x27;G0452&#x27;),
+    (&#x27;84165&#x27;), (&#x27;84182&#x27;), (&#x27;85576&#x27;), (&#x27;86256&#x27;), (&#x27;86334&#x27;), (&#x27;87207&#x27;), (&#x27;88375&#x27;),
+    (&#x27;84166&#x27;), (&#x27;85060&#x27;), (&#x27;86153&#x27;), (&#x27;86320&#x27;), (&#x27;86335&#x27;), (&#x27;88371&#x27;), (&#x27;89060&#x27;),
+    (&#x27;86077&#x27;), (&#x27;86078&#x27;), (&#x27;86079&#x27;), (&#x27;88104&#x27;), (&#x27;88106&#x27;), (&#x27;88108&#x27;), (&#x27;88112&#x27;), (&#x27;88120&#x27;),
+    (&#x27;88121&#x27;), (&#x27;88125&#x27;), (&#x27;88161&#x27;), (&#x27;88172&#x27;), (&#x27;88177&#x27;), (&#x27;88160&#x27;), (&#x27;88162&#x27;), (&#x27;88173&#x27;),
+    (&#x27;88182&#x27;), (&#x27;85097&#x27;), (&#x27;85390&#x27;), (&#x27;85576&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Professional component (modifier 26) billed for a code not covered by policy.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.modifiers LIKE &#x27;%26%&#x27;
+  AND L1.procedure_code NOT IN (SELECT code FROM ALLOWED_PC_CODES);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 92%</div>
+                                <div class="section-content justification">Policy directly states only policy-listed codes are payable for professional component; if not listed, deny.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">7</div>
+                            <div class="rule-name">Coverage Exclusion for Autopsy Codes</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                                Service Not Covered
+                            </span>
+                            <span class="confidence-badge">93%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Autopsies are not covered under surgical pathology services.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH AUTOPSY_CODES AS (
+  SELECT code FROM (VALUES (&#x27;88000&#x27;), (&#x27;88005&#x27;), (&#x27;88007&#x27;), (&#x27;88012&#x27;), (&#x27;88014&#x27;), (&#x27;88016&#x27;), (&#x27;88020&#x27;), (&#x27;88025&#x27;), (&#x27;88027&#x27;), (&#x27;88028&#x27;), (&#x27;88029&#x27;), (&#x27;88036&#x27;), (&#x27;88037&#x27;), (&#x27;88040&#x27;), (&#x27;88045&#x27;), (&#x27;88099&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Autopsy-related pathology code not covered.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM AUTOPSY_CODES);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 93%</div>
+                                <div class="section-content justification">Policy is explicit in stating autopsies are excluded from covered surgical pathology.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">8</div>
+                            <div class="rule-name">Professional Component for Out-of-State Clinical Pathology</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                                Service Not Covered
+                            </span>
+                            <span class="confidence-badge">90%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Claims for clinical pathology studies performed out-of-state are reimbursable regardless of place of service.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;SKIP_POLICY&#x27; AS adjudication_action,
+  &#x27;Out-of-state clinical pathology study: do not apply in-state place-of-service limitations.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE C1.state NOT IN (&#x27;PA&#x27;,&#x27;WV&#x27;,&#x27;DE&#x27;,&#x27;NY&#x27;);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 90%</div>
+                                <div class="section-content justification">No restrictions for out-of-state claims per explicit policy statement; state value is directly referenced.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="policy6" class="view policy-detail">
+            <div class="policy-detail-header">
+                <h1>Annual Gynecological and Rectal Exams</h1>
+                <div class="header-info">
+                    <div class="info-card">
+                        <div class="info-label">Policy Number</div>
+                        <div class="info-value">RP-021</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Document Name</div>
+                        <div class="info-value">rp-021</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Total Rules</div>
+                        <div class="info-value">5</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Avg Confidence</div>
+                        <div class="info-value">96.4%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rules-container">
+                <h2 class="rules-header">Policy Rules (5)</h2>
+
+                <div class="stats-bar">
+
+                    <div class="stat-item">
+                        <div class="stat-label">Overutilization</div>
+                        <div class="stat-value">3</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-label">Mutual Exclusion</div>
+                        <div class="stat-value">2</div>
+                    </div>
+
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">1</div>
+                            <div class="rule-name">Gynecological Exam Frequency Limit</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #f59e0b; color: #fff;">
+                                Overutilization
+                            </span>
+                            <span class="confidence-badge">92%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">One gynecological examination office visit (codes G0101, S0610, S0612, S0613) is allowed per calendar year for all females, except two are allowed per year for Woman’s Health Federal Mandate. Applies to commercial and Medicare Advantage in PA, WV, DE, NY.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH GYN_EXAM_CODES AS ( 
+  SELECT code FROM (VALUES (&#x27;G0101&#x27;), (&#x27;S0610&#x27;), (&#x27;S0612&#x27;), (&#x27;S0613&#x27;)) AS t(code)
+),
+FEMALE_PATIENTS AS (
+  SELECT patient_id FROM claim WHERE gender = &#x27;F&#x27;
+)
+SELECT  
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Gynecological exam frequency exceeded for calendar year&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM GYN_EXAM_CODES)
+  AND C1.patient_id IN (SELECT patient_id FROM FEMALE_PATIENTS)
+  AND (
+    (EXISTS (
+      SELECT 1 FROM claim_line L2
+      JOIN claim C2 ON L2.claim_number = C2.claim_number
+      WHERE L2.procedure_code IN (SELECT code FROM GYN_EXAM_CODES)
+        AND C2.patient_id = C1.patient_id
+        AND YEAR(L2.dos_from) = YEAR(L1.dos_from)
+        AND (L2.claim_number != L1.claim_number OR L2.line_number != L1.line_number)
+      GROUP BY C2.patient_id, YEAR(L2.dos_from)
+      HAVING COUNT(*) &gt;= 1
+    ) 
+    AND NOT (C1.market_type = &#x27;Woman’s Health Federal Mandate&#x27; AND (
+      SELECT COUNT(*) FROM claim_line L2
+      JOIN claim C2 ON L2.claim_number = C2.claim_number
+      WHERE L2.procedure_code IN (SELECT code FROM GYN_EXAM_CODES)
+        AND C2.patient_id = C1.patient_id
+        AND YEAR(L2.dos_from) = YEAR(L1.dos_from)
+    ) &lt; 2 )
+  )) ;</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 92%</div>
+                                <div class="section-content justification">Code lists and annual frequency stated explicitly; small interpretation for market/mandate logic.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">2</div>
+                            <div class="rule-name">Routine Pap Smear Frequency Limit</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #f59e0b; color: #fff;">
+                                Overutilization
+                            </span>
+                            <span class="confidence-badge">97%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">One routine pap smear (G0123, G0143, G0144, G0145, G0147, G0148) is allowed per calendar year for all females. Applies to commercial and Medicare Advantage in PA, WV, DE, NY.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH PAP_CODES AS ( 
+  SELECT code FROM (VALUES (&#x27;G0123&#x27;),(&#x27;G0143&#x27;),(&#x27;G0144&#x27;),(&#x27;G0145&#x27;),(&#x27;G0147&#x27;),(&#x27;G0148&#x27;)) AS t(code)
+),
+FEMALE_PATIENTS AS (
+  SELECT patient_id FROM claim WHERE gender = &#x27;F&#x27;
+)
+SELECT  
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Pap smear frequency exceeded for calendar year&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM PAP_CODES)
+  AND C1.patient_id IN (SELECT patient_id FROM FEMALE_PATIENTS)
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2
+    JOIN claim C2 ON L2.claim_number = C2.claim_number
+    WHERE L2.procedure_code IN (SELECT code FROM PAP_CODES)
+      AND C2.patient_id = C1.patient_id
+      AND YEAR(L2.dos_from) = YEAR(L1.dos_from)
+      AND (L2.claim_number != L1.claim_number OR L2.line_number != L1.line_number)
+);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 97%</div>
+                                <div class="section-content justification">Explicit code list and one per year limit clearly defined.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">3</div>
+                            <div class="rule-name">HPV Screening Limit For Age 30+</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #f59e0b; color: #fff;">
+                                Overutilization
+                            </span>
+                            <span class="confidence-badge">97%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">HPV screening (87623, 87624, 87625) reimbursed once every 3 years for patients aged 30 years and older.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH HPV_CODES AS ( 
+  SELECT code FROM (VALUES (&#x27;87623&#x27;), (&#x27;87624&#x27;), (&#x27;87625&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;HPV screening frequency exceeded (once every 3 years) for age 30 and older&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM HPV_CODES)
+  AND DATEDIFF(year, C1.dob, L1.dos_from) &gt;= 30
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2
+    JOIN claim C2 ON L2.claim_number = C2.claim_number
+    WHERE L2.procedure_code IN (SELECT code FROM HPV_CODES)
+      AND C2.patient_id = C1.patient_id
+      AND L2.dos_from BETWEEN DATEADD(year, -3, L1.dos_from) AND DATEADD(day, -1, L1.dos_from)
+  );</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 97%</div>
+                                <div class="section-content justification">Age and frequency details with code list are explicit in the policy.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">4</div>
+                            <div class="rule-name">Pap Smear Q0091 Not Separately Reimbursed With Gyn Exam or E/M On Same Day</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">99%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">When pap smear collection code Q0091 is billed with a gynecological exam (G0101, S0610, S0612, S0613) or E/M codes (99202-99215, 99381-99387, 99391-99397) on the same day, only the exam or E/M is reimbursed; Q0091 is denied.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH GYN_EXAM_CODES AS (
+  SELECT code FROM (VALUES (&#x27;G0101&#x27;), (&#x27;S0610&#x27;), (&#x27;S0612&#x27;), (&#x27;S0613&#x27;)) AS t(code)
+),
+EM_CODES AS (
+  SELECT code FROM (VALUES (&#x27;99202&#x27;),(&#x27;99203&#x27;),(&#x27;99204&#x27;),(&#x27;99205&#x27;),(&#x27;99211&#x27;),(&#x27;99212&#x27;),(&#x27;99213&#x27;),(&#x27;99214&#x27;),(&#x27;99215&#x27;),
+    (&#x27;99381&#x27;),(&#x27;99382&#x27;),(&#x27;99383&#x27;),(&#x27;99384&#x27;),(&#x27;99385&#x27;),(&#x27;99386&#x27;),(&#x27;99387&#x27;),
+    (&#x27;99391&#x27;),(&#x27;99392&#x27;),(&#x27;99393&#x27;),(&#x27;99394&#x27;),(&#x27;99395&#x27;),(&#x27;99396&#x27;),(&#x27;99397&#x27;) ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Pap smear collection code Q0091 not separately reimbursed with exam or E/M on same day&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code = &#x27;Q0091&#x27;
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2 
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.dos_from = L1.dos_from
+      AND (L2.procedure_code IN (SELECT code FROM GYN_EXAM_CODES)
+           OR L2.procedure_code IN (SELECT code FROM EM_CODES))
+  );</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 99%</div>
+                                <div class="section-content justification">Direct, explicit exclusion of Q0091 when billed with listed codes on same DOS.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">5</div>
+                            <div class="rule-name">Screening Rectal Exam Not Separately Reimbursed With Covered E/M or Gyn Exam</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">97%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Screening rectal exams (G0102, S0601, S0610, S0612, G0463) are not reimbursed separately when billed with a covered E/M or gynecological exam on the same day; only the E/M or gynecological exam is reimbursed.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH RECTAL_CODES AS (
+  SELECT code FROM (VALUES (&#x27;G0102&#x27;), (&#x27;S0601&#x27;), (&#x27;S0610&#x27;), (&#x27;S0612&#x27;), (&#x27;G0463&#x27;)) AS t(code)
+),
+GYN_EXAM_CODES AS (
+  SELECT code FROM (VALUES (&#x27;G0101&#x27;), (&#x27;S0610&#x27;), (&#x27;S0612&#x27;), (&#x27;S0613&#x27;)) AS t(code)
+),
+EM_CODES AS (
+  SELECT code FROM (VALUES (&#x27;99202&#x27;),(&#x27;99203&#x27;),(&#x27;99204&#x27;),(&#x27;99205&#x27;),(&#x27;99211&#x27;),(&#x27;99212&#x27;),(&#x27;99213&#x27;),(&#x27;99214&#x27;),(&#x27;99215&#x27;),
+    (&#x27;99381&#x27;),(&#x27;99382&#x27;),(&#x27;99383&#x27;),(&#x27;99384&#x27;),(&#x27;99385&#x27;),(&#x27;99386&#x27;),(&#x27;99387&#x27;),
+    (&#x27;99391&#x27;),(&#x27;99392&#x27;),(&#x27;99393&#x27;),(&#x27;99394&#x27;),(&#x27;99395&#x27;),(&#x27;99396&#x27;),(&#x27;99397&#x27;),(&#x27;G0463&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Screening rectal exam not reimbursed separately with E/M or gynecological exam on same day&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM RECTAL_CODES)
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2 
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.dos_from = L1.dos_from
+      AND (L2.procedure_code IN (SELECT code FROM GYN_EXAM_CODES)
+           OR L2.procedure_code IN (SELECT code FROM EM_CODES))
+  );</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 97%</div>
+                                <div class="section-content justification">Explicit code lists and bundling logic described without ambiguity.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="policy7" class="view policy-detail">
+            <div class="policy-detail-header">
+                <h1>Repeat Surgical Procedures</h1>
+                <div class="header-info">
+                    <div class="info-card">
+                        <div class="info-label">Policy Number</div>
+                        <div class="info-value">RP-022</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Document Name</div>
+                        <div class="info-value">rp-022</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Total Rules</div>
+                        <div class="info-value">3</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Avg Confidence</div>
+                        <div class="info-value">94.3%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rules-container">
+                <h2 class="rules-header">Policy Rules (3)</h2>
+
+                <div class="stats-bar">
+
+                    <div class="stat-item">
+                        <div class="stat-label">Mutual Exclusion</div>
+                        <div class="stat-value">2</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-label">Service Not Covered</div>
+                        <div class="stat-value">1</div>
+                    </div>
+
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">1</div>
+                            <div class="rule-name">Add-On Codes Must Be Reported With Primary Procedure Codes (Commercial &amp; Medicare Advantage)</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">98%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">CPT codes 33530, 35390, or 35700, representing repeat surgical reoperation, must not be reported independently. These codes are only reimbursable if reported on the same claim with a designated primary surgical procedure code. If 33530, 35390, or 35700 are billed without an appropriate primary procedure code, the add-on code is denied.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH ADD_ON_CODES AS ( 
+  SELECT code FROM (VALUES 
+    (&#x27;33530&#x27;), (&#x27;35390&#x27;), (&#x27;35700&#x27;) 
+  ) AS t(code)
+),
+PRIMARY_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;33390&#x27;), (&#x27;33391&#x27;), (&#x27;33404&#x27;), (&#x27;33405&#x27;), (&#x27;33406&#x27;), (&#x27;33410&#x27;),
+    (&#x27;33411&#x27;), (&#x27;33412&#x27;), (&#x27;33413&#x27;), (&#x27;33414&#x27;), (&#x27;33415&#x27;), (&#x27;33416&#x27;),
+    (&#x27;33417&#x27;), (&#x27;33418&#x27;), (&#x27;33419&#x27;), (&#x27;33420&#x27;), (&#x27;33422&#x27;), (&#x27;33425&#x27;),
+    (&#x27;33426&#x27;), (&#x27;33427&#x27;), (&#x27;33430&#x27;), (&#x27;33440&#x27;), (&#x27;33460&#x27;), (&#x27;33463&#x27;),
+    (&#x27;33464&#x27;), (&#x27;33465&#x27;), (&#x27;33468&#x27;), (&#x27;33474&#x27;), (&#x27;33475&#x27;), (&#x27;33476&#x27;),
+    (&#x27;33477&#x27;), (&#x27;33478&#x27;), (&#x27;33496&#x27;), (&#x27;33510&#x27;), (&#x27;33511&#x27;), (&#x27;33512&#x27;),
+    (&#x27;33513&#x27;), (&#x27;33514&#x27;), (&#x27;33516&#x27;), (&#x27;33517&#x27;), (&#x27;33518&#x27;), (&#x27;33519&#x27;),
+    (&#x27;33521&#x27;), (&#x27;33522&#x27;), (&#x27;33523&#x27;), (&#x27;33533&#x27;), (&#x27;33534&#x27;), (&#x27;33535&#x27;),
+    (&#x27;33536&#x27;), (&#x27;33863&#x27;), (&#x27;35301&#x27;), (&#x27;35556&#x27;), (&#x27;35566&#x27;), (&#x27;35571&#x27;),
+    (&#x27;35583&#x27;), (&#x27;35585&#x27;), (&#x27;35587&#x27;), (&#x27;35656&#x27;), (&#x27;35666&#x27;), (&#x27;35671&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Add-on code &#x27; || L1.procedure_code || &#x27; must be reported with a designated primary surgical procedure code on the same claim.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM ADD_ON_CODES)
+  AND NOT EXISTS (
+    SELECT 1 FROM claim_line L2
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.dos_from = L1.dos_from
+      AND L2.procedure_code IN (SELECT code FROM PRIMARY_CODES)
+  );</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 98%</div>
+                                <div class="section-content justification">The policy provides explicit add-on and primary code lists and clearly states reimbursement requirements. No interpretation is needed.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">2</div>
+                            <div class="rule-name">Denial of Add-On Codes Billed Without Appropriate Modifiers During Postoperative Period (Medicare Advantage Only)</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">90%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">For Medicare Advantage claims, repeat surgery codes 33530, 35390, or 35700 are separately reimbursed if reported in addition to their respective primary procedure codes. If the repeat procedure is performed during the postoperative period, the claim line for the repeat code must include modifier 58 or 79 to be separately reimbursed. If neither modifier is present, the add-on code is denied.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH ADD_ON_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;33530&#x27;), (&#x27;35390&#x27;), (&#x27;35700&#x27;)
+  ) AS t(code)
+),
+PRIMARY_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;33390&#x27;), (&#x27;33391&#x27;), (&#x27;33404&#x27;), (&#x27;33405&#x27;), (&#x27;33406&#x27;), (&#x27;33410&#x27;),
+    (&#x27;33411&#x27;), (&#x27;33412&#x27;), (&#x27;33413&#x27;), (&#x27;33414&#x27;), (&#x27;33415&#x27;), (&#x27;33416&#x27;),
+    (&#x27;33417&#x27;), (&#x27;33418&#x27;), (&#x27;33419&#x27;), (&#x27;33420&#x27;), (&#x27;33422&#x27;), (&#x27;33425&#x27;),
+    (&#x27;33426&#x27;), (&#x27;33427&#x27;), (&#x27;33430&#x27;), (&#x27;33440&#x27;), (&#x27;33460&#x27;), (&#x27;33463&#x27;),
+    (&#x27;33464&#x27;), (&#x27;33465&#x27;), (&#x27;33468&#x27;), (&#x27;33474&#x27;), (&#x27;33475&#x27;), (&#x27;33476&#x27;),
+    (&#x27;33477&#x27;), (&#x27;33478&#x27;), (&#x27;33496&#x27;), (&#x27;33510&#x27;), (&#x27;33511&#x27;), (&#x27;33512&#x27;),
+    (&#x27;33513&#x27;), (&#x27;33514&#x27;), (&#x27;33516&#x27;), (&#x27;33517&#x27;), (&#x27;33518&#x27;), (&#x27;33519&#x27;),
+    (&#x27;33521&#x27;), (&#x27;33522&#x27;), (&#x27;33523&#x27;), (&#x27;33533&#x27;), (&#x27;33534&#x27;), (&#x27;33535&#x27;),
+    (&#x27;33536&#x27;), (&#x27;33863&#x27;), (&#x27;35301&#x27;), (&#x27;35556&#x27;), (&#x27;35566&#x27;), (&#x27;35571&#x27;),
+    (&#x27;35583&#x27;), (&#x27;35585&#x27;), (&#x27;35587&#x27;), (&#x27;35656&#x27;), (&#x27;35666&#x27;), (&#x27;35671&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Repeat surgical add-on code &#x27; || L1.procedure_code || &#x27; requires modifier 58 or 79 during postoperative period.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM ADD_ON_CODES)
+  AND C1.market_type = &#x27;Medicare Advantage&#x27;
+  AND NOT (L1.modifiers LIKE &#x27;%58%&#x27; OR L1.modifiers LIKE &#x27;%79%&#x27;);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 90%</div>
+                                <div class="section-content justification">Modifier requirements and code applicability are explicitly stated for Medicare Advantage; logic is directly supported by policy text.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">3</div>
+                            <div class="rule-name">Add-On Codes Denied If Not in Applicable Markets or Claim Types</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                                Service Not Covered
+                            </span>
+                            <span class="confidence-badge">95%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Codes 33530, 35390, or 35700 are only considered for reimbursement in markets PA, WV, DE, and NY and for claim types UB and 1500. Reporting these codes outside of these markets or claim types will result in denial.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH ADD_ON_CODES AS (
+  SELECT code FROM (VALUES 
+    (&#x27;33530&#x27;), (&#x27;35390&#x27;), (&#x27;35700&#x27;)
+  ) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Add-on code &#x27; || L1.procedure_code || &#x27; not covered outside specified markets (PA, WV, DE, NY) or claim types (UB, 1500).&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM ADD_ON_CODES)
+  AND (C1.state NOT IN (&#x27;PA&#x27;,&#x27;WV&#x27;,&#x27;DE&#x27;,&#x27;NY&#x27;) OR C1.claim_type_form NOT IN (&#x27;UB&#x27;,&#x27;1500&#x27;));</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 95%</div>
+                                <div class="section-content justification">Policy directly lists market and claim type applicability; logic requires no interpretation.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="policy8" class="view policy-detail">
+            <div class="policy-detail-header">
+                <h1>Surgical Techniques, Procedures and Related Services</h1>
+                <div class="header-info">
+                    <div class="info-card">
+                        <div class="info-label">Policy Number</div>
+                        <div class="info-value">RP-029</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Document Name</div>
+                        <div class="info-value">rp-029</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Total Rules</div>
+                        <div class="info-value">5</div>
+                    </div>
+                    <div class="info-card">
+                        <div class="info-label">Avg Confidence</div>
+                        <div class="info-value">97.0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="rules-container">
+                <h2 class="rules-header">Policy Rules (5)</h2>
+
+                <div class="stats-bar">
+
+                    <div class="stat-item">
+                        <div class="stat-label">Mutual Exclusion</div>
+                        <div class="stat-value">2</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-label">Overutilization</div>
+                        <div class="stat-value">1</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-label">Service Not Covered</div>
+                        <div class="stat-value">2</div>
+                    </div>
+
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">1</div>
+                            <div class="rule-name">Diagnostic Endoscopy Included in Surgical Endoscopy</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">100%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">A diagnostic endoscopy (e.g. 43200) is always included as part of a surgical endoscopic procedure (e.g. codes 43197, 43198, 43201-43232) and should not be separately reported on the same day. Diagnostic endoscopy will be denied when billed with a surgical endoscopy on the same claim for the same patient and provider.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH DIAGNOSTIC_ENDOSCOPY_CODES AS ( 
+  SELECT code FROM (VALUES (&#x27;43200&#x27;)) AS t(code)
+),
+SURGICAL_ENDOSCOPY_CODES AS (
+  SELECT code FROM (VALUES (&#x27;43197&#x27;), (&#x27;43198&#x27;), (&#x27;43201&#x27;), (&#x27;43202&#x27;), (&#x27;43203&#x27;), (&#x27;43204&#x27;), (&#x27;43205&#x27;), (&#x27;43206&#x27;), (&#x27;43211&#x27;), (&#x27;43212&#x27;), (&#x27;43213&#x27;), (&#x27;43214&#x27;), (&#x27;43215&#x27;), (&#x27;43216&#x27;), (&#x27;43217&#x27;), (&#x27;43218&#x27;), (&#x27;43219&#x27;), (&#x27;43220&#x27;), (&#x27;43226&#x27;), (&#x27;43227&#x27;), (&#x27;43228&#x27;), (&#x27;43231&#x27;), (&#x27;43232&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Diagnostic endoscopy code &#x27; || L1.procedure_code || &#x27; is included in surgical endoscopy performed on same day and is not separately reimbursable.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM DIAGNOSTIC_ENDOSCOPY_CODES)
+  AND EXISTS (
+    SELECT 1
+    FROM claim_line L2
+    JOIN claim C2 ON L2.claim_number = C2.claim_number
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.procedure_code IN (SELECT code FROM SURGICAL_ENDOSCOPY_CODES)
+      AND L2.dos_from = L1.dos_from
+      AND C2.patient_id = C1.patient_id
+      AND C2.npi = C1.npi
+  );</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 100%</div>
+                                <div class="section-content justification">Policy explicitly lists included diagnostic and surgical endoscopy codes, and describes the mutual exclusion without exceptions.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">2</div>
+                            <div class="rule-name">Endoscopic Biopsy Included in Excision or Removal at Same Site</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #3b82f6; color: #fff;">
+                                Mutual Exclusion
+                            </span>
+                            <span class="confidence-badge">95%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">An endoscopic biopsy (e.g. 43202) at the same surgical site as an excision or removal (e.g. 43216) is included as part of the excision procedure and should not be separately reported. The claim line for the biopsy code is denied if reported without modifier 59 on the same day as the excision/removal code for the same patient and provider.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH BIOPSY_CODES AS ( 
+  SELECT code FROM (VALUES (&#x27;43202&#x27;)) AS t(code)
+),
+EXCISION_CODES AS (
+  SELECT code FROM (VALUES (&#x27;43216&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Endoscopic biopsy code &#x27; || L1.procedure_code || &#x27; on same site as excision/removal code is not separately reimbursable unless performed at different site (requires modifier 59).&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM BIOPSY_CODES)
+  AND (L1.modifiers IS NULL OR L1.modifiers NOT LIKE &#x27;%59%&#x27;)
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2
+    JOIN claim C2 ON L2.claim_number = C2.claim_number
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number != L1.line_number
+      AND L2.procedure_code IN (SELECT code FROM EXCISION_CODES)
+      AND L2.dos_from = L1.dos_from
+      AND C2.patient_id = C1.patient_id
+      AND C2.npi = C1.npi
+  );</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 95%</div>
+                                <div class="section-content justification">Code-specific and explicit policy statement about mutual exclusion with reference to modifier-59 when exceptions apply.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">3</div>
+                            <div class="rule-name">Single Reporting of Endoscopic Technique at Multiple Sites</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #f59e0b; color: #fff;">
+                                Overutilization
+                            </span>
+                            <span class="confidence-badge">90%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">When a single endoscopic technique is performed on separate surgical sites (e.g., multiple esophageal polyps removed by snare technique, 43217), the code should only be reported once per session. Multiple lines for the same technique on same day for the same patient and provider will be denied except first occurrence.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH SINGLE_TECHNIQUE_CODES AS (
+  SELECT code FROM (VALUES (&#x27;43217&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Code &#x27; || L1.procedure_code || &#x27; (single technique) should only be reported once per session; multiple lines for same technique denied.&#x27; AS denial_reason
+FROM claim_line L1
+JOIN claim C1 ON L1.claim_number = C1.claim_number
+WHERE L1.procedure_code IN (SELECT code FROM SINGLE_TECHNIQUE_CODES)
+  AND EXISTS (
+    SELECT 1 FROM claim_line L2
+    JOIN claim C2 ON L2.claim_number = C2.claim_number
+    WHERE L2.claim_number = L1.claim_number
+      AND L2.line_number &lt; L1.line_number
+      AND L2.procedure_code = L1.procedure_code
+      AND L2.dos_from = L1.dos_from
+      AND C2.patient_id = C1.patient_id
+      AND C2.npi = C1.npi
+  );</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 90%</div>
+                                <div class="section-content justification">The policy is explicit about single reporting but does not specify the broader range of applicable codes or global period; codes are based on provided example.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">4</div>
+                            <div class="rule-name">Computer-Assisted Orthopedic Navigation Not Covered</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                                Service Not Covered
+                            </span>
+                            <span class="confidence-badge">100%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Computer-assisted musculoskeletal surgical navigational orthopedic procedure codes (20985, 0054T, 0055T) are not eligible for reimbursement. These codes should be denied as non-covered services.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH COMPUTER_ASSISTED_CODES AS (
+  SELECT code FROM (VALUES (&#x27;20985&#x27;), (&#x27;0054T&#x27;), (&#x27;0055T&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Computer-assisted musculoskeletal surgical navigation code &#x27; || L1.procedure_code || &#x27; is not covered.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM COMPUTER_ASSISTED_CODES);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 100%</div>
+                                <div class="section-content justification">Policy explicitly lists non-covered codes with unambiguous denial for any instance.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rule">
+                    <div class="rule-header" onclick="toggleRule(this)">
+                        <div class="rule-title">
+                            <div class="rule-number">5</div>
+                            <div class="rule-name">S2900 and 69990 Not Covered Services</div>
+                        </div>
+                        <div class="rule-badges">
+                            <span class="classification-badge" style="background: #ef4444; color: #fff;">
+                                Service Not Covered
+                            </span>
+                            <span class="confidence-badge">100%</span>
+                            <span class="toggle-icon">▼</span>
+                        </div>
+                    </div>
+                    <div class="rule-content">
+                        <div class="rule-body">
+                            <div class="section">
+                                <div class="section-title">Description</div>
+                                <div class="section-content">Codes S2900 (robotic surgical system) and 69990 (microsurgical technique) are not eligible for reimbursement and will be denied as non-covered services.</div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">SQL Implementation</div>
+                                <div class="sql-code">
+                                    <pre>WITH NONCOVERED_CODES AS (
+  SELECT code FROM (VALUES (&#x27;S2900&#x27;), (&#x27;69990&#x27;)) AS t(code)
+)
+SELECT 
+  L1.claim_number,
+  L1.line_number,
+  &#x27;DENY&#x27; AS adjudication_action,
+  &#x27;Code &#x27; || L1.procedure_code || &#x27; is not representative of the surgical procedure and is not covered.&#x27; AS denial_reason
+FROM claim_line L1
+WHERE L1.procedure_code IN (SELECT code FROM NONCOVERED_CODES);</pre>
+                                </div>
+                            </div>
+
+                            <div class="section">
+                                <div class="section-title">Logic Confidence: 100%</div>
+                                <div class="section-content justification">Policy explicitly states these codes are non-covered in all instances, with no exceptions.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="footer">
+            Generated from healthcare policy documents | All rules include SQL implementation
+        </div>
+    </div>
+
+    <script>
+        function showIndex() {
+            // Hide all views
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+
+            // Show index
+            document.getElementById('indexView').classList.add('active');
+
+            // Update nav
+            document.querySelectorAll('.nav-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector('.nav-button').classList.add('active');
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function showPolicy(index) {
+            // Hide all views
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+
+            // Show selected policy
+            document.getElementById('policy' + index).classList.add('active');
+
+            // Update nav - remove active from all
+            document.querySelectorAll('.nav-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function toggleRule(header) {
+            const content = header.nextElementSibling;
+            const icon = header.querySelector('.toggle-icon');
+
+            content.classList.toggle('expanded');
+            icon.classList.toggle('expanded');
+        }
+
+        function filterPolicies() {
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+            const cards = document.querySelectorAll('.policy-card');
+            const grid = document.getElementById('policiesGrid');
+            const noResults = document.getElementById('noResults');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const policyName = card.getAttribute('data-policy-name');
+                const policyNumber = card.getAttribute('data-policy-number');
+
+                if (policyName.includes(searchTerm) || policyNumber.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            if (visibleCount === 0) {
+                grid.style.display = 'none';
+                noResults.style.display = 'block';
+            } else {
+                grid.style.display = 'grid';
+                noResults.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>

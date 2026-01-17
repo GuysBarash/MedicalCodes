@@ -1,0 +1,61 @@
+{
+    "policy_name": "Modifiers 25, 59, XE, XP, XS, XU, and FT",
+    "policy_number": "RP-009",
+    "rules": [
+        {
+            "rule_number": 1,
+            "rule_name": "After Hours Codes Not Reimbursable When Billed With Basic Service",
+            "description": "After hours service codes (99050, 99051, 99053, 99056, 99058, 99060) are not separately reimbursable when billed with a basic service on the same claim. These codes describe circumstances under which a basic service is performed, not separately identifiable services. Only the basic service will be paid; the after hours code charges will be denied.",
+            "sql_implementation": "WITH AFTER_HOURS_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('99050'), ('99051'), ('99053'), \\n    ('99056'), ('99058'), ('99060')\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'After hours code ' || L1.procedure_code || ' not separately reimbursable when billed with basic service' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM AFTER_HOURS_CODES)\\n  AND EXISTS (\\n    SELECT 1 \\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code NOT IN (SELECT code FROM AFTER_HOURS_CODES)\\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "Policy explicitly states these codes will be denied when reported with a basic service, with complete code list provided.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 2,
+            "rule_name": "After Hours Codes Not Covered When Reported Independently",
+            "description": "After hours service codes (99050, 99051, 99053, 99056, 99058, 99060) are not eligible for reimbursement when reported independently, as they do not represent separately identifiable services.",
+            "sql_implementation": "WITH AFTER_HOURS_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('99050'), ('99051'), ('99053'), \\n    ('99056'), ('99058'), ('99060')\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'After hours code ' || L1.procedure_code || ' is not covered when billed without a basic service.' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM AFTER_HOURS_CODES)\\n  AND NOT EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code NOT IN (SELECT code FROM AFTER_HOURS_CODES)\\n  );",
+            "logic_confidence": 95,
+            "confidence_justification": "The policy clearly states that these codes are adjunctive, never reimbursed when reported alone, and provides a complete procedure code list.",
+            "rule_classification": "Service Not Covered"
+        },
+        {
+            "rule_number": 3,
+            "rule_name": "Modifier 25 Not Allowed on Evaluation and Management Codes When Reported With After Hours Codes",
+            "description": "Modifier 25 should not be appended to an Evaluation and Management (E/M) service when billed with after hours codes (99050, 99051, 99053, 99056, 99058, 99060), as these do not represent separately identifiable services.",
+            "sql_implementation": "WITH AFTER_HOURS_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('99050'), ('99051'), ('99053'), \\n    ('99056'), ('99058'), ('99060')\\n  ) AS t(code)\\n),\\nEM_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('99201'),('99202'),('99203'),('99204'),('99205'),\\n    ('99211'),('99212'),('99213'),('99214'),('99215')\\n  ) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'E/M service code ' || L1.procedure_code || ' with modifier 25 not reimbursable when billed with after hours codes on same day.' AS denial_reason\\nFROM claim_line L1\\nWHERE L1.procedure_code IN (SELECT code FROM EM_CODES)\\n  AND L1.modifiers LIKE '%25%'\\n  AND EXISTS (\\n    SELECT 1\\n    FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code IN (SELECT code FROM AFTER_HOURS_CODES)\\n  );",
+            "logic_confidence": 92,
+            "confidence_justification": "The policy directly indicates modifier 25 is not appropriate with E/M when after hours codes are also present; only minor interpretation needed for E/M code list.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 4,
+            "rule_name": "Modifier 25 or FT Not Allowed on High-Level E/M With Manipulation Codes",
+            "description": "Moderate/high level E/M codes 99214/99215 with modifier 25 or FT, when billed on the same day as chiropractic manipulative treatment (98940-98943) by the same provider for the same patient, are not eligible for reimbursement.",
+            "sql_implementation": "WITH CMT_CODES AS (\\n  SELECT code FROM (VALUES ('98940'),('98941'),('98942'),('98943')) AS t(code)\\n),\\nHIGH_EM AS (\\n  SELECT code FROM (VALUES ('99214'),('99215')) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'E/M codes 99214/99215 with modifier 25 or FT are not allowed on same day as manipulation codes 98940-98943.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM HIGH_EM)\\n  AND (L1.modifiers LIKE '%25%' OR L1.modifiers LIKE '%FT%')\\n  AND EXISTS (\\n    SELECT 1 FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code IN (SELECT code FROM CMT_CODES)\\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy states exactly which E/M and manipulation codes and which modifiers are included. Logic and code lists are explicit.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 5,
+            "rule_name": "Modifier 25 or FT Not Allowed on High-Level E/M With Therapy Evaluations",
+            "description": "Moderate/high level E/M codes 99214/99215 with modifier 25 or FT, when billed on the same day as therapy evaluation codes (97161-97172) by the same provider for the same patient, are not eligible for reimbursement.",
+            "sql_implementation": "WITH THERAPY_EVAL_CODES AS (\\n  SELECT code FROM (VALUES \\n    ('97161'),('97162'),('97163'),('97164'),\\n    ('97165'),('97166'),('97167'),('97168'),\\n    ('97169'),('97170'),('97171'),('97172')\\n  ) AS t(code)\\n),\\nHIGH_EM AS (\\n  SELECT code FROM (VALUES ('99214'),('99215')) AS t(code)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'E/M codes 99214/99215 with modifier 25 or FT are not allowed on the same day as therapy evaluation codes 97161-97172.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE L1.procedure_code IN (SELECT code FROM HIGH_EM)\\n  AND (L1.modifiers LIKE '%25%' OR L1.modifiers LIKE '%FT%')\\n  AND EXISTS (\\n    SELECT 1 FROM claim_line L2\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND L2.procedure_code IN (SELECT code FROM THERAPY_EVAL_CODES)\\n  );",
+            "logic_confidence": 90,
+            "confidence_justification": "Policy directly lists both E/M and therapy evaluation codes as well as modifier requirements. No ambiguity.",
+            "rule_classification": "Mutual Exclusion"
+        },
+        {
+            "rule_number": 6,
+            "rule_name": "Override Modifiers 59, XE, XP, XS, XU, FT Not Allowed on Code Combinations Never Allowed by NCCI",
+            "description": "When NCCI designates a code pair as 'never allowed,' modifiers 59, XE, XP, XS, XU, and FT do not permit separate reimbursement. Only the higher value code is reimbursed on the same claim for the same patient, same date, same provider specialty.",
+            "sql_implementation": "-- Substitute CODE_PAIR_DENY with actual policy-maintained or NCCI denied code pairs for implementation.\\nWITH CODE_PAIR_DENY AS (\\n  SELECT code1, code2 FROM (VALUES \\n    ('codeA','codeB')\\n    /* Add all NCCI 'never pair' code combinations here */\\n  ) AS t(code1,code2)\\n)\\n\\nSELECT \\n  L1.claim_number,\\n  L1.line_number,\\n  'DENY' AS adjudication_action,\\n  'Modifier 59, XE, XP, XS, XU, or FT does not override payment edit for code pair ' || L1.procedure_code || '/' || L2.procedure_code || '.' AS denial_reason\\nFROM claim_line L1\\nJOIN claim C1 ON L1.claim_number = C1.claim_number\\nWHERE (L1.modifiers LIKE '%59%' OR L1.modifiers LIKE '%XE%' OR L1.modifiers LIKE '%XP%' OR L1.modifiers LIKE '%XS%' OR L1.modifiers LIKE '%XU%' OR L1.modifiers LIKE '%FT%')\\n  AND EXISTS (\\n    SELECT 1 FROM claim_line L2\\n    JOIN claim C2 ON L2.claim_number = C2.claim_number\\n    WHERE L2.claim_number = L1.claim_number\\n      AND L2.line_number != L1.line_number\\n      AND L2.dos_from = L1.dos_from\\n      AND C2.npi = C1.npi\\n      AND C2.tin = C1.tin\\n      AND ( (L1.procedure_code, L2.procedure_code) IN (SELECT code1, code2 FROM CODE_PAIR_DENY)\\n            OR (L2.procedure_code, L1.procedure_code) IN (SELECT code1, code2 FROM CODE_PAIR_DENY) )\\n  );",
+            "logic_confidence": 75,
+            "confidence_justification": "Policy states the logic clearly, but code combinations are external (from NCCI) and require maintenance in the reference table.",
+            "rule_classification": "Mutual Exclusion"
+        }
+    ],
+    "document name": "rp-009"
+}

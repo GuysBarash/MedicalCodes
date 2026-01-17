@@ -1,0 +1,70 @@
+Task 1:
+-------------------------------------
+Use Case:
+
+Provider
+perform
+operation
+29806 for
+shoulder
+arthroscopy
+
+Provider submitted:
+
+Provider submit
+claim with two lines
+to be charged for
+each one of the
+shoulder
+
+Correct or Incorrect
+(explain and give
+reference):
+
+Incorrect.
+The provider should have given modifier 50, which will result in a smaller some
+(150% instead of 200%) because both shoulders were operated on the same day.
+
+Ref:
+Document 1 - Bilateral Procedures Policy
+
+How to detect if this is
+overbilling or naive mistake
+
+might be Naive mistake if
+- The operations might have been done with different caretakers or with a signifcant time gap.
+- The provider might not be aware of the billing rules for bilateral procedures, we can check older claims
+to see if this is a recurring issue.
+
+-------------------------------------
+
+Use case:
+A pregnant
+woman arrived
+to hospital with
+bad feeling on
+Sunday and on
+Monday she
+gave birth
+
+Provider submitted:
+59409 for the
+delivery on Monday
+and 99223 for the
+general EM on
+Sunday
+
+Correct or Incorrect
+Documents 2 & 3 state that E/M services within 24 hours before delivery are included in the global surgical package for delivery codes.
+ The Sunday E/M (99223) falls within the 1-day preoperative period for CPT 59409 (90-day global period) and cannot be billed separately.
+
+
+
+How to detect if this is
+overbilling or naive mistake
+
+might be Naive mistake if
+- The provider might not be aware of the global surgical package rules for delivery codes, we can check older claims
+- The E/M service might have been provided by a different provider than the delivery, indicating lack of knowledge of billing rules.
+- There is close to 24 hours between the two services, indicating possible confusion about the timing rules.
+-------------------------------------
